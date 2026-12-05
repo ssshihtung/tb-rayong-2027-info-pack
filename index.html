@@ -354,6 +354,14 @@ dl.kv dd{margin:0;color:var(--ink-2)}
 .ph .en{display:block;font-family:var(--head);font-size:22px;font-weight:600;line-height:1.2;letter-spacing:-.01em;color:#fff;margin-top:auto;padding-top:22px;overflow-wrap:anywhere}
 .ph .th{font-family:"Noto Sans Thai",var(--body);font-size:16px;font-weight:500;line-height:1.4;color:rgba(255,255,255,.75);margin-top:10px;overflow-wrap:anywhere}
 .ph .ro{font-size:13.5px;color:#7fd1c7;margin-top:2px}
+.ph .th[data-say]{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-left:-6px;padding:2px 6px;border-radius:8px;cursor:pointer;transition:background .2s}
+.ph .th[data-say]:hover{background:rgba(255,255,255,.1)}
+.spk{flex:none;color:#7fd1c7}
+.speaking .spk,.spk.speaking{animation:spk 1s ease-in-out infinite}
+@keyframes spk{50%{opacity:.35}}
+.big-phrase .say{margin-top:22px;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:var(--pill-bg);color:var(--pill-fg);font:600 15px var(--body)}
+.big-phrase .say .spk{color:inherit}
+.big-phrase .th{cursor:pointer}
 .ph .cp{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.12);display:grid;place-items:center;color:rgba(255,255,255,.8);transition:background .2s}
 .ph .cp:hover{background:rgba(255,255,255,.22)}
 .big-phrase{position:fixed;inset:0;z-index:80;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);display:none;place-items:center;padding:24px;text-align:center}
@@ -373,6 +381,8 @@ dl.kv dd{margin:0;color:var(--ink-2)}
 .deck-count small{font-size:18px;color:var(--faint);font-weight:500}
 .deck-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .deck-btns .btn{font-size:13.5px;padding:8px 14px}
+.deck-btns .btn{display:inline-flex;align-items:center;gap:6px}
+.deck-btns .spk{color:var(--accent)}
 .deck-btns .btn[aria-pressed=true]{background:var(--pill-bg);color:var(--pill-fg)}
 .deck-hint{font-size:12.5px;color:var(--faint);margin-top:14px}
 
@@ -1258,7 +1268,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 <section class="page" id="p-phrases">
   <div class="sec-head">
     <div><div class="kicker">Useful Thai phrases</div><h2>Speak slowly, smile</h2></div>
-    <p>Learning a few Thai words makes everyday interactions easier. Pronunciation is approximate. Browse as a grid or as flashcards. Show a phrase full-screen to someone — or copy the Thai script.</p>
+    <p>Learning a few Thai words makes everyday interactions easier. Pronunciation is approximate. Browse as a grid or as flashcards. Tap the Thai to hear it, show a phrase full-screen to someone, or copy the Thai script.</p>
   </div>
   <div class="card tight" style="margin-bottom:18px">
     <span class="label">A note on politeness</span>
@@ -1279,6 +1289,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
       <div class="deck-btns">
         <button class="btn btn-ghost" id="deckPrev">← Back</button>
         <button class="btn btn-primary" id="deckNext">Next →</button>
+        <button class="btn btn-ghost" id="deckSay"><svg class="spk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg> Listen</button>
         <button class="btn btn-ghost" id="deckBig">Show full screen</button>
         <button class="btn btn-ghost" id="deckCopy">Copy Thai</button>
         <button class="btn btn-ghost" id="deckAuto" aria-pressed="false">Auto</button>
@@ -1304,7 +1315,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 </footer>
 
 <div class="pal" id="pal" role="dialog" aria-label="Search"><div class="pal-box"><input id="palQ" placeholder="Search the info pack…" autocomplete="off"><div class="pal-res" id="palRes"></div></div></div>
-<div class="big-phrase" id="big" role="dialog"><div><div class="th" id="bigTh"></div><div class="ro" id="bigRo"></div><div class="en" id="bigEn"></div><div class="hint">Tap anywhere to close</div></div></div>
+<div class="big-phrase" id="big" role="dialog"><div><div class="th" id="bigTh" title="Listen"></div><div class="ro" id="bigRo"></div><div class="en" id="bigEn"></div><button class="say" id="bigSay" type="button"><svg class="spk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg> Listen</button><div class="hint">Tap anywhere else to close</div></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1525,16 +1536,30 @@ function renderPh(){
  const q=phState.q.toLowerCase();let out=[];
  for(const[k,[n,list]]of Object.entries(PH)){if(phState.cat!=='all'&&phState.cat!==k)continue;for(const p of list){if(q&&!p.join(' ').toLowerCase().includes(q))continue;out.push(Object.assign([...p],{cat:k}))}}
  if(phState.view==='cards'&&deck)deck.load(out);
- $('#phList').innerHTML=out.length?out.map(p=>{const[th,ro]=pol(p[0],p[1]);return`<button class="ph" data-th="${th}" data-ro="${ro}" data-en="${p[2]}" style="--tint:${PHTINT[p.cat]}"><span class="face"><span class="k">${PH[p.cat][0]}</span><span class="en">${p[2]}</span><span class="th">${th}</span><span class="ro">${ro}</span><span class="cp" title="Copy Thai" data-copy><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></span></button>`}).join(''):'<div class="empty">No phrases found.</div>';
+ $('#phList').innerHTML=out.length?out.map(p=>{const[th,ro]=pol(p[0],p[1]);return`<button class="ph" data-th="${th}" data-ro="${ro}" data-en="${p[2]}" style="--tint:${PHTINT[p.cat]}"><span class="face"><span class="k">${PH[p.cat][0]}</span><span class="en">${p[2]}</span><span class="th" data-say title="Listen" aria-label="Listen: ${th}">${th}<svg class="spk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></span><span class="ro">${ro}</span><span class="cp" title="Copy Thai" data-copy><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></span></button>`}).join(''):'<div class="empty">No phrases found.</div>';
 }
 $('#phCat').addEventListener('click',e=>{const b=e.target.closest('button');if(b){phState.cat=b.dataset.v;renderPh()}});
 $('#phQ').addEventListener('input',e=>{phState.q=e.target.value;renderPh()});
 $$('#polite button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===phState.pol));
 bindToggle('polite',v=>{phState.pol=v;store.set('tbr-pol',v);renderPh()});
 $('#phList').addEventListener('click',e=>{const b=e.target.closest('.ph');if(!b)return;
+ const sy=e.target.closest('[data-say]');if(sy){sayThai(b.dataset.th,sy);return}
  if(e.target.closest('[data-copy]')){navigator.clipboard?.writeText(b.dataset.th).then(()=>toast('Copied: '+b.dataset.th),()=>toast('Copy not available'));return}
  showBig(b.dataset.th,b.dataset.ro,b.dataset.en)});
-$('#big').addEventListener('click',()=>$('#big').classList.remove('on'));
+$('#big').addEventListener('click',e=>{if(e.target.closest('#bigSay,#bigTh')){sayThai($('#bigTh').textContent,$('#bigSay'));return}$('#big').classList.remove('on');if('speechSynthesis'in window)speechSynthesis.cancel()});
+/* ---------- pronunciation: the browser's own Thai voice (Web Speech API) ---------- */
+function sayable(th){return th.replace(/\[[^\]]*\]/g,' ').replace(/([\u0E00-\u0E7F]+)\/[\u0E00-\u0E7F]+/g,'$1').replace(/\s+/g,' ').trim()}
+let sayEl=null;
+function sayThai(th,el){
+ const ss=window.speechSynthesis;
+ if(!ss||!window.SpeechSynthesisUtterance){toast('Audio isn’t supported in this browser');return}
+ ss.cancel();sayEl&&sayEl.classList.remove('speaking');
+ const u=new SpeechSynthesisUtterance(sayable(th));u.lang='th-TH';u.rate=.8;
+ const vs=ss.getVoices(),v=vs.find(x=>/^th/i.test(x.lang));
+ if(v)u.voice=v;else if(vs.length)toast('No Thai voice on this device — try another browser or phone');
+ sayEl=el||null;if(sayEl){sayEl.classList.add('speaking');u.onend=u.onerror=()=>sayEl&&sayEl.classList.remove('speaking')}
+ ss.speak(u)}
+if('speechSynthesis'in window){speechSynthesis.getVoices();speechSynthesis.addEventListener?.('voiceschanged',()=>speechSynthesis.getVoices())}
 function showBig(th,ro,en){$('#bigTh').textContent=th;$('#bigRo').textContent=ro;$('#bigEn').textContent=en;$('#big').classList.add('on')}
 
 /* ---------- phrase flashcards ----------
@@ -1647,6 +1672,7 @@ deck=(()=>{
   $('#deckPrev').addEventListener('click',back);
   $('#deckAuto').addEventListener('click',()=>setAuto(!auto));
   $('#deckBig').addEventListener('click',()=>{const c=front();c&&showBig(c.th,c.ro,c.en)});
+  $('#deckSay').addEventListener('click',()=>{const c=front();c&&sayThai(c.th,$('#deckSay'))});
   $('#deckCopy').addEventListener('click',()=>{const c=front();c&&navigator.clipboard?.writeText(c.th).then(()=>toast('Copied: '+c.th),()=>toast('Copy not available'))});
   $('#phDeck').addEventListener('keydown',e=>{
     if(e.target.closest('button'))return;

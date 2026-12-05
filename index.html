@@ -372,12 +372,20 @@ dl.kv dd{margin:0;color:var(--ink-2)}
    pointer — the dark one under it and the light one at its mirror. It
    inherits the corner rather than being told one. Text sits above it. */
 .tlt-sheen{position:absolute;inset:0;border-radius:inherit;pointer-events:none}
-/* the card face follows the page: a touch deeper on the dark page, a touch
-   lighter on the light one, so neither glares nor goes muddy */
-.ph .face,.csw-photo{--ph-face:linear-gradient(165deg,color-mix(in srgb,var(--tint) 80%,#000) 0%,color-mix(in srgb,var(--tint-2) 78%,#000) 72%)}
-[data-mode="light"] .ph .face,[data-mode="light"] .csw-photo{--ph-face:linear-gradient(165deg,color-mix(in srgb,var(--tint) 72%,#fff) 0%,color-mix(in srgb,var(--tint-2) 90%,#fff) 72%)}
-/* a soft shadow under the white text keeps it legible over the bright middle of the gradient */
-.ph .face>.en,.ph .face>.th,.ph .face>.ro,.csw-photo>.en,.csw-photo>.th,.csw-photo>.ro{text-shadow:0 1px 2px rgba(0,0,0,.18)}
+/* the card is the page's own colour — near-black on the dark page, white on
+   the light one — and the category colour lives in the light it catches:
+   a faint glow in the corner at rest, and the rim that lights up opposite
+   the pointer when it is pressed (see the tilt script) */
+.ph,.csw-card{--ph-bg:#161616;--ph-ink:#fff;--ph-ink-2:rgba(255,255,255,.74);--ph-glow:var(--tint);--ph-ring:rgba(255,255,255,.09);--ph-btn:rgba(255,255,255,.08);--ph-btn-h:rgba(255,255,255,.16);--ph-btn-ink:rgba(255,255,255,.75)}
+[data-mode="light"] .ph,[data-mode="light"] .csw-card{--ph-bg:#fff;--ph-ink:#141414;--ph-ink-2:rgba(0,0,0,.64);--ph-glow:var(--tint-2);--ph-ring:rgba(0,0,0,.08);--ph-btn:rgba(0,0,0,.05);--ph-btn-h:rgba(0,0,0,.1);--ph-btn-ink:rgba(0,0,0,.6)}
+.ph .face,.csw-card .csw-photo{--ph-face:radial-gradient(85% 65% at 0% 0%,color-mix(in srgb,var(--ph-glow) 18%,transparent) 0%,transparent 72%),var(--ph-bg);color:var(--ph-ink);box-shadow:inset 0 0 0 1px var(--ph-ring)}
+.ph .en,.csw-card .csw-photo .en{color:var(--ph-ink)}
+.ph .th,.csw-card .csw-photo .th{color:var(--ph-ink-2)}
+.ph .k,.csw-card .csw-photo .k,.ph .ro,.csw-card .csw-photo .ro{color:var(--ph-glow)}
+.ph .cp{background:var(--ph-btn);color:var(--ph-btn-ink)}
+.ph .cp:hover{background:var(--ph-btn-h)}
+.ph .th[data-say]:hover{background:var(--ph-btn)}
+.csw-tag{box-shadow:0 0 0 1px rgba(0,0,0,.08)}
 .ph .face>.k,.ph .face>.en,.ph .face>.th,.ph .face>.ro,.csw-photo>.k,.csw-photo>.en,.csw-photo>.th,.csw-photo>.ro{position:relative}
 /* the flashcard's slab is the frame there, so the face tilts inside it */
 .csw-card{perspective:800px}
@@ -1619,7 +1627,7 @@ const tilt=(()=>{
     /* the pointer as a PERCENTAGE, so the gradient lands in the same
        place whatever size the card is drawn at */
     const px=(x+1)/2*100, py=(y+1)/2*100, dark=SHADE/100*.55*l, rim=SHADE/100*.34*l;
-    t.sheen.style.backgroundImage=l<.001?'':`radial-gradient(42% 34% at ${px}% ${py}%,rgba(9,14,28,${dark}) 0%,rgba(9,14,28,0) 100%),radial-gradient(52% 42% at ${100-px}% ${100-py}%,rgba(255,255,255,${rim}) 0%,rgba(255,255,255,0) 100%)`}
+    t.sheen.style.backgroundImage=l<.001?'':`radial-gradient(42% 34% at ${px}% ${py}%,rgba(9,14,28,${dark}) 0%,rgba(9,14,28,0) 100%),radial-gradient(52% 42% at ${100-px}% ${100-py}%,color-mix(in srgb,var(--ph-glow) ${(rim/.204*70).toFixed(1)}%,transparent) 0%,transparent 100%)`}
   /* Frames, not milliseconds: damping is RAISED to dt rather than
      multiplied by it, so a dropped frame decays the same energy as the
      two it replaced. The loop parks itself the moment it settles. */

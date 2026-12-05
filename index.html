@@ -125,6 +125,10 @@ h1,h2,h3,h4{font-family:var(--head);font-weight:600;letter-spacing:-.02em;margin
 .sec-head .kicker{font-size:13px;color:var(--faint);font-family:var(--head)}
 .sec-head h2{font-size:clamp(28px,4.4vw,42px);line-height:1.1;margin-top:6px}
 .sec-head p{color:var(--muted);max-width:520px;margin:10px 0 0}
+/* phrases: the kicker lines up with the first line of the intro */
+#p-phrases .sec-head{align-items:flex-start}
+#p-phrases .sec-head p{margin-top:0}
+#p-phrases .sec-head .kicker{margin-top:2px} /* centres the 13px kicker on the 15px line */
 
 /* segmented sub-tabs */
 .seg-wrap{position:sticky;top:64px;z-index:30;background:linear-gradient(var(--bg) 70%,transparent);padding:10px 0 18px;margin-bottom:4px}

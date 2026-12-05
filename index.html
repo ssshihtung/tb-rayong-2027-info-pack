@@ -149,9 +149,12 @@ h1,h2,h3,h4{font-family:var(--head);font-weight:600;letter-spacing:-.02em;margin
 .clamp.open{-webkit-line-clamp:unset}
 
 /* editions */
-.editions{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.editions{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 @media (max-width:860px){.editions{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.ed{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:18px}
+.ed{position:relative;display:block;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:18px;text-decoration:none;transition:border-color .2s,transform .2s}
+a.ed:hover{border-color:var(--line-2);transform:translateY(-2px)}
+.ed .arrow{position:absolute;top:16px;right:16px;width:30px;height:30px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;transition:background .2s,color .2s}
+a.ed:hover .arrow{background:#fff;color:#000}
 .ed .y{font-family:var(--head);font-size:28px;font-weight:600;letter-spacing:-.02em}
 .ed .c{font-weight:600}
 .ed .t{color:var(--muted);font-size:13px;margin-top:4px}
@@ -491,11 +494,10 @@ footer{border-top:1px solid var(--line);margin-top:40px}
     </div>
     <h3 style="margin:34px 0 14px;font-size:20px">Editions</h3>
     <div class="editions">
-      <div class="ed"><div class="y">2018</div><div class="c">Krabi</div><div class="t">Edge of the Wonderland · 2 Nov 2018 – Feb/Mar 2019 · Inaugural edition</div></div>
-      <div class="ed"><div class="y">2021</div><div class="c">Korat</div><div class="t">Butterflies Frolicking on the Mud: Engendering Sensible Capital · 18 Dec 2021 – 31 Mar 2022 (Nakhon Ratchasima)</div></div>
-      <div class="ed"><div class="y">2023</div><div class="c">Chiang Rai</div><div class="t">The Open World · 9 Dec 2023 – 30 Apr 2024</div></div>
+      <a class="ed" href="https://www.e-flux.com/announcements/227440/the-first-thailand-biennaleedge-of-the-wonderland" target="_blank" rel="noopener"><span class="arrow" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></span><div class="y">2018</div><div class="c">Krabi</div><div class="t">Edge of the Wonderland · 2 Nov 2018 – Feb/Mar 2019 · Inaugural edition</div></a>
+      <a class="ed" href="https://www.e-flux.com/announcements/396556/butterflies-frolicking-on-the-mud-engendering-sensible-capital" target="_blank" rel="noopener"><span class="arrow" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></span><div class="y">2021</div><div class="c">Korat</div><div class="t">Butterflies Frolicking on the Mud: Engendering Sensible Capital · 18 Dec 2021 – 31 Mar 2022 (Nakhon Ratchasima)</div></a>
+      <a class="ed" href="https://www.e-flux.com/announcements/526669/thailand-biennale-chiang-rai-2023the-open-world" target="_blank" rel="noopener"><span class="arrow" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></span><div class="y">2023</div><div class="c">Chiang Rai</div><div class="t">The Open World · 9 Dec 2023 – 30 Apr 2024</div></a>
       <div class="ed"><div class="y">2025</div><div class="c">Phuket</div><div class="t">Eternal [Kalpa] · 29 Nov 2025 – 30 Apr 2026</div></div>
-      <div class="ed now"><div class="y">2027</div><div class="c">Rayong</div><div class="t">Sin-Samudr, Turning Currents · Dec 2027 – Apr 2028</div></div>
     </div>
   </div>
 

@@ -314,6 +314,92 @@ dl.kv dd{margin:0;color:rgba(255,255,255,.85)}
 .big-phrase .en{font-size:16px;color:var(--muted);margin-top:4px}
 .big-phrase .hint{font-size:12.5px;color:var(--faint);margin-top:30px}
 
+/* phrase deck: Bencho's Card swap (bencho.dev, MIT — bencho.dev/licence) */
+.ph-deck{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:28px;align-items:center;justify-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px 20px}
+@media (max-width:760px){.ph-deck{grid-template-columns:1fr;gap:18px;padding:20px 8px}}
+.ph-deck[hidden],.ph-grid[hidden]{display:none}
+.ph-deck:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.deck-side{width:100%;max-width:300px}
+.deck-count{font-family:var(--head);font-size:40px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+.deck-count small{font-size:18px;color:var(--faint);font-weight:500}
+.deck-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.deck-btns .btn{font-size:13.5px;padding:8px 14px}
+.deck-btns .btn[aria-pressed=true]{background:#fff;color:#000}
+.deck-hint{font-size:12.5px;color:var(--faint);margin-top:14px}
+
+/* ══ Card swap ════════════════════════════════════════════
+   A stack in depth; each card's slot arrives as --t. Cards are the
+   slab, a title row and a photo with a concentric corner. No shadows:
+   depth is the stack and a hairline edge.
+   Bencho's tokens, mapped on the component's own root so nothing
+   leaks out: the slab is this page's raised surface, the ink is its
+   text colour. --t is per card, set by the script. */
+.csw {
+  --fill-slab: var(--surface-3);
+  --fill-on: var(--text);
+  position: relative;
+  max-width: 100%;
+  user-select: none;
+  -webkit-user-select: none;}
+
+.csw-stage {
+  position: absolute;
+  left: 16px;
+  bottom: 24px;
+  /* flat, so paint order is the z-index: a card sent back goes behind
+     at once. The origin is the block's middle, where it was on .csw */
+  perspective: 1000px;
+  perspective-origin: 154px 109px;}
+
+/* a card is a photo in a thin slab frame, its corner concentric
+   with the photo's, and a solid label pill in the corner. Here the
+   photo is a tinted face carrying the phrase */
+.csw-card {
+  position: absolute;
+  inset: 0;
+  padding: 3px;
+  border-radius: 20px;
+  background: var(--fill-slab, #fff);
+  color: var(--fill-on, #17181a);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--fill-on, #17181a) 12%, transparent);
+  transform: var(--t);
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1), opacity 0s;
+  backface-visibility: hidden;}
+
+/* cards past the fourth slot all wait in it, so their hairlines would
+   pile up into one bright edge: they hide, but only once the card sent
+   back has finished travelling there */
+.csw-card[data-deep] { opacity: 0; transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1), opacity 0s 600ms; }
+
+.csw-card[data-front] { cursor: grab; touch-action: none; }
+
+.csw-card[data-front]:active { cursor: grabbing; }
+
+.csw-photo {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 18px 18px 58px;
+  border-radius: 17px;
+  background: linear-gradient(160deg, var(--tint), #161616 75%);
+  pointer-events: none;}
+.csw-photo .k{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.55)}
+.csw-photo .th{font-family:"Noto Sans Thai",var(--body);font-size:30px;font-weight:600;line-height:1.35;margin-top:auto;overflow-wrap:anywhere}
+.csw-photo .ro{font-size:15px;color:var(--accent);margin-top:6px}
+.csw-photo .en{font-size:13.5px;color:rgba(255,255,255,.7);margin-top:4px}
+
+.csw-tag {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--fill-slab, #fff);
+  font-size: 13px;
+  font-weight: 500;
+  pointer-events: none;}
+
 /* toast */
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:#fff;color:#000;font-size:13.5px;font-weight:500;padding:9px 16px;border-radius:999px;transition:.25s;z-index:90;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -1115,7 +1201,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 <section class="page" id="p-phrases">
   <div class="sec-head">
     <div><div class="kicker">Useful Thai phrases</div><h2>Speak slowly, smile</h2></div>
-    <p>Learning a few Thai words makes everyday interactions easier. Pronunciation is approximate. Tap a card to show it full-screen to someone — or copy the Thai script.</p>
+    <p>Learning a few Thai words makes everyday interactions easier. Pronunciation is approximate. Browse as a grid or as flashcards. Show a phrase full-screen to someone — or copy the Thai script.</p>
   </div>
   <div class="card tight" style="margin-bottom:18px">
     <span class="label">A note on politeness</span>
@@ -1125,8 +1211,24 @@ footer{border-top:1px solid var(--line);margin-top:40px}
   <div class="filters">
     <div class="seg" id="phCat" style="width:auto"></div>
     <input class="input" id="phQ" placeholder="Search English, Thai or romanised…" style="flex:1;min-width:200px">
+    <div class="toggle" role="tablist" id="phView" aria-label="Layout"><button aria-selected="true" data-v="grid">Grid</button><button aria-selected="false" data-v="cards">Flashcards</button></div>
   </div>
   <div class="ph-grid" id="phList"></div>
+  <div class="ph-deck" id="phDeck" tabindex="0" aria-label="Phrase flashcards" hidden>
+    <div class="csw" id="csw"><div class="csw-stage" id="cswStage"></div></div>
+    <div class="deck-side">
+      <span class="label">Flashcards</span>
+      <div class="deck-count" id="deckCount">1 <small>/ 1</small></div>
+      <div class="deck-btns">
+        <button class="btn btn-ghost" id="deckPrev">← Back</button>
+        <button class="btn btn-primary" id="deckNext">Next →</button>
+        <button class="btn btn-ghost" id="deckBig">Show full screen</button>
+        <button class="btn btn-ghost" id="deckCopy">Copy Thai</button>
+        <button class="btn btn-ghost" id="deckAuto" aria-pressed="false">Auto</button>
+      </div>
+      <p class="deck-hint">Press the front card, or drag and fling it, to send it to the back. Arrow keys work too.</p>
+    </div>
+  </div>
   <div class="note" style="margin-top:18px"><b style="color:#fff">Practical tip:</b> keep the Thai name and address of your accommodation, research site or meeting point saved on your phone. Showing a map pin or written address is often easier than pronouncing a place name.</div>
 </section>
 
@@ -1346,12 +1448,14 @@ const PH={
  research:['Research & visits',[['ขอเข้าไปได้ไหม','kho khao pai dai mai','May I come in?'],['ขอถ่ายรูปได้ไหม','kho thai-roop dai mai','May I take a photo?'],['ถ่ายวิดีโอได้ไหม','thai video dai mai','May I record a video?'],['ขอสัมภาษณ์ได้ไหม','kho sam-phat dai mai','May I conduct an interview?'],['ขอถามได้ไหม','kho tham dai mai','May I ask a question?'],['ฉันเป็นศิลปิน','chan pen sinlapin','I am an artist'],['ฉันกำลังทำวิจัย','chan kam-lang tham wijai','I am doing research'],['ฉันมาจาก [ชื่อสถานที่]','chan ma jak [place name]','I am from [place name]'],['ขอบคุณที่ให้เข้าชม','khop-khun thee hai khao-chom','Thank you for welcoming me / allowing me to visit']]],
  words:['Signs & words',[['ห้องน้ำ','hong-nam','Toilet'],['ทางเข้า','thang-khao','Entrance'],['ทางออก','thang-ok','Exit'],['ระวัง','ra-wang','Be careful'],['ห้ามเข้า','ham khao','Do not enter'],['เปิด','poet','Open'],['ปิด','pit','Closed'],['วันนี้','wan-nee','Today'],['พรุ่งนี้','phrung-nee','Tomorrow'],['น้ำ','nam','Water']]]
 };
-const phState={cat:'all',q:'',pol:store.get('tbr-pol')||'both'};
+let deck=null; /* the flashcard deck, built further down */
+const phState={cat:'all',q:'',pol:store.get('tbr-pol')||'both',view:store.get('tbr-phview')==='cards'?'cards':'grid'};
 function pol(th,ro){if(phState.pol==='khrap')return[th.replace('ครับ/ค่ะ','ครับ'),ro.replace('khrap/kha','khrap')];if(phState.pol==='kha')return[th.replace('ครับ/ค่ะ','ค่ะ'),ro.replace('khrap/kha','kha')];return[th,ro]}
 function renderPh(){
  $('#phCat').innerHTML=`<button data-v="all" aria-selected="${phState.cat==='all'}">All</button>`+Object.entries(PH).map(([k,v])=>`<button data-v="${k}" aria-selected="${phState.cat===k}">${v[0]}</button>`).join('');
  const q=phState.q.toLowerCase();let out=[];
- for(const[k,[n,list]]of Object.entries(PH)){if(phState.cat!=='all'&&phState.cat!==k)continue;for(const p of list){if(q&&!p.join(' ').toLowerCase().includes(q))continue;out.push(p)}}
+ for(const[k,[n,list]]of Object.entries(PH)){if(phState.cat!=='all'&&phState.cat!==k)continue;for(const p of list){if(q&&!p.join(' ').toLowerCase().includes(q))continue;out.push(Object.assign([...p],{cat:k}))}}
+ if(phState.view==='cards'&&deck)deck.load(out);
  $('#phList').innerHTML=out.length?out.map(p=>{const[th,ro]=pol(p[0],p[1]);return`<button class="ph" data-th="${th}" data-ro="${ro}" data-en="${p[2]}"><span><span class="en">${p[2]}</span><div class="th">${th}</div><div class="ro">${ro}</div></span><span class="cp" title="Copy Thai" data-copy><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></button>`}).join(''):'<div class="empty">No phrases found.</div>';
 }
 $('#phCat').addEventListener('click',e=>{const b=e.target.closest('button');if(b){phState.cat=b.dataset.v;renderPh()}});
@@ -1360,8 +1464,131 @@ $$('#polite button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===phS
 bindToggle('polite',v=>{phState.pol=v;store.set('tbr-pol',v);renderPh()});
 $('#phList').addEventListener('click',e=>{const b=e.target.closest('.ph');if(!b)return;
  if(e.target.closest('[data-copy]')){navigator.clipboard?.writeText(b.dataset.th).then(()=>toast('Copied: '+b.dataset.th),()=>toast('Copy not available'));return}
- $('#bigTh').textContent=b.dataset.th;$('#bigRo').textContent=b.dataset.ro;$('#bigEn').textContent=b.dataset.en;$('#big').classList.add('on')});
+ showBig(b.dataset.th,b.dataset.ro,b.dataset.en)});
 $('#big').addEventListener('click',()=>$('#big').classList.remove('on'));
+function showBig(th,ro,en){$('#bigTh').textContent=th;$('#bigRo').textContent=ro;$('#bigEn').textContent=en;$('#big').classList.add('on')}
+
+/* ---------- phrase flashcards ----------
+   Bencho's "Card swap" (bencho.dev, MIT licence — bencho.dev/licence),
+   ported from React to plain DOM, with phrases in place of photos. */
+
+/* ══ Card swap ════════════════════════════════════════════
+   A stack of photo cards in depth, each a step further back and up
+   to the right, slanted. Press the front card, or drag and fling it,
+   and it goes straight to the back while the rest step forward.
+   With Auto on it also does that by itself every few seconds,
+   pausing while a pointer is on the stack.
+
+   ── A CARD IS ITS SLOT ──────────────────────────────────
+   The order is the only state: which card is in front, which is
+   behind it. A slot is a fixed transform, so moving a card is
+   changing its slot and letting the transition carry it — the card
+   sent back takes the back slot's paint order AT ONCE and travels
+   there behind the others. That needs the paint order to be the
+   z-index and not the depth, so the stage is flat (no preserve-3d)
+   and the perspective sits on the stage itself, aimed at the
+   block's middle as it was when it sat on .csw.
+
+   Sizes are larger than Bencho's, to hold Thai script, and still fit
+   a 343px phone column. A deck can hold dozens of phrases, so only
+   the first four slots are distinct: every card further back waits in
+   the fourth, under the one showing there. */
+deck=(()=>{
+  const W=340, H=430, CW=230, CH=300, STEP_X=30, STEP_Y=24, STEP_Z=70, SHOWN=4;
+  const TINT={greet:'#2d5b55',food:'#6b4a1f',go:'#2f3f6b',shop:'#5a2f5e',research:'#25553a',words:'#5e2e2a'};
+  const slot=k=>{k=Math.min(k,SHOWN-1);return `translate3d(${k*STEP_X}px, ${-k*STEP_Y}px, ${-k*STEP_Z}px) skewY(6deg)`};
+  const csw=$('#csw'), stage=$('#cswStage');
+  csw.style.width=W+'px';csw.style.height=H+'px';stage.style.width=CW+'px';stage.style.height=CH+'px';
+  let list=[], order=[], els=[];
+  /* off by default: a stack that reshuffles itself on a timer is a
+     thing that keeps moving while you are reading the page */
+  let auto=false, timer=0;
+  const every=4; /* seconds between swaps, when it is on */
+  const st={hover:false,drag:null};
+
+  const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function load(out){
+    unhook();st.drag=null;
+    list=out.map(p=>{const[th,ro]=pol(p[0],p[1]);return{th,ro,en:p[2],cat:p.cat}});
+    order=list.map((_,i)=>i);
+    stage.innerHTML=list.map((c,i)=>`<div class="csw-card" data-i="${i}" style="--tint:${TINT[c.cat]}"><div class="csw-photo"><span class="k">${esc(PH[c.cat][0])}</span><div class="th">${esc(c.th)}</div><div class="ro">${esc(c.ro)}</div><div class="en">${esc(c.en)}</div></div><div class="csw-tag">${i+1} / ${list.length}</div></div>`).join('')
+      ||'<div class="empty" style="width:'+CW+'px">No phrases found.</div>';
+    els=$$('.csw-card',stage);
+    apply();
+  }
+  /* the slot is a variable the stylesheet turns into the transform;
+     the drag writes the transform itself, which wins until it is cleared */
+  function apply(){
+    els.forEach((el,i)=>{const k=order.indexOf(i);el.style.zIndex=list.length-k;el.style.setProperty('--t',slot(k));
+      el.toggleAttribute('data-front',k===0);el.toggleAttribute('data-deep',k>=SHOWN);el.setAttribute('aria-hidden',k!==0)});
+    const f=order[0];$('#deckCount').innerHTML=list.length?`${f+1} <small>/ ${list.length}</small>`:'0 <small>/ 0</small>';
+  }
+  /* every card goes back to its slot: no drag survives a swap, so a
+     card can never be left holding where a hand once put it */
+  const settle=()=>{for(const el of els){el.style.transition='';el.style.transform=''}};
+  /* send the front card to the back: it takes the back slot now, from
+     wherever it is — the front slot, or where a drag left it */
+  const swap=()=>{if(list.length<2)return;settle();order=[...order.slice(1),order[0]];apply()};
+  const back=()=>{if(list.length<2)return;settle();order=[order[order.length-1],...order.slice(0,-1)];apply()};
+  const front=()=>list[order[0]];
+
+  /* ── the drag ────────────────────────────────────────────
+     Only the card that was grabbed moves, and the window hears the
+     gesture, so it cannot be lost off the edge of the block or picked
+     up by a card the pointer passes over. A real press takes over from
+     a scripted one. Past a little way the card is on a rubber band, so
+     a long drag cannot carry it out of the block. */
+  let unhook=()=>{};
+  stage.addEventListener('pointerdown',e=>{
+    const el=e.target.closest('.csw-card');if(!el)return;
+    const isFront=el.hasAttribute('data-front');
+    if(st.drag&&e.isTrusted&&!st.drag.real){unhook();st.drag=null;settle()}
+    if(!isFront||st.drag||e.button!==0)return;
+    st.drag={real:e.isTrusted,pid:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0,t:performance.now()};
+    el.style.transition='none';
+    const rub=d=>160*Math.tanh(d/160);
+    const mine=ev=>!!st.drag&&ev.pointerId===st.drag.pid&&ev.isTrusted===st.drag.real;
+    const mv=ev=>{
+      if(!mine(ev))return;
+      const d=st.drag;d.dx=ev.clientX-d.x;d.dy=ev.clientY-d.y;
+      const x=rub(d.dx),y=rub(d.dy);
+      el.style.transform=`${slot(0)} translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${(x*0.05).toFixed(2)}deg)`;
+    };
+    const up=ev=>{
+      if(!mine(ev))return;
+      const d=st.drag;st.drag=null;unhook();
+      const far=Math.hypot(d.dx,d.dy);
+      const quick=far/Math.max(1,performance.now()-d.t)>0.6;
+      /* a press, or a drag far or quick enough: to the back */
+      if(ev.type!=='pointercancel'&&(far<6||far>70||(quick&&far>24))){swap();return}
+      /* not far enough: it springs back into the front slot */
+      settle();
+    };
+    window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
+    unhook=()=>{window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',up);unhook=()=>{}};
+  });
+  csw.addEventListener('pointerenter',()=>{st.hover=true});
+  csw.addEventListener('pointerleave',()=>{st.hover=false});
+
+  /* the timer: one swap every few seconds, unless a hand is on it */
+  function setAuto(on){auto=on;clearInterval(timer);$('#deckAuto').setAttribute('aria-pressed',on);
+    if(on)timer=setInterval(()=>{if(!st.hover&&!st.drag&&!document.hidden&&!$('#phDeck').hidden)swap()},Math.max(1.5,every)*1000)}
+
+  $('#deckNext').addEventListener('click',swap);
+  $('#deckPrev').addEventListener('click',back);
+  $('#deckAuto').addEventListener('click',()=>setAuto(!auto));
+  $('#deckBig').addEventListener('click',()=>{const c=front();c&&showBig(c.th,c.ro,c.en)});
+  $('#deckCopy').addEventListener('click',()=>{const c=front();c&&navigator.clipboard?.writeText(c.th).then(()=>toast('Copied: '+c.th),()=>toast('Copy not available'))});
+  $('#phDeck').addEventListener('keydown',e=>{
+    if(e.target.closest('button'))return;
+    if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();swap()}
+    if(e.key==='ArrowLeft'){e.preventDefault();back()}
+  });
+  return{load,setAuto};
+})();
+function setPhView(v){phState.view=v;store.set('tbr-phview',v);$('#phList').hidden=v!=='grid';$('#phDeck').hidden=v!=='cards';if(v!=='cards')deck.setAuto(false);renderPh()}
+$$('#phView button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===phState.view));
+bindToggle('phView',setPhView);
 
 /* ---------- search palette ---------- */
 let INDEX=[];

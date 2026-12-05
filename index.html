@@ -343,14 +343,19 @@ dl.kv dd{margin:0;color:var(--ink-2)}
 .fac .sub2{color:var(--accent);font-size:13.5px;margin-bottom:12px}
 
 /* phrases */
-.ph-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-@media (max-width:700px){.ph-grid{grid-template-columns:1fr}}
-.ph{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px;text-align:left;width:100%;transition:border-color .2s,background .2s}
-.ph:hover{border-color:var(--line-2);background:var(--surface-2)}
-.ph .en{display:block;font-family:var(--head);font-size:18px;font-weight:600;line-height:1.3;letter-spacing:-.01em;color:var(--text)}
-.ph .th{font-family:"Noto Sans Thai",var(--body);font-size:15px;font-weight:400;line-height:1.4;color:var(--muted);margin-top:4px}
-.ph .ro{font-size:13px;color:var(--accent)}
-.ph .cp{flex:none;width:32px;height:32px;border-radius:10px;background:var(--surface-3);display:grid;place-items:center;color:var(--muted)}
+.ph-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+@media (max-width:520px){.ph-grid{grid-template-columns:1fr}}
+/* grid cards share the flashcard look: a tinted dark face in a thin slab frame */
+.ph{display:block;width:100%;padding:3px;border-radius:20px;background:var(--fill-slab,#fff);text-align:left;box-shadow:0 0 0 1px color-mix(in srgb,var(--fill-on,#17181a) 12%,transparent);transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s}
+.ph:hover{transform:translateY(-3px);box-shadow:0 0 0 1px color-mix(in srgb,var(--fill-on,#17181a) 18%,transparent),0 12px 28px -14px rgba(0,0,0,.5)}
+.ph:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.ph .face{position:relative;display:flex;flex-direction:column;min-height:190px;padding:16px 18px 18px;border-radius:17px;background:linear-gradient(160deg,var(--tint),#161616 75%);color:#fff}
+.ph .k{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.55);padding-right:40px}
+.ph .en{display:block;font-family:var(--head);font-size:22px;font-weight:600;line-height:1.2;letter-spacing:-.01em;color:#fff;margin-top:auto;padding-top:22px;overflow-wrap:anywhere}
+.ph .th{font-family:"Noto Sans Thai",var(--body);font-size:16px;font-weight:500;line-height:1.4;color:rgba(255,255,255,.75);margin-top:10px;overflow-wrap:anywhere}
+.ph .ro{font-size:13.5px;color:#7fd1c7;margin-top:2px}
+.ph .cp{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.12);display:grid;place-items:center;color:rgba(255,255,255,.8);transition:background .2s}
+.ph .cp:hover{background:rgba(255,255,255,.22)}
 .big-phrase{position:fixed;inset:0;z-index:80;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);display:none;place-items:center;padding:24px;text-align:center}
 .big-phrase.on{display:grid}
 .big-phrase .th{font-family:"Noto Sans Thai",sans-serif;font-size:clamp(40px,9vw,88px);font-weight:600;line-height:1.3}
@@ -1511,6 +1516,7 @@ const PH={
  research:['Research & visits',[['ขอเข้าไปได้ไหม','kho khao pai dai mai','May I come in?'],['ขอถ่ายรูปได้ไหม','kho thai-roop dai mai','May I take a photo?'],['ถ่ายวิดีโอได้ไหม','thai video dai mai','May I record a video?'],['ขอสัมภาษณ์ได้ไหม','kho sam-phat dai mai','May I conduct an interview?'],['ขอถามได้ไหม','kho tham dai mai','May I ask a question?'],['ฉันเป็นศิลปิน','chan pen sinlapin','I am an artist'],['ฉันกำลังทำวิจัย','chan kam-lang tham wijai','I am doing research'],['ฉันมาจาก [ชื่อสถานที่]','chan ma jak [place name]','I am from [place name]'],['ขอบคุณที่ให้เข้าชม','khop-khun thee hai khao-chom','Thank you for welcoming me / allowing me to visit']]],
  words:['Signs & words',[['ห้องน้ำ','hong-nam','Toilet'],['ทางเข้า','thang-khao','Entrance'],['ทางออก','thang-ok','Exit'],['ระวัง','ra-wang','Be careful'],['ห้ามเข้า','ham khao','Do not enter'],['เปิด','poet','Open'],['ปิด','pit','Closed'],['วันนี้','wan-nee','Today'],['พรุ่งนี้','phrung-nee','Tomorrow'],['น้ำ','nam','Water']]]
 };
+const PHTINT={greet:'#2d5b55',food:'#6b4a1f',go:'#2f3f6b',shop:'#5a2f5e',research:'#25553a',words:'#5e2e2a'};
 let deck=null; /* the flashcard deck, built further down */
 const phState={cat:'all',q:'',pol:store.get('tbr-pol')||'both',view:store.get('tbr-phview')==='cards'?'cards':'grid'};
 function pol(th,ro){if(phState.pol==='khrap')return[th.replace('ครับ/ค่ะ','ครับ'),ro.replace('khrap/kha','khrap')];if(phState.pol==='kha')return[th.replace('ครับ/ค่ะ','ค่ะ'),ro.replace('khrap/kha','kha')];return[th,ro]}
@@ -1519,7 +1525,7 @@ function renderPh(){
  const q=phState.q.toLowerCase();let out=[];
  for(const[k,[n,list]]of Object.entries(PH)){if(phState.cat!=='all'&&phState.cat!==k)continue;for(const p of list){if(q&&!p.join(' ').toLowerCase().includes(q))continue;out.push(Object.assign([...p],{cat:k}))}}
  if(phState.view==='cards'&&deck)deck.load(out);
- $('#phList').innerHTML=out.length?out.map(p=>{const[th,ro]=pol(p[0],p[1]);return`<button class="ph" data-th="${th}" data-ro="${ro}" data-en="${p[2]}"><span><span class="en">${p[2]}</span><div class="th">${th}</div><div class="ro">${ro}</div></span><span class="cp" title="Copy Thai" data-copy><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></button>`}).join(''):'<div class="empty">No phrases found.</div>';
+ $('#phList').innerHTML=out.length?out.map(p=>{const[th,ro]=pol(p[0],p[1]);return`<button class="ph" data-th="${th}" data-ro="${ro}" data-en="${p[2]}" style="--tint:${PHTINT[p.cat]}"><span class="face"><span class="k">${PH[p.cat][0]}</span><span class="en">${p[2]}</span><span class="th">${th}</span><span class="ro">${ro}</span><span class="cp" title="Copy Thai" data-copy><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></span></button>`}).join(''):'<div class="empty">No phrases found.</div>';
 }
 $('#phCat').addEventListener('click',e=>{const b=e.target.closest('button');if(b){phState.cat=b.dataset.v;renderPh()}});
 $('#phQ').addEventListener('input',e=>{phState.q=e.target.value;renderPh()});
@@ -1558,7 +1564,7 @@ function showBig(th,ro,en){$('#bigTh').textContent=th;$('#bigRo').textContent=ro
    the fourth, under the one showing there. */
 deck=(()=>{
   const W=340, H=430, CW=230, CH=300, STEP_X=30, STEP_Y=24, STEP_Z=70, SHOWN=4;
-  const TINT={greet:'#2d5b55',food:'#6b4a1f',go:'#2f3f6b',shop:'#5a2f5e',research:'#25553a',words:'#5e2e2a'};
+  const TINT=PHTINT;
   const slot=k=>{k=Math.min(k,SHOWN-1);return `translate3d(${k*STEP_X}px, ${-k*STEP_Y}px, ${-k*STEP_Z}px) skewY(6deg)`};
   const csw=$('#csw'), stage=$('#cswStage');
   csw.style.width=W+'px';csw.style.height=H+'px';stage.style.width=CW+'px';stage.style.height=CH+'px';

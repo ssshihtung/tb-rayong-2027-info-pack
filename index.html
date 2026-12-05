@@ -392,9 +392,9 @@ dl.kv dd{margin:0;color:var(--ink-2)}
 .csw-photo{position:relative;overflow:hidden}
 .big-phrase{position:fixed;inset:0;z-index:80;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);display:none;place-items:center;padding:24px;text-align:center}
 .big-phrase.on{display:grid}
-.big-phrase .th{font-family:"Noto Sans Thai",sans-serif;font-size:clamp(40px,9vw,88px);font-weight:600;line-height:1.3}
-.big-phrase .ro{font-size:22px;color:var(--accent);margin-top:10px}
-.big-phrase .en{font-size:16px;color:var(--muted);margin-top:4px}
+.big-phrase .en{font-family:var(--head);font-size:clamp(38px,8vw,80px);font-weight:600;line-height:1.15;letter-spacing:-.02em}
+.big-phrase .th{font-family:"Noto Sans Thai",sans-serif;font-size:clamp(24px,4.5vw,40px);font-weight:500;line-height:1.4;color:var(--muted);margin-top:18px}
+.big-phrase .ro{font-size:18px;color:var(--accent);margin-top:6px}
 .big-phrase .hint{font-size:12.5px;color:var(--faint);margin-top:30px}
 
 /* phrase deck: Bencho's Card swap (bencho.dev, MIT — bencho.dev/licence) */
@@ -1339,7 +1339,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 </footer>
 
 <div class="pal" id="pal" role="dialog" aria-label="Search"><div class="pal-box"><input id="palQ" placeholder="Search the info pack…" autocomplete="off"><div class="pal-res" id="palRes"></div></div></div>
-<div class="big-phrase" id="big" role="dialog"><div><div class="th" id="bigTh" title="Listen"></div><div class="ro" id="bigRo"></div><div class="en" id="bigEn"></div><button class="say" id="bigSay" type="button"><svg class="spk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg> Listen</button><div class="hint">Tap anywhere else to close</div></div></div>
+<div class="big-phrase" id="big" role="dialog"><div><div class="en" id="bigEn"></div><div class="th" id="bigTh" title="Listen"></div><div class="ro" id="bigRo"></div><button class="say" id="bigSay" type="button"><svg class="spk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg> Listen</button><div class="hint">Tap anywhere else to close</div></div></div>
 <div class="toast" id="toast"></div>
 
 <script>

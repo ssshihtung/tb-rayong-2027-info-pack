@@ -1,0 +1,1409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TB Rayong Info Pack</title>
+<meta name="description" content="Thailand Biennale Rayong 2027 — Sin-Samudr, Turning Currents. Info pack for invited artists.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0a; --surface:#141414; --surface-2:#1c1c1c; --surface-3:#242424;
+  --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.14);
+  --text:#fff; --muted:rgba(255,255,255,.6); --faint:rgba(255,255,255,.38);
+  --accent:#7fd1c7; --accent-2:#e9c46a; --danger:#ff7a6b;
+  --pill-bg:#fff; --pill-fg:#0a0a0a;
+  --r-lg:28px; --r-md:18px; --r-sm:12px;
+  --head:"Plus Jakarta Sans","Noto Sans Thai",Inter,system-ui,sans-serif;
+  --body:Inter,"Noto Sans Thai",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+::selection{background:var(--accent);color:#000}
+
+/* top banner + nav */
+.banner{display:flex;justify-content:center;align-items:center;gap:8px;height:28px;font-size:12.5px;color:var(--muted);border-bottom:1px solid var(--line);background:#050505}
+.banner b{color:var(--accent);font-weight:500}
+.banner .tag{border:1px solid var(--line-2);border-radius:6px;padding:0 6px;font-size:11px;color:#fff}
+header.nav{position:sticky;top:0;z-index:40;background:rgba(10,10,10,.78);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:20px;height:64px;padding:0 16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--head);font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.logo-mark{width:32px;height:32px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line-2);display:grid;place-items:center}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+.tabs::-webkit-scrollbar{display:none}
+.tab{background:none;border:0;padding:7px 12px;border-radius:999px;color:var(--muted);font-size:14px;white-space:nowrap;transition:color .15s,background .15s}
+.tab:hover{color:#fff}
+.tab[aria-selected=true]{color:#fff;background:var(--surface-2)}
+.search-btn{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 12px 7px 12px;color:var(--muted);font-size:13.5px;white-space:nowrap}
+.search-btn kbd{font:11px var(--body);color:var(--faint);margin-left:10px}
+.search-btn:hover{border-color:var(--line-2);color:#fff}
+
+main{max-width:1180px;margin:0 auto;padding:0 16px 80px}
+.page{display:none;animation:fade .35s ease}
+.page.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* hero */
+.hero{position:relative;text-align:center;padding:96px 0 72px}
+.hero::before{content:"";position:absolute;inset:0 -16px;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse 60% 70% at 50% 45%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 60% 70% at 50% 45%,#000 30%,transparent 75%);pointer-events:none;z-index:-1}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:var(--surface)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+h1,h2,h3,h4{font-family:var(--head);font-weight:600;letter-spacing:-.02em;margin:0}
+.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.08;margin:22px auto 6px;max-width:820px}
+.hero .thai{font-family:"Noto Sans Thai",var(--head);font-size:clamp(18px,2.4vw,22px);color:var(--muted);margin-bottom:18px}
+.hero p.lead{max-width:600px;margin:0 auto;color:var(--muted);font-size:16.5px}
+.hero p.lead b{color:#fff;font-weight:500}
+.cta-row{display:flex;gap:10px;justify-content:center;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:10px 18px;font-size:14.5px;font-weight:500;border:1px solid transparent;text-decoration:none;transition:transform .12s,background .15s}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--pill-bg);color:var(--pill-fg)}
+.btn-primary:hover{background:#e6e6e6}
+.btn-ghost{background:var(--surface);border-color:var(--line-2);color:#fff}
+.btn-ghost:hover{background:var(--surface-2)}
+
+.stats{display:flex;justify-content:center;gap:clamp(20px,6vw,72px);margin-top:56px;flex-wrap:wrap}
+.stat{text-align:center}
+.stat .n{font-family:var(--head);font-size:clamp(26px,3.4vw,34px);font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat .l{font-size:12.5px;color:var(--faint)}
+
+/* grid cards */
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:860px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.g2,.g3{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px;position:relative;overflow:hidden}
+.card.tight{padding:20px;border-radius:var(--r-md)}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{color:var(--muted);margin:0 0 10px}
+.card p:last-child{margin-bottom:0}
+.card-link{text-align:left;width:100%;min-height:210px;display:flex;flex-direction:column;justify-content:space-between;transition:border-color .2s,transform .2s}
+.card-link:hover{border-color:var(--line-2);transform:translateY(-2px)}
+.card-link .num{font-family:var(--head);font-size:13px;color:var(--faint)}
+.card-link h3{font-size:22px;margin-top:40px}
+.card-link .arrow{position:absolute;top:22px;right:22px;width:34px;height:34px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;transition:background .2s,color .2s}
+.card-link:hover .arrow{background:#fff;color:#000}
+.card-link .art{position:absolute;right:-30px;bottom:-30px;opacity:.5;pointer-events:none}
+
+/* section head */
+.sec-head{padding:64px 0 26px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.sec-head .kicker{font-size:13px;color:var(--faint);font-family:var(--head)}
+.sec-head h2{font-size:clamp(28px,4.4vw,42px);line-height:1.1;margin-top:6px}
+.sec-head p{color:var(--muted);max-width:520px;margin:10px 0 0}
+
+/* segmented sub-tabs */
+.seg-wrap{position:sticky;top:64px;z-index:30;background:linear-gradient(var(--bg) 70%,transparent);padding:10px 0 18px;margin-bottom:4px}
+.seg{display:flex;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px;overflow-x:auto;scrollbar-width:none;width:max-content;max-width:100%}
+.seg::-webkit-scrollbar{display:none}
+.seg button{background:none;border:0;border-radius:999px;padding:7px 14px;font-size:13.5px;color:var(--muted);white-space:nowrap;transition:background .15s,color .15s}
+.seg button:hover{color:#fff}
+.seg button[aria-selected=true]{background:#fff;color:#000;font-weight:500}
+.sub{display:none;animation:fade .3s ease}
+.sub.on{display:block}
+
+/* prose */
+.prose{max-width:760px}
+.prose h3{font-size:24px;margin:0 0 14px}
+.prose h4{font-size:16px;margin:26px 0 8px;font-weight:600}
+.prose p{color:rgba(255,255,255,.74);margin:0 0 14px}
+.prose b,.prose strong{color:#fff;font-weight:600}
+.split{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:860px){.split{grid-template-columns:1fr}}
+.quote{font-family:var(--head);font-size:clamp(19px,2.4vw,24px);line-height:1.4;letter-spacing:-.01em;font-weight:500}
+.quote em{font-style:normal;color:var(--accent)}
+.label{display:inline-block;font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--faint);margin-bottom:10px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:3px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.chip.acc{color:var(--accent);border-color:rgba(127,209,199,.3);background:rgba(127,209,199,.08)}
+.chip.warm{color:var(--accent-2);border-color:rgba(233,196,106,.3);background:rgba(233,196,106,.08)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.ext{display:inline-flex;align-items:center;gap:6px;color:var(--accent);text-decoration:none;font-size:14px}
+.ext:hover{text-decoration:underline}
+.note{border-left:2px solid var(--accent-2);padding:4px 0 4px 14px;color:var(--muted);font-size:14px;margin:14px 0}
+.stack>*+*{margin-top:14px}
+
+/* accordion */
+.acc-item{border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);overflow:hidden}
+.acc-item+.acc-item{margin-top:8px}
+.acc-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;background:none;border:0;text-align:left;font-family:var(--head);font-size:16px;font-weight:600;letter-spacing:-.01em}
+.acc-btn .meta{font-family:var(--body);font-size:12.5px;color:var(--faint);font-weight:400;margin-left:8px}
+.acc-btn .pm{flex:none;width:26px;height:26px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;transition:transform .25s}
+.acc-item.open .pm{transform:rotate(45deg)}
+.acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.acc-item.open .acc-body{grid-template-rows:1fr}
+.acc-body>div{overflow:hidden}
+.acc-body .inner{padding:0 20px 18px;color:rgba(255,255,255,.72)}
+.acc-body .inner p{margin:0 0 12px}
+.acc-body .inner b{color:#fff}
+
+/* people */
+.person{display:flex;flex-direction:column;gap:12px}
+.avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-family:var(--head);font-weight:600;font-size:16px;color:#000}
+.person .role{font-size:12.5px;color:var(--faint)}
+.more{background:none;border:0;padding:0;color:var(--accent);font-size:14px}
+.clamp{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.clamp.open{-webkit-line-clamp:unset}
+
+/* editions */
+.editions{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media (max-width:860px){.editions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ed{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:18px}
+.ed .y{font-family:var(--head);font-size:28px;font-weight:600;letter-spacing:-.02em}
+.ed .c{font-weight:600}
+.ed .t{color:var(--muted);font-size:13px;margin-top:4px}
+.ed.now{border-color:rgba(127,209,199,.45);background:linear-gradient(160deg,rgba(127,209,199,.12),var(--surface) 60%)}
+
+/* district map */
+.map-wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px}
+@media (max-width:860px){.map-wrap{grid-template-columns:1fr}}
+.map svg{width:100%;height:auto;display:block}
+.map .d{fill:var(--surface-2);stroke:#0a0a0a;stroke-width:2;cursor:pointer;transition:fill .2s}
+.map .d.coast{fill:#1f2a29}
+.map .d:hover,.map .d.sel{fill:var(--accent)}
+.map text{font:600 11px var(--body);fill:rgba(255,255,255,.7);pointer-events:none}
+.map .d.sel+text,.map g:hover text{fill:#000}
+.dist-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.dist-list button{border:1px solid var(--line);background:var(--surface-2);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--muted)}
+.dist-list button.sel{background:#fff;color:#000}
+
+/* timeline */
+.tl{position:relative;padding-left:28px}
+.tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line-2);border-radius:2px}
+.tl-item{position:relative;padding:0 0 22px}
+.tl-item::before{content:"";position:absolute;left:-25px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--faint)}
+.tl-item.now::before{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 5px rgba(127,209,199,.18)}
+.tl-item.past::before{background:var(--faint)}
+.tl-item .when{font-size:12.5px;color:var(--faint);font-variant-numeric:tabular-nums}
+.tl-item .what{font-family:var(--head);font-weight:600;font-size:16.5px}
+.tl-item .who{font-size:13px;color:var(--muted)}
+
+/* gantt */
+.gantt{overflow-x:auto}
+.gantt-in{min-width:680px}
+.g-row{display:grid;grid-template-columns:190px 1fr;align-items:center;gap:12px;padding:7px 0;border-top:1px solid var(--line)}
+.g-row:first-child{border-top:0}
+.g-name{font-size:13px;color:var(--muted)}
+.g-track{position:relative;height:22px;display:grid;grid-template-columns:repeat(17,1fr)}
+.g-track i{border-left:1px dashed rgba(255,255,255,.05)}
+.g-bar{position:absolute;top:3px;height:16px;border-radius:999px;background:var(--surface-3);border:1px solid var(--line-2)}
+.g-bar.a{background:rgba(127,209,199,.75);border-color:transparent}
+.g-bar.b{background:rgba(233,196,106,.75);border-color:transparent}
+.g-bar.c{background:#fff;border-color:transparent}
+.g-bar.d{background:rgba(255,122,107,.75);border-color:transparent}
+.g-head{display:grid;grid-template-columns:190px 1fr;gap:12px;font-size:11px;color:var(--faint);padding-bottom:6px}
+.g-months{display:grid;grid-template-columns:repeat(17,1fr);text-align:left}
+.g-today{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--accent);border-radius:2px}
+
+/* models */
+.model{cursor:pointer;transition:border-color .2s}
+.model .icon{width:44px;height:44px;border-radius:14px;background:var(--surface-2);display:grid;place-items:center;margin-bottom:28px}
+.model[aria-pressed=true]{border-color:rgba(255,255,255,.4)}
+
+/* budget */
+.fee{display:flex;align-items:baseline;gap:8px;font-family:var(--head);font-weight:600;letter-spacing:-.03em}
+.fee .amt{font-size:clamp(40px,6vw,56px);font-variant-numeric:tabular-nums}
+.fee .cur{font-size:18px;color:var(--muted)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:14px 0 0}
+.steps li{counter-increment:s;position:relative;padding:0 0 14px 40px;color:rgba(255,255,255,.75)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--surface-3);display:grid;place-items:center;font-size:12.5px;font-weight:600;color:#fff}
+.split-bar{display:flex;height:42px;border-radius:12px;overflow:hidden;margin-top:14px;font-size:13px;font-weight:600}
+.split-bar div{display:grid;place-items:center;color:#000}
+.who-pays{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:860px){.who-pays{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.wp{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:18px}
+.wp .k{font-family:var(--head);font-weight:600;font-size:15.5px}
+.wp .v{font-size:13px;margin-top:10px}
+.toggle{display:inline-flex;background:var(--surface-2);border-radius:999px;padding:4px;gap:2px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.toggle::-webkit-scrollbar{display:none}
+.toggle button{white-space:nowrap;flex:none;border:0;background:none;padding:6px 14px;border-radius:999px;font-size:13.5px;color:var(--muted)}
+.toggle button[aria-selected=true]{background:#fff;color:#000}
+ul.ticks{list-style:none;padding:0;margin:0}
+ul.ticks li{position:relative;padding:8px 0 8px 26px;border-top:1px solid var(--line);color:rgba(255,255,255,.78)}
+ul.ticks li:first-child{border-top:0}
+ul.ticks li::before{content:"";position:absolute;left:2px;top:15px;width:10px;height:6px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
+.warn{display:flex;gap:12px;align-items:flex-start;background:rgba(255,122,107,.07);border:1px solid rgba(255,122,107,.25);border-radius:var(--r-md);padding:14px 16px;color:rgba(255,255,255,.85);font-size:14px}
+.warn svg{flex:none;color:var(--danger);margin-top:2px}
+
+/* checklist */
+.check{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;background:var(--surface-2);border:1px solid transparent;cursor:pointer;user-select:none;transition:background .15s}
+.check+.check{margin-top:6px}
+.check:hover{border-color:var(--line-2)}
+.check .box{flex:none;width:20px;height:20px;border-radius:6px;border:1.5px solid var(--faint);display:grid;place-items:center;transition:background .15s,border-color .15s}
+.check.done .box{background:var(--accent);border-color:var(--accent)}
+.check.done .box::after{content:"";width:9px;height:5px;border-left:2px solid #000;border-bottom:2px solid #000;transform:rotate(-45deg) translate(1px,-1px)}
+.check.done span{color:var(--faint);text-decoration:line-through}
+.progress{height:6px;border-radius:999px;background:var(--surface-3);overflow:hidden;margin:12px 0 16px}
+.progress i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+
+/* emergency */
+.em{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media (max-width:860px){.em{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.em a{display:flex;flex-direction:column;justify-content:space-between;min-height:130px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:16px;text-decoration:none;transition:border-color .2s,background .2s}
+.em a:hover{border-color:var(--line-2);background:var(--surface-2)}
+.em .num{font-family:var(--head);font-size:34px;font-weight:600;letter-spacing:-.02em}
+.em .lbl{font-size:13px;color:var(--muted)}
+.em a.red .num{color:var(--danger)}
+.rows .r{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:11px 0;border-top:1px solid var(--line)}
+.rows .r:first-child{border-top:0}
+.rows .r .n{font-weight:500}
+.rows .r .s{font-size:12.5px;color:var(--faint)}
+.rows .r a{color:var(--accent);text-decoration:none;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px}
+.rows .r .t{font-variant-numeric:tabular-nums;color:var(--muted);font-size:13.5px;white-space:nowrap}
+.contact{display:flex;gap:14px;align-items:center}
+.contact .avatar{width:54px;height:54px;font-size:18px}
+.contact .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.contact .acts a{font-size:13px;padding:6px 12px}
+
+/* transport */
+.route{display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:600;font-size:15px;flex-wrap:wrap}
+.route .line{flex:1;min-width:30px;height:2px;background:repeating-linear-gradient(90deg,var(--faint) 0 6px,transparent 6px 10px)}
+dl.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:14px 0 0;font-size:14px}
+dl.kv dt{color:var(--faint)}
+dl.kv dd{margin:0;color:rgba(255,255,255,.85)}
+.train-tabs{margin-bottom:14px}
+
+/* directory */
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.input{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 16px;color:#fff;font:inherit;font-size:14px;outline:none;min-width:0}
+.input:focus{border-color:var(--line-2)}
+.fbtn{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font-size:13.5px;color:var(--muted)}
+.fbtn[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.dir{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:860px){.dir{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.dir{grid-template-columns:1fr}}
+.place{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:16px;display:flex;flex-direction:column;gap:8px}
+.place .n{font-weight:600;line-height:1.35}
+.place .d{font-size:13.5px;color:var(--muted)}
+.place .foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:4px}
+.place a{font-size:12.5px;color:var(--accent);text-decoration:none}
+.empty{color:var(--faint);padding:30px 0;text-align:center;grid-column:1/-1}
+
+/* events */
+.ev{display:grid;grid-template-columns:84px 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.ev:first-child{border-top:0}
+.ev .date{font-family:var(--head);font-weight:600;font-size:14px;line-height:1.3}
+.ev .date small{display:block;color:var(--faint);font-weight:500;font-size:12px}
+.ev .name{font-weight:600}
+.ev .where{font-size:13.5px;color:var(--muted)}
+
+/* facilities */
+.fac{min-height:240px;display:flex;flex-direction:column}
+.fac .ipa{font-family:var(--head);font-size:30px;font-weight:600;letter-spacing:-.02em;margin:30px 0 4px}
+.fac .sub2{color:var(--accent);font-size:13.5px;margin-bottom:12px}
+
+/* phrases */
+.ph-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:700px){.ph-grid{grid-template-columns:1fr}}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px;text-align:left;width:100%;transition:border-color .2s,background .2s}
+.ph:hover{border-color:var(--line-2);background:var(--surface-2)}
+.ph .en{font-size:12.5px;color:var(--faint)}
+.ph .th{font-family:"Noto Sans Thai",var(--body);font-size:19px;font-weight:500;line-height:1.4}
+.ph .ro{font-size:14px;color:var(--accent)}
+.ph .cp{flex:none;width:32px;height:32px;border-radius:10px;background:var(--surface-3);display:grid;place-items:center;color:var(--muted)}
+.big-phrase{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.86);backdrop-filter:blur(8px);display:none;place-items:center;padding:24px;text-align:center}
+.big-phrase.on{display:grid}
+.big-phrase .th{font-family:"Noto Sans Thai",sans-serif;font-size:clamp(40px,9vw,88px);font-weight:600;line-height:1.3}
+.big-phrase .ro{font-size:22px;color:var(--accent);margin-top:10px}
+.big-phrase .en{font-size:16px;color:var(--muted);margin-top:4px}
+.big-phrase .hint{font-size:12.5px;color:var(--faint);margin-top:30px}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:#fff;color:#000;font-size:13.5px;font-weight:500;padding:9px 16px;border-radius:999px;transition:.25s;z-index:90;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* search palette */
+.pal{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);display:none;align-items:flex-start;justify-content:center;padding:12vh 16px 16px}
+.pal.on{display:flex}
+.pal-box{width:100%;max-width:580px;background:var(--surface);border:1px solid var(--line-2);border-radius:20px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.pal-box input{width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:18px 20px;color:#fff;font:inherit;font-size:16px;outline:none}
+.pal-res{max-height:52vh;overflow-y:auto;padding:6px}
+.pal-res button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:12px;padding:10px 14px}
+.pal-res button:hover,.pal-res button.hl{background:var(--surface-2)}
+.pal-res .t{font-weight:500}
+.pal-res .p{font-size:12.5px;color:var(--faint)}
+.pal-res .x{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+footer{border-top:1px solid var(--line);margin-top:40px}
+.foot-in{max-width:1180px;margin:0 auto;padding:40px 16px 60px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px;font-size:13.5px}
+@media (max-width:760px){.foot-in{grid-template-columns:1fr 1fr}}
+.foot-in h5{margin:0 0 10px;font-size:13px;color:#fff;font-weight:600}
+.foot-in a,.foot-in button.fl{display:block;color:var(--muted);text-decoration:none;background:none;border:0;padding:3px 0;text-align:left;font-size:13.5px}
+.foot-in a:hover,.foot-in button.fl:hover{color:#fff}
+.foot-in p{color:var(--faint);margin:8px 0 0}
+
+@media (max-width:620px){
+  .nav-in{gap:10px}
+  .logo span{display:none}
+  .search-btn kbd,.search-btn .st{display:none}
+  .hero{padding:64px 0 48px}
+  .card{padding:20px;border-radius:22px}
+  .sec-head{padding-top:44px}
+  .g-row,.g-head{grid-template-columns:130px 1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="banner"><b>Thailand Biennale</b> Rayong 2027 <span class="tag">Artist Info Pack</span></div>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="logo" href="#home" data-go="home">
+      <span class="logo-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7fd1c7" stroke-width="2" stroke-linecap="round"><path d="M3 9c3-3 6 3 9 0s6 3 9 0"/><path d="M3 15c3-3 6 3 9 0s6 3 9 0" stroke="#fff"/></svg></span>
+      <span>TB Rayong 2027</span>
+    </a>
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button class="tab" role="tab" data-go="home">Home</button>
+      <button class="tab" role="tab" data-go="biennale">Biennale</button>
+      <button class="tab" role="tab" data-go="rayong">Rayong</button>
+      <button class="tab" role="tab" data-go="guidelines">Guidelines</button>
+      <button class="tab" role="tab" data-go="arriving">Arriving</button>
+      <button class="tab" role="tab" data-go="phrases">Thai Phrases</button>
+    </nav>
+    <button class="search-btn" id="openPal" aria-label="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="st">Search</span><kbd>⌘K</kbd></button>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HOME ============ -->
+<section class="page" id="p-home">
+  <div class="hero">
+    <span class="eyebrow"><span class="dot"></span>Exhibition · Dec 2027 – Apr 2028</span>
+    <h1>Sin-Samudr,<br>Turning Currents</h1>
+    <div class="thai">สิน-สมุทร กระแส</div>
+    <p class="lead">An info pack for artists invited to <b>Thailand Biennale Rayong 2027</b>: the curatorial frame, the province, the participation guidelines and everything you need when you <b>arrive in Rayong</b>.</p>
+    <div class="cta-row">
+      <button class="btn btn-primary" data-go="guidelines">Artist guidelines</button>
+      <button class="btn btn-ghost" data-go="biennale">Read the concept</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n" id="cd">—</div><div class="l">days to opening</div></div>
+      <div class="stat"><div class="n">8</div><div class="l">districts</div></div>
+      <div class="stat"><div class="n">~100 km</div><div class="l">of coastline</div></div>
+      <div class="stat"><div class="n">5th</div><div class="l">edition</div></div>
+    </div>
+  </div>
+
+  <div class="grid g2">
+    <button class="card card-link" data-go="biennale">
+      <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      <span class="num">01</span>
+      <span><h3>Thailand Biennale</h3><p>OCAC, past editions, the Rayong concept and who is who.</p></span>
+    </button>
+    <button class="card card-link" data-go="rayong">
+      <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      <span class="num">02</span>
+      <span><h3>What you need to know about Rayong</h3><p>Districts, history, Phra Aphai Mani, heritage, ecology and local events.</p></span>
+    </button>
+    <button class="card card-link" data-go="guidelines">
+      <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      <span class="num">03</span>
+      <span><h3>Artist guidelines</h3><p>Participation models, project timeline, budget and how funds are released.</p></span>
+    </button>
+    <button class="card card-link" data-go="arriving">
+      <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      <span class="num">04</span>
+      <span><h3>Arriving in Rayong</h3><p>Packing, emergency contacts, transport, where to eat and the Biennale facilities.</p></span>
+    </button>
+  </div>
+
+  <div class="card" style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap">
+    <div>
+      <span class="label">Right now</span>
+      <h3 id="nowTitle" style="margin:0">Artist site visits in Rayong</h3>
+      <p id="nowSub" style="margin:4px 0 0">New commission &amp; AIR artists · Dec 2026 – Feb 2027</p>
+    </div>
+    <button class="btn btn-ghost" data-go="guidelines" data-sub="g-time">See full timeline</button>
+  </div>
+</section>
+
+<!-- ============ BIENNALE ============ -->
+<section class="page" id="p-biennale">
+  <div class="sec-head">
+    <div><div class="kicker">01 — General information</div><h2>Thailand Biennale</h2></div>
+    <p>An international exhibition of contemporary art organised by the Office of Contemporary Art and Culture, Ministry of Culture Thailand.</p>
+  </div>
+  <div class="seg-wrap"><div class="seg" role="tablist" data-group="b">
+    <button data-sub="b-concept">Rayong 2027</button>
+    <button data-sub="b-tb">About the Biennale</button>
+    <button data-sub="b-ocac">About OCAC</button>
+    <button data-sub="b-who">Who is who</button>
+  </div></div>
+
+  <div class="sub" id="b-concept">
+    <div class="split">
+      <div class="card">
+        <span class="label">Thailand Biennale Rayong 2027</span>
+        <p class="quote" style="color:#fff;margin:0 0 22px">The biennale does not resolve the tensions of currents turning back and forth between its local character and the city of the future. Instead, it <em>inhabits those currents</em>.</p>
+        <div class="prose">
+          <p>Rayong exists within two parallel currents. One is Thailand’s Eastern Economic Corridor, where refineries, ports, and supply chains shape the industrial landscape. The other is the life of its long-established communities, recorded on European maps as early as the Ayutthaya period, and its river basins, which connect inland territories to the sea.</p>
+          <p>Thailand Biennale Rayong 2027 takes the mangrove and Rayong’s coastal ecology as its working method rather than its subject. The mangrove roots exactly where salt water and fresh water meet, exposed and branching, turning sediment into land through decades of patient accumulation. It offers a way of thinking that refuses the divide between natural and cultural, mythical and material, human and non-human, instead understanding all of these as continuous and entangled with one another.</p>
+          <p>He is neither fully myth nor fully kin, neither wholly human nor wholly other. A hybrid figure whose very existence dissolves the boundary between human and non-human. Viewed through a posthuman lens, he evokes the cyborgs, engineered organisms, and more-than-human entanglements that now define Rayong's cultural and industrial landscape, where petrochemical plants and rubber plantations, migrant labor and AI systems, tidal ecologies and coastal livelihood form a single world-ecology rather than separate, opposing worlds.</p>
+          <p>Thailand Biennale Rayong in 2027 is conceived as a space of cultivation, a nurturing ground where ideas, relationships, and possibilities can emerge and grow. Like the spaces among mangrove roots that provide shelter and refuge for all forms of life — from young shrimp, shellfish, crabs, and fish before they venture into the open sea. The project seeks to create an expanded framework that broadens the horizons of local and global narratives, through processes of working together and relationships that are gradually woven and nurtured over time. Rather than creating a closed space within a fixed framework that presents meaning from a single perspective, Thailand Biennale Rayong seeks to extend beyond the temporal boundaries of the exhibition itself, to lay the foundations for something that remains after the exhibition. Much like the living root system of a mangrove, something that can continue to grow across dimensions of culture, future development, ecology, and community. Through this process, relationships can take root, grow, and be passed from one generation to the next, even beyond the receding tides of the Biennale.</p>
+          <p>The biennale takes up this inheritance as a nursery ground. Just as the gaps between mangrove roots shelter juvenile fish and shrimp until they are ready for open water, the exhibition creates conditions for stories, practices, and relationships to grow slowly and together, rather than producing a single interpretive spectacle. Its ambition extends beyond the exhibition period itself: to leave behind not a fixed monument but living root systems, cultural, ecological, and communal, capable of continuing to grow, generation after generation, long after the tide of the biennale has receded.</p>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="card tight">
+          <span class="label">Title</span>
+          <h3 style="margin:0">Sin-Samudr, Turning Currents</h3>
+          <p style="font-family:'Noto Sans Thai';margin-top:4px">สิน-สมุทร กระแส</p>
+        </div>
+        <div class="card tight">
+          <span class="label">Key ideas</span>
+          <div class="chips">
+            <span class="chip acc">Mangrove as method</span><span class="chip">Brackish water</span><span class="chip">Hybridity</span><span class="chip">Posthuman</span><span class="chip">World-ecology</span><span class="chip">Nursery ground</span><span class="chip">Legacy</span><span class="chip warm">Cultivation</span>
+          </div>
+        </div>
+        <div class="card tight">
+          <span class="label">Two currents</span>
+          <div class="rows">
+            <div class="r"><div><div class="n">Eastern Economic Corridor</div><div class="s">Refineries, ports, supply chains</div></div></div>
+            <div class="r"><div><div class="n">Long-established communities</div><div class="s">River basins linking inland to sea</div></div></div>
+          </div>
+        </div>
+        <div class="card tight">
+          <span class="label">Exhibition period</span>
+          <h3 style="margin:0">Dec 2027 – Apr 2028</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub" id="b-tb">
+    <div class="split">
+      <div class="card prose">
+        <h3>About Thailand Biennale</h3>
+        <p><b>Thailand Biennale</b> is an international exhibition of contemporary art organised by the Office of Contemporary Art and Culture (OCAC), Ministry of Culture Thailand. The project brings together local communities, public-private partners, and artist networks to promote contemporary creativity while developing host provinces into cultural tourist destinations that strengthen Thailand’s Soft Power and creative economy.</p>
+        <p>By working alongside internationally renowned artists, Thai artists and art workers gain valuable platforms to showcase work, share creative processes, build global networks, and advance local expertise in curatorial work and art management. Through these artistic exchanges, the initiative expands cultural tourism, generates economic opportunities, preserves local heritage, and steadily elevates Thailand's international standing in contemporary art.</p>
+        <a class="ext" href="https://www.instagram.com/thailand_biennale/" target="_blank" rel="noopener">@thailand_biennale on Instagram ↗</a>
+      </div>
+      <div class="card tight">
+        <span class="label">A biennale that travels</span>
+        <p>Each edition is hosted by a different province, turning the host into a cultural destination.</p>
+      </div>
+    </div>
+    <h3 style="margin:34px 0 14px;font-size:20px">Editions</h3>
+    <div class="editions">
+      <div class="ed"><div class="y">2018</div><div class="c">Krabi</div><div class="t">Edge of the Wonderland · 2 Nov 2018 – Feb/Mar 2019 · Inaugural edition</div></div>
+      <div class="ed"><div class="y">2021</div><div class="c">Korat</div><div class="t">Butterflies Frolicking on the Mud: Engendering Sensible Capital · 18 Dec 2021 – 31 Mar 2022 (Nakhon Ratchasima)</div></div>
+      <div class="ed"><div class="y">2023</div><div class="c">Chiang Rai</div><div class="t">The Open World · 9 Dec 2023 – 30 Apr 2024</div></div>
+      <div class="ed"><div class="y">2025</div><div class="c">Phuket</div><div class="t">Eternal [Kalpa] · 29 Nov 2025 – 30 Apr 2026</div></div>
+      <div class="ed now"><div class="y">2027</div><div class="c">Rayong</div><div class="t">Sin-Samudr, Turning Currents · Dec 2027 – Apr 2028</div></div>
+    </div>
+  </div>
+
+  <div class="sub" id="b-ocac">
+    <div class="grid g3">
+      <div class="card" style="grid-column:1/-1">
+        <span class="label">Office of Contemporary Art and Culture, Ministry of Culture</span>
+        <h3 style="font-size:26px">About OCAC</h3>
+        <p style="max-width:720px">Government agency under Thailand’s Ministry of Culture, established in 2002 to strengthen Thailand's artistic and cultural heritage by connecting tradition with contemporary creativity. Supports a unified and comprehensive approach to arts and culture under the Ministry of Culture, in addition to the Fine Arts Department (est. 1911) and the Department of Cultural Promotion (est. 1958).</p>
+      </div>
+      <div class="card tight"><span class="label">History &amp; identity</span><h3>Est. 2002</h3><p>Connecting tradition with contemporary creativity under the Ministry of Culture.</p></div>
+      <div class="card tight"><span class="label">Vision (2023 – 2027)</span><p style="color:#fff">To be a leading national and international organisation that leverages contemporary arts and culture to foster a creative, inclusive, and sustainable society and economy.</p></div>
+      <div class="card tight"><span class="label">Mission</span><p>Promote and support the use of cultural capital and contemporary arts and culture to enhance public awareness, deepen understanding, and create value for society. Strengthen collaboration among contemporary arts and cultural networks to advance artistic and cultural development at both the national and international levels.</p></div>
+    </div>
+  </div>
+
+  <div class="sub" id="b-who">
+    <h3 style="font-size:20px;margin-bottom:14px">Artistic Director team</h3>
+    <div class="grid g2">
+      <div class="card person">
+        <div class="avatar" style="background:#7fd1c7">ji</div>
+        <div><h3 style="margin:0">jiandyin</h3><div class="role">Jiradej Meemalai &amp; Pornpilai Meemalai · Artistic Directors</div></div>
+        <p class="clamp">jiandyin is an interdisciplinary artist and curatorial duo active since 2002. Their work is research-oriented, rooted in tangible and often overlooked realities — whether historical, political, social, and marginalization, body of work approaches upon various modes of expression and wide range of disciplines and mediums, through collaborations and social engagement. jiandyin is founder of Baan Noorg Collaborative Arts and Culture since 2011.</p>
+        <button class="more">Read more</button>
+      </div>
+      <div class="card person">
+        <div class="avatar" style="background:#e9c46a">BN</div>
+        <div><h3 style="margin:0">Baan Noorg Collaborative Arts and Culture</h3><div class="role">Nongpho, Photharam, Ratchaburi · บ้านนอก</div></div>
+        <p class="clamp">A non-profit, artist-run initiative, as well as a fundamental strategy for community development through artistic and cultural collaboration and a service provider for artistic practice (Baan Noorg; noun — country; countryside; rural area; upcountry). Baan Noorg's board of committees include jiandyin, Shih-Tung Lo, Chia-Wei Hsu and Sakarin Krue-On, with Awika Samukrsaman, Krittaporn Mahaweerarat, Parichat Tanapiwattanakul, Pakchira Chartpanyawut, Thanet Sabsart and Suphitchaya Khunchamni as current members. Baan Noorg aims to create possibilities for exchange, integration and co-existence within the community — locally and globally — and to build community sustainability according to the group’s motto: <b>Baan Noorg is Future is Now</b>. Baan Noorg participated in Thailand Biennale Chiang Rai, 2023 and documenta fifteen, 2022, Kassel, Germany.</p>
+        <button class="more">Read more</button>
+      </div>
+    </div>
+    <h3 style="font-size:20px;margin:34px 0 14px">Curatorial team</h3>
+    <div class="grid g3">
+      <div class="card person">
+        <div class="avatar" style="background:#b8a3ff">EL</div>
+        <div><h3 style="margin:0">Emily Shin-Jie Lee</h3><div class="role">Curator · Amsterdam</div></div>
+        <p class="clamp">Emily Shin-Jie Lee's practice explores questions of history, politics, and alternative approaches to art and education through collaborative research, exhibitions, residencies, and other discursive formats. She studied anthropology at National Taiwan University and holds a Research Master’s degree in Art Studies from the University of Amsterdam. She is currently Head of Research at Framer Framed, a platform for contemporary art, visual culture, and critical theory and practice in Amsterdam, and a PhD candidate at the Amsterdam School for Cultural Analysis (ASCA), University of Amsterdam. Her doctoral research develops the concept of para-infrastructure to rethink art residencies beyond sites of artistic production, examining how different residency models cultivate relational capacities for situated knowledge production, commoning, solidarity, and ecological engagement. She is co-founder of several cultural initiatives, including Limestone Books in Maastricht, Lightbox Photo Library in Taipei, and Hide and Seek Audiovisual Art.</p>
+        <button class="more">Read more</button>
+      </div>
+      <div class="card person">
+        <div class="avatar" style="background:#ff9f8a">GS</div>
+        <div><h3 style="margin:0">Gesyada Siregar</h3><div class="role">Curator · Indonesia</div></div>
+        <p class="clamp">Gesyada Siregar is an Indonesian art curator, researcher and award-winning educator, bridging behavioral research with a decade of hands-on experience in collaborative art practice. She graduated from the Master of Behavioral and Decision Sciences at the University of Pennsylvania, US (2026), funded by the Indonesian Endowment Fund for Education scholarship, where she received the Penn Prize for Excellence in Teaching and the Penn Award for Excellence in Applied Research in Behavioral and Decision Sciences. She took an undergraduate degree at the Jakarta Institute of Arts, majoring in Fine Arts. Her interests are prayers as technology of futurity, incomplete forms, as well as entropy, organizational behavior, network formation and heuristics in art ecosystems. As a member of Gudskul (founded by ruangrupa, Serrum, and Grafis Huru Hara), she co-initiated the Lumbung Indonesia network and co-organized Sekolah Temujalar in Lumbung 1/documenta fifteen (2022), and RING Project in the Jakarta Biennale (2021).</p>
+        <button class="more">Read more</button>
+      </div>
+      <div class="card person">
+        <div class="avatar" style="background:#9fd36b">TI</div>
+        <div><h3 style="margin:0">Tyuki Imamura</h3><div class="role">Curator · Japan</div></div>
+        <p class="clamp">Tyuki Imamura works at the intersection of art, urban planning, writing and curatorial projects. He received his B.A. in Philosophy and Art History from Bard College, New York, and MSc in Sustainable Urban Development (with distinction) from the University of Oxford. He was also a research student of Professor Yoshitaka Mori in the Global Arts program at Tokyo University of the Arts. He employs curatorial practice as a means of research and expression to unveil latent potentialities in our daily life and to invigorate community driven, grassroots actions in society.</p>
+        <button class="more">Read more</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RAYONG ============ -->
+<section class="page" id="p-rayong">
+  <div class="sec-head">
+    <div><div class="kicker">02 — What you need to know</div><h2>About Rayong <span style="font-family:'Noto Sans Thai';color:var(--muted);font-weight:500">ระยอง</span></h2></div>
+    <p>A province on Thailand’s eastern seaboard, along the Gulf of Thailand — known for beaches, islands and tropical fruit, and central to the country’s industrial economy.</p>
+  </div>
+  <div class="seg-wrap"><div class="seg" role="tablist" data-group="r">
+    <button data-sub="r-geo">Geography</button>
+    <button data-sub="r-hist">Past → Present</button>
+    <button data-sub="r-people">People &amp; Tongue</button>
+    <button data-sub="r-aphai">Phra Aphai Mani</button>
+    <button data-sub="r-heritage">Cultural Heritage</button>
+    <button data-sub="r-nature">Environment</button>
+    <button data-sub="r-future">City of the Future</button>
+    <button data-sub="r-live">Livelihood</button>
+    <button data-sub="r-sites">Historical Sites</button>
+    <button data-sub="r-events">Events</button>
+  </div></div>
+
+  <div class="sub" id="r-geo">
+    <div class="map-wrap">
+      <div class="card map">
+        <span class="label">The 8 districts · tap to explore</span>
+        <svg viewBox="0 0 520 360" aria-label="Schematic map of Rayong's eight districts">
+          <defs><pattern id="wv" width="16" height="8" patternUnits="userSpaceOnUse"><path d="M0 4 Q4 0 8 4 T16 4" fill="none" stroke="rgba(127,209,199,.18)" stroke-width="1"/></pattern></defs>
+          <rect x="0" y="270" width="520" height="90" fill="url(#wv)"/>
+          <text x="380" y="335" style="fill:rgba(127,209,199,.5);font-weight:500">Gulf of Thailand</text>
+          <g data-d="plu"><path class="d" d="M20 40 L150 30 L160 140 L40 150 Z"/><text x="58" y="92">Pluak Daeng</text></g>
+          <g data-d="nik"><path class="d" d="M150 30 L260 26 L262 130 L160 140 Z"/><text x="178" y="80">Nikhom</text><text x="178" y="94">Phatthana</text></g>
+          <g data-d="wan"><path class="d" d="M260 26 L380 20 L370 120 L262 130 Z"/><text x="290" y="80">Wang Chan</text></g>
+          <g data-d="cha"><path class="d" d="M380 20 L500 30 L490 150 L370 120 Z"/><text x="398" y="88">Khao Chamao</text></g>
+          <g data-d="bkh"><path class="d" d="M262 130 L370 120 L360 200 L250 210 Z"/><text x="283" y="170">Ban Khai</text></g>
+          <g data-d="bch"><path class="d coast" d="M40 150 L160 140 L150 250 L30 262 Z"/><text x="62" y="205">Ban Chang</text></g>
+          <g data-d="mue"><path class="d coast" d="M160 140 L262 130 L250 210 L360 200 L350 268 L150 250 Z"/><text x="200" y="232">Mueang Rayong</text></g>
+          <g data-d="kla"><path class="d coast" d="M370 120 L490 150 L480 280 L350 268 L360 200 Z"/><text x="412" y="215">Klaeng</text></g>
+          <g data-d="sam"><ellipse class="d coast" cx="262" cy="310" rx="14" ry="22"/><text x="282" y="314">Ko Samet</text></g>
+        </svg>
+        <div class="dist-list" id="distList"></div>
+      </div>
+      <div class="card" id="distInfo">
+        <span class="label" id="dLabel">District</span>
+        <h3 id="dName" style="font-size:24px">Rayong</h3>
+        <p id="dText"></p>
+        <div class="chips" id="dChips"></div>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card prose">
+        <span class="label">Overview</span>
+        <p>Rayong has a tropical monsoon climate, providing favourable conditions for a range of agricultural activities and natural ecosystems. As part of the Eastern Economic Corridor (EEC), Rayong is home to major industrial estates, natural gas facilities, petrochemical production, manufacturing and port infrastructure, making it a significant centre for investment and employment.</p>
+        <p>Located between Chonburi and Chanthaburi provinces, it is characterised by two major rivers, the <b>Rayong River</b> and the <b>Prasae River</b>. <b>Ban Chang, Mueang Rayong</b> and <b>Klaeng</b> sit along the Gulf of Thailand, forming approximately 100 km of coastline and encompassing many islands. <b>Ban Khai, Wang Chan, Pluak Daeng, Khao Chamao</b> and <b>Nikhom Phatthana</b> (the newest district) lie further inland, where the landscape is predominantly mountainous with mixed forests.</p>
+        <p style="font-size:13px;color:var(--faint)">Sources: <a class="ext" style="font-size:13px" href="https://www.weavingrayongtales.com/" target="_blank" rel="noopener">weavingrayongtales.com</a> · <a class="ext" style="font-size:13px" href="https://www.weavingrayongtales.com/e-book/" target="_blank" rel="noopener">e-book</a></p>
+      </div>
+      <div class="card">
+        <span class="label">Anecdote · what does “Rayong” mean?</span>
+        <div class="toggle" role="tablist" id="nameToggle"><button aria-selected="true" data-v="0">Boundary</button><button aria-selected="false" data-v="1">Rosewood tree</button></div>
+        <div id="nameText" style="margin-top:18px"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub" id="r-hist">
+    <div class="toggle" role="tablist" id="eraToggle" style="margin-bottom:16px"><button aria-selected="true" data-v="port">A Historic Port City</button><button aria-selected="false" data-v="future">The City of Future</button></div>
+    <div id="era-port" class="split">
+      <div class="card prose">
+        <span class="label">Trade and Subsistence Economy · Early Rattanakosin – c. 1932</span>
+        <h3>A Historic Port City</h3>
+        <p>Rayong has a history dating back to the Ayutthaya period, when maritime trade flourished along Thailand’s eastern coast. Western merchants, particularly the Dutch, established trading posts in the region, while maritime routes connected Ayutthaya with China and Japan through the eastern seaboard. The region also served as an important trading network for collecting forest products from neighbouring territories, including Cambodia and Vietnam, for export to China.</p>
+        <p>From the early Rattanakosin period onwards, Rayong developed into an important trading port in Thailand’s eastern region. As a coastal town, it served as a passage for international vessels, bringing merchants, missionaries, and foreign explorers to the area. The movement of people from diverse ethnic backgrounds contributed to the growth of multicultural communities along two major river basins: the Rayong River and the Prasae River.</p>
+        <p>The town of Rayong, located within the Rayong River basin, was originally a small settlement situated inland on the river plain. It gradually expanded towards the mouth of the Rayong River and the coastal lowlands. The former town centre later became an important harbour and shipbuilding area known as “Tha Phraek Makham Pier”.</p>
+        <p>Herbert Warington Smyth, Director of Mines during the reign of King Rama V, recorded significant events and identified Rayong as one of the largest shipbuilding centres on the peninsula. Fishing was also an important local occupation, with many fishermen involved in shrimp paste production. This became a well-known local product and a distinctive marker of Rayong.</p>
+        <p>Rayong’s economy was closely connected to maritime trade and coastal navigation, which provided convenient and efficient links between Bangkok and towns along the eastern seaboard. During the reigns of Kings Rama III and Rama V, these maritime routes continued to play an important role in regional trade and communication, with sailing ships transporting local goods and connecting coastal communities to wider commercial networks.</p>
+        <p>The growth of maritime trade also brought challenges to coastal security. Laem Samae San, also known as Cape Liant, was once known as a hiding place for pirates. Although the area was part of a prosperous trading network, its secluded location provided places for concealment. A military training facility was established in the area, where men and young men received training under military officers in preparation for duty and patrols to suppress and control piracy.</p>
+        <p>To maintain security in the waters of the Gulf of Siam, patrol vessels were organised alongside the development of Bangkok Port as an important commercial harbour. Efforts to address piracy had been undertaken since the early Rattanakosin period, including the establishment of military barracks near the mouth of the Prasae River and in Rayong town. During the reign of King Rama VI, a map of the Gulf of Thailand was produced to facilitate maritime navigation and assist merchants whose company vessels needed to enter the Prasae River to collect local goods.</p>
+      </div>
+      <div class="card tight">
+        <span class="label">Timeline</span>
+        <div class="tl">
+          <div class="tl-item past"><div class="when">Ayutthaya period</div><div class="what">Maritime trade on the eastern coast</div><div class="who">Dutch trading posts; routes to China &amp; Japan</div></div>
+          <div class="tl-item past"><div class="when">Early Rattanakosin</div><div class="what">Important eastern trading port</div><div class="who">Multicultural river-basin communities</div></div>
+          <div class="tl-item past"><div class="when">Rama III – Rama V</div><div class="what">Sailing routes to Bangkok</div><div class="who">Shipbuilding centre; shrimp paste</div></div>
+          <div class="tl-item past"><div class="when">Rama VI</div><div class="what">Map of the Gulf of Thailand</div><div class="who">Navigation into the Prasae River</div></div>
+          <div class="tl-item"><div class="when">1932 →</div><div class="what">Industrial economy begins</div><div class="who">Switch to “The City of Future”</div></div>
+        </div>
+      </div>
+    </div>
+    <div id="era-future" class="split" hidden>
+      <div class="card prose">
+        <span class="label">Capitalist / Industrial Economy · 1932 – Present</span>
+        <h3>The City of Future</h3>
+        <p>The construction of Yomjinda Road, Rayong’s first major land transport route, running parallel to the Rayong River and connecting to the inner harbour, transformed the area into a thriving commercial district. Shipyards, piers, markets, and trading businesses gradually developed along the road. During the 1950s (B.E. 2490s), the construction of several new roads significantly reshaped the city. As land transportation expanded, reliance on waterways declined, leading to the gradual silting of the Rayong River and a downturn in river-based navigation and trade. Rayong eventually underwent another major transformation, developing into an industrial city.</p>
+        <p>Rayong began to be designated as an industrial zone in 1981 under the Eastern Seaboard Development Programme, which prioritised the development of heavy industries, including petrochemicals, oil refining, automotive manufacturing, and electronics. Map Ta Phut Industrial Estate, established in 1977, was the first industrial estate in the area. This development was also aligned with the Fifth National Economic and Social Development Plan, which aimed to decentralise economic growth and extend development to regional areas. Rayong, together with Chonburi and Chachoengsao provinces, was designated as part of the <b>Eastern Economic Corridor Development (EEC)</b>.</p>
+        <p>Rayong’s advantages included its proximity to Bangkok and its connectivity to the Northeast, a major source of labour and various raw materials. The province was also considered a suitable location for bringing natural gas ashore. These factors attracted investment from foreign companies. The development strategy also aimed to establish Thailand as a regional production base for 10 targeted industries under the New Growth Engine (New S-Curve).</p>
+      </div>
+      <div class="card tight">
+        <span class="label">New S-Curve · 10 targeted industries</span>
+        <div class="chips">
+          <span class="chip">Next-gen automotive</span><span class="chip">Smart electronics</span><span class="chip">Robotics</span><span class="chip">Aviation &amp; logistics</span><span class="chip">Biofuels &amp; biochemicals</span><span class="chip">Digital technology</span><span class="chip">Medical hubs</span><span class="chip">Medical &amp; wellness tourism</span><span class="chip">Agriculture &amp; biotech</span><span class="chip">Food for the future</span>
+        </div>
+        <div class="tl" style="margin-top:22px">
+          <div class="tl-item past"><div class="when">1950s</div><div class="what">New roads reshape the city</div><div class="who">Rayong River silts up</div></div>
+          <div class="tl-item past"><div class="when">1977</div><div class="what">Map Ta Phut Industrial Estate</div></div>
+          <div class="tl-item past"><div class="when">1981</div><div class="what">Eastern Seaboard Development Programme</div></div>
+          <div class="tl-item now"><div class="when">Today</div><div class="what">Eastern Economic Corridor (EEC)</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub" id="r-people">
+    <div class="split">
+      <div class="card prose">
+        <span class="label">Convergence</span>
+        <h3>People movement</h3>
+        <p>Rayong’s growth as a trading town was closely connected to its historic port and the arrival of migrant communities. The old town centre was once an important harbour and shipbuilding area, with Tha Phraek Makham Pier located around present-day Yomjinda Road. Ships were reportedly built here for Japan. Another important landing point was Tha Pradu, which served as a pier for passenger and goods transportation.</p>
+        <p>During the Thonburi period (1767–1782), ongoing warfare created a shortage of labour, prompting the government to encourage foreigners to enter royal service and settle in the kingdom, particularly Chinese migrants. Their presence continued to grow during the early Rattanakosin period (1782–1851), when Chinese settlers became an important part of Rayong’s population and local economy. Most were <b>Teochew</b>, commonly engaged in fishing, trade and farming, while <b>Hainanese</b> migrants were more often involved in skilled trades such as shipbuilding.</p>
+        <p>By the reign of King Rama IV (1851–1868), Chinese communities had become established around Rayong’s old town. Other groups, including Malay, Vietnamese and Khmer communities, also settled in the area, adding to the town’s cultural and social diversity.</p>
+        <p>The history of migration continues to shape Rayong today. As a key hub of the EEC, the province has an active workforce of over 805,000 people and an unemployment rate under one percent, supported by a daily minimum wage adjusted to 400 baht from July 2026.</p>
+        <a class="ext" href="https://rayong.mol.go.th/news/%e0%b8%a3%e0%b8%b2%e0%b8%a2%e0%b8%87%e0%b8%b2%e0%b8%99%e0%b8%aa%e0%b8%96%e0%b8%b2%e0%b8%99%e0%b8%81%e0%b8%b2%e0%b8%a3%e0%b8%93%e0%b9%8c%e0%b8%94%e0%b9%89%e0%b8%b2%e0%b8%99%e0%b9%81%e0%b8%a3%e0%b8%87%e0%b8%87%e0%b8%b2%e0%b8%99%e0%b8%88%e0%b8%b1%e0%b8%87%e0%b8%ab%e0%b8%a7%e0%b8%b1%e0%b8%94%e0%b8%a3%e0%b8%b0%e0%b8%a2%e0%b8%ad%e0%b8%87-%e0%b8%9b%e0%b8%a3%e0%b8%b0%e0%b8%88%e0%b8%b3%e0%b9%80%e0%b8%94%e0%b8%b7%e0%b8%ad%e0%b8%99-%e0%b8%81%e0%b8%b1%e0%b8%99%e0%b8%a2%e0%b8%b2%e0%b8%a2%e0%b8%99-2569" target="_blank" rel="noopener">Rayong Labour Situation Report, Sep 2026 ↗</a>
+      </div>
+      <div class="stack">
+        <div class="card tight">
+          <span class="label">Registered migrant workers · Sep 2026</span>
+          <div class="fee"><span class="amt" style="font-size:44px">~227,000</span></div>
+          <div id="migBars" style="margin-top:14px"></div>
+        </div>
+        <div class="card tight">
+          <span class="label">Rayong Tongue</span>
+          <p>The Rayong dialect has its own accent, vocabulary and expressions, spoken mostly in rural areas — particularly <b style="color:#fff">Ban Khai</b> and <b style="color:#fff">Klaeng</b>, and parts of Mueang Rayong. Central Thai is widely spoken; some residents retain Chong and Chinese languages.</p>
+          <div style="display:flex;align-items:center;gap:14px;margin-top:12px;background:var(--surface-2);border-radius:14px;padding:14px">
+            <div style="font-family:'Noto Sans Thai';font-size:34px;font-weight:600;line-height:1">ฮิ</div>
+            <div style="font-size:13.5px;color:var(--muted)"><b style="color:#fff">“Hi”</b> — a Chong polite particle at the end of sentences, like <i>ka</i> (ค่ะ) or <i>krub</i> (ครับ) in Thai.</div>
+          </div>
+        </div>
+        <div class="card tight">
+          <span class="label">Rayong Emblem</span>
+          <p>The provincial emblem features <b style="color:#fff">Koh Samet</b>, a coconut tree and a royal pavilion built by order of King Rama VI as a residence during his visits to the island. Koh Samet, off Ban Phe in Mueang Rayong, is known for coconut trees, white sandy beaches and a lighthouse for coastal vessels.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub" id="r-aphai">
+    <div class="sec-head" style="padding-top:8px">
+      <div><div class="kicker">Land of hybridity</div><h2 style="font-size:32px">What is Phra Aphai Mani?</h2></div>
+      <a class="ext" href="https://e4thai.com/e4e/index.php?Itemid=114&catid=46:readingcate&id=4460:story-of-phra-abhai-mani&option=com_content&view=article" target="_blank" rel="noopener">Phra Aphai Mani (Easy English) ↗</a>
+    </div>
+    <div class="grid g2">
+      <div class="card"><span class="label">01</span><h3>A long subversive epic</h3><p>Composed during the early Rattanakosin period (c. 1821–1844), Sunthorn Phu’s Phra Aphai Mani is the longest poem in the Thai language and the world’s second-longest epic poem written by a single author. The protagonist, Prince Phra Aphai Mani, navigates the plot through his relationships with five different wives. However, the epic subtly subverts this power dynamic. Instead of displaying conventional masculine dominance, the male characters are often emotionally vulnerable and physically dependent on the story's autonomous, resilient women for political rescue and survival.</p></div>
+      <div class="card"><span class="label">02</span><h3>An anti-colonialist allegory</h3><p>Sunthorn Phu's awareness of European empires began in childhood. At just nine years old, he witnessed Britain colonise Sri Lanka and expand into Malaya, and later, as a royal court scholar, he watched British forces seize neighbouring Burmese territories in 1825. These real-world colonial threats heavily inspired his writing, and instead of showing Western empires as an unstoppable force, the story features highly capable local characters who actively outsmart, trade with, and resist them. As cultural scholar Sujit Wongthes stated, Sunthorn Phu cleverly used a fantasy fairy tale to disguise this sharp political critique of Western expansion. This narrative resistance is best seen in the prince’s decision to solve geopolitical conflicts using the music of his <i>pi</i> (flute), choosing peaceful diplomacy over brute military force.</p></div>
+      <div class="card"><span class="label">03</span><h3>Koh Kaeo Phitsadan ≈ Koh Samet?</h3><p>The dramatic high point of this epic occurs at Koh Kaeo Phitsadan (The Magic Crystal Island). While popular local tradition links Rayong’s Koh Samet to this legendary setting, scholarly mapping suggests that Sunthorn Phu actually placed his fictional island within the trade routes of the Andaman Sea. Within the story, this space operates as an isolated sanctuary where conventional societal hierarchies, mainland orthodoxies, and colonial boundaries are completely suspended — a multicultural, multilingual laboratory inhabited by a global community of shipwrecked international sailors living in harmony. Nevertheless, Koh Samet is still widely recognised as the real Koh Kaeo Phitsadan, and visitors come to see the epic's iconic statues.</p></div>
+      <div class="card"><span class="label">04</span><h3>The revival of Mama Mudr</h3><p>From the perspective of local residents, Phra Aphai Mani is a living part of Rayong's daily landscape. Scattered along the coastline are numerous monuments dedicated to Nang Phisuea Samudr (Mama Mudr), the tragic sea ogress. While initially erected as tourist landmarks, these statues have evolved into active spiritual shrines. Driven by her legendary reputation for unwavering devotion, locals worship her for wealth, business prosperity, and romance. Her shrines are frequently draped in vibrant fabrics and surrounded by offerings. In a poetic twist, because she famously died of a broken heart trying to reclaim her lost husband, worshippers seeking her highest blessings often present her with small statues of Phra Aphai Mani.</p></div>
+    </div>
+  </div>
+
+  <div class="sub" id="r-heritage">
+    <div class="acc" data-acc>
+      <div class="acc-item open"><button class="acc-btn">Ta Kamuk traditional textile <span class="meta">Ban Phe</span><span class="pm">+</span></button><div class="acc-body"><div><div class="inner">
+        <p>Ta Kamuk (also known as Ta Samuk) is more than a traditional textile; it is part of Rayong’s local heritage, particularly in the Ban Phe community. Historical records from 1876, during the reign of King Rama V, mention the fabric being presented to the King by Rayong’s governor during his visit to the eastern coast. The same records also describe local residents growing cotton, reflecting the area's history of textile production and weaving. A local memoir from 1944 further mentions Ta Samuk as a popular fabric of the time.</p>
+        <p>The fabric is named after a traditional woven container known locally as a “Kamuk” or “Samuk”. Its distinctive small grid pattern is created by weaving light and dark threads in alternating sequences, resembling the structure of the basket. After gradually disappearing from everyday life for almost 80 years, it was revived in 2021 and officially recognised as Rayong’s provincial fabric pattern in 2022.</p>
+        <p><b>The Rayong Traditional Fabrics Conservation Center</b> (Ban Phe Subdistrict, Mueang Rayong District) is a cultural learning hub founded by Chirapan “Fai” Sampawaponto to preserve and revitalise the region's weaving heritage, best known for reviving Ta Kamuk.</p>
+        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap"><div aria-hidden="true" style="width:120px;height:44px;border-radius:10px;background:repeating-linear-gradient(90deg,#2b2b2b 0 6px,#d8cfc0 6px 12px),repeating-linear-gradient(0deg,#2b2b2b 0 6px,#d8cfc0 6px 12px);background-blend-mode:difference"></div><a class="ext" href="https://pheculturalcouncil.wixsite.com/takamuk/post/ta-ka-muk-ta-samuk-fabric-rayong-s-local-fabric-pattern" target="_blank" rel="noopener">Read more from the Conservation Center ↗</a></div>
+      </div></div></div></div>
+      <div class="acc-item"><button class="acc-btn">Baan Don Temple Shadow Puppetry <span class="meta">Nang Yai Wat Ban Don</span><span class="pm">+</span></button><div class="acc-body"><div><div class="inner">
+        <p>The Wat Ban Don Nang Yai collection comprises approximately 200 traditional shadow puppets, believed to date back over 200 years to the late Ayutthaya period. Originally from Phatthalung province in southern Thailand, the collection was acquired around 1888 by Phraya Si Samut Phok Chai Chok Chit Songkhram (Ket Yomchinda), the first governor of Rayong, who brought the puppets to the province along with a master performer to teach local residents.</p>
+        <p>The collection was initially performed and kept at Wat Chan Udom, now the site of Rayong Hospital, before being transferred to Wat Ban Don. There, local residents continued the tradition through puppetry, narration, and Piphat musical accompaniment (วงปี่พาทย์), with performances primarily featuring episodes from the Ramayana.</p>
+        <p>After a period of decline, the tradition was revived in 1980. The Wat Ban Don Shadow Puppet Museum was established in 1991. Today, Nang Yai remains a living tradition sustained by the local community.</p>
+        <p class="note">Nang Yai = Shadow Puppet</p>
+      </div></div></div></div>
+      <div class="acc-item"><button class="acc-btn">Krajood Weaving <span class="meta">Klaeng</span><span class="pm">+</span></button><div class="acc-body"><div><div class="inner">
+        <p>Krajood weaving is a longstanding local craft in Klaeng district, using sedge plants harvested from local wetlands to produce mats and household items. The practice is documented in Sunthorn Phu’s <i>Nirat Mueang Klaeng</i> (1807), which describes local women weaving mats and refers to them as <i>suai</i> (tribute) sent to the capital. Beyond serving as a source of livelihood and trade, mat weaving was historically part of the local taxation system, connecting wetland resources and community craftsmanship to the central economy. Today, the tradition continues through community enterprise.</p>
+        <p><b>Baan Mab Lao Cha-on Krajood Weaving Group</b> (Klaeng District) comprises approximately 30 households near Jum Rung Swamp, a wetland of approximately 3,871 rai (Rayong Botanical Garden). Krajood occupies approximately 1,000 rai. Villagers historically used krajood to tie objects, weave mats and make sacks — local accounts trace woven sacks for storing sugar paid as tribute to the Ayutthaya period. The tradition has been passed down for approximately 200 years and developed into a community enterprise alongside agriculture.</p>
+      </div></div></div></div>
+    </div>
+  </div>
+
+  <div class="sub" id="r-nature">
+    <div class="card" style="margin-bottom:14px">
+      <span class="label">Mangrove &amp; community</span>
+      <p class="quote" style="color:#fff;margin:0">Mangrove forests grow along Rayong's eastern coastline, in brackish water <em>where rivers meet the sea</em> — where most fishing communities are situated.</p>
+      <p style="margin-top:12px">These ecosystems provide vital habitats and nursery grounds for diverse species. Most have been developed into public spaces and eco-tourism learning centres through collaboration between government agencies and local communities, to prevent ecological degradation while serving as the community’s “green lungs.”</p>
+    </div>
+    <div class="acc" data-acc>
+      <div class="acc-item"><button class="acc-btn">Phra Chedi Klang Nam Mangrove Forest <span class="meta">Mueang Rayong</span><span class="pm">+</span></button><div class="acc-body"><div><div class="inner">
+        <p>Once an important source of food and aquatic resources for local residents, this mangrove forest has been transformed into an urban green space through collaboration between communities, local authorities, and conservation groups — a public park and ecological learning centre officially opened in 2012, with an approximately 400-metre nature trail.</p>
+        <p>Residents have developed channels to improve tidal water circulation. One distinctive initiative is the <b>“Crab Condominiums”</b> (คอนโดปู), made of mangrove wood and natural debris to create shelters and breeding habitats for sesarmid crabs, mud crabs, and other marine life. The area also features artificial habitats for mudskippers and breeding enclosures for local shellfish.</p>
+        <p><b>The Chedi Klang Nam</b> (Pagoda in the Middle of the River) stands on an island in the Rayong River. Historically a navigational landmark signalling to sailors that they had reached Rayong, it hosts annual traditions including the Kathin Robe Offering Ceremony and the Chedi Klang Nam Robe-Wrapping Festival.</p>
+      </div></div></div></div>
+      <div class="acc-item"><button class="acc-btn">Golden Mangrove Field <span class="meta">Prasae River, Klaeng</span><span class="pm">+</span></button><div class="acc-body"><div><div class="inner">
+        <p>A mangrove landscape near the Prasae River estuary, named after the golden appearance of densely growing prong trees (ต้นโปรง), whose yellow-green foliage becomes striking in sunlight. An elevated wooden boardwalk (approx. 2.7 km) passes through the mangroves towards Prasae Beach and the HTMS Prasae Memorial.</p>
+        <p>A former agricultural and fishing landscape rehabilitated by the municipality and residents. The Prasae estuary and mudflats provide habitat for migratory shorebirds, including the globally Endangered <b>Nordmann’s Greenshank</b> (<i>Tringa guttifer</i> — นกทะเลขาเขียวลายจุด).</p>
+      </div></div></div></div>
+      <div class="acc-item"><button class="acc-btn">Rayong Botanical Garden <span class="meta">Klaeng</span><span class="pm">+</span></button><div class="acc-body"><div><div class="inner">
+        <p>Part of a nationally significant wetland ecosystem within Bueng Samnak Yai (Nong Chamuang). The wetland consists of peat swamp, marshes and terrestrial forest, supporting freshwater fish and abundant krajood (<i>Lepironia articulata</i>) across approximately 1,000 rai — the raw material for the Mab Lao Cha On Krajood Weaving Community Enterprise.</p>
+      </div></div></div></div>
+      <div class="acc-item"><button class="acc-btn">Koh Mun Nai Sea Turtle Conservation Project <span class="meta">Klaeng</span><span class="pm">+</span></button><div class="acc-body"><div><div class="inner">
+        <p>On 11 August 1979, Her Majesty Queen Sirikit, the Queen Mother, granted Koh Mun Nai Island as the site of a Sea Turtle Conservation Centre. Now the Eastern Gulf of Thailand Marine and Coastal Resources Research Centre, it also researches dugongs, dolphins, coral reefs, seagrass, oceanography and the marine environment.</p>
+        <p><b>Koh Mun Nai</b> is the island closest to shore of the three Mun Islands (approx. 209,600 m²), with scenic bays such as Ao Ton Makham, Ao Hin Khot Ya, Ao Gonggang and Ao Na Ban, known for its coral reefs.</p>
+      </div></div></div></div>
+      <div class="acc-item"><button class="acc-btn">Marine Endangered Species Veterinary Hospital <span class="meta">Klaeng</span><span class="pm">+</span></button><div class="acc-body"><div><div class="inner">
+        <p>Provides care for marine wildlife along the eastern coast — Chanthaburi, Trat, Rayong and Chonburi. Holding tanks and rearing pools make it a good place to bring young children to feed the sea turtles. A veterinarian is on site.</p>
+      </div></div></div></div>
+      <div class="acc-item"><button class="acc-btn">Mountains and National Parks <span class="meta">Inland &amp; coast</span><span class="pm">+</span></button><div class="acc-body"><div><div class="inner">
+        <p><b>Khao Chamao–Khao Wong National Park</b> (est. 1975) — mountainous terrain, evergreen forests, limestone caves and waterfalls; an important watershed for the Prasae River. Mainly in Khao Chamao District, extending into Klaeng and Chanthaburi Province.</p>
+        <p><b>Khao Laem Ya–Mu Ko Samet National Park</b> — low hills, beaches, islands and marine habitats including Ko Samet, in Mueang Rayong and Klaeng districts. Together they span from inland forests to the Gulf of Thailand.</p>
+      </div></div></div></div>
+    </div>
+  </div>
+
+  <div class="sub" id="r-future">
+    <div class="grid g2">
+      <div class="card prose">
+        <span class="label">Mueang Rayong</span>
+        <h3>Map Ta Phut District</h3>
+        <p>Initiated under the Eastern Seaboard Development Programme in 1982, the Map Ta Phut Industrial Estate was planned for large-scale industries including petrochemicals, oil refineries, natural gas separation, iron and steel, plastics, chemicals and fertilisers, and automotive manufacturing.</p>
+        <div class="tl" style="margin-top:18px">
+          <div class="tl-item past"><div class="when">Phase 1 · 1992</div><div class="what">Two liquid-cargo berths + one general-cargo berth</div></div>
+          <div class="tl-item past"><div class="when">Phase 2 · 1999</div><div class="what">Dredging channels &amp; manoeuvring areas</div></div>
+          <div class="tl-item now"><div class="when">Phase 3 · EEC</div><div class="what">Sea reclamation, gas terminals, liquid-cargo berths</div><div class="who">Expanding capacity for the petrochemical industry</div></div>
+        </div>
+      </div>
+      <div class="card prose">
+        <span class="label">Wang Chan</span>
+        <h3>Smart city — Wangchan Valley</h3>
+        <p>A smart-city development bringing together science, technology, education, research and industry, developed by PTT Public Company Limited and the National Science and Technology Development Agency (NSTDA) on a Silicon Valley-inspired model.</p>
+        <div class="rows" style="margin:14px 0">
+          <div class="r"><div><div class="n">EECi</div><div class="s">Eastern Economic Corridor of Innovation</div></div></div>
+          <div class="r"><div><div class="n">VISTEC</div><div class="s">Vidyasirimedhi Institute of Science and Technology</div></div></div>
+          <div class="r"><div><div class="n">KVIS</div><div class="s">Kamnoetvidya Science Academy</div></div></div>
+        </div>
+        <p class="note">These institutions offer potential opportunities for research and exchange with scientists and laboratory access.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub" id="r-live">
+    <div class="acc" data-acc>
+      <div class="acc-item open"><button class="acc-btn">Pak Nam Prasae Community <span class="meta">Historic fishing community · Community-based tourism</span><span class="pm">+</span></button><div class="acc-body"><div><div class="inner">
+        <p>A historic riverside community dating back to the Ayutthaya period, at the mouth of the Prasae River. From the reign of King Rama V onwards, Prasae flourished as an important maritime port. As land transport replaced river trade, it became known for commercial fishing, with fleets venturing into international waters, and later turned to heritage preservation and community-based tourism.</p>
+        <p>Today, residents manage tourism through the Pak Nam Prasae Community Tourism Enterprise. Traditional wooden houses and century-old shophouses host homestays, restaurants and small businesses. Visitors can join fishing-boat excursions, river cruises, firefly watching, mangrove exploration and local food experiences — and try products like traditional <b>khlue leaf tea</b>.</p>
+      </div></div></div></div>
+      <div class="acc-item"><button class="acc-btn">Baan Phe Subdistrict Community Learning Center <span class="meta">Ban Phe</span><span class="pm">+</span></button><div class="acc-body"><div><div class="inner">
+        <p>A community-based educational and research hub — a resource centre for community engagement, local studies and regional development initiatives in the Ban Phe area.</p>
+      </div></div></div></div>
+      <div class="acc-item"><button class="acc-btn">Fruit Season <span class="meta">May – June</span><span class="pm">+</span></button><div class="acc-body"><div><div class="inner">
+        <p>Durian farming is an important livelihood, with orchards across Klaeng, Mueang Rayong, Khao Chamao, Wang Chan and Ban Khai. Durian, rambutan, mangosteen and sweet salak are in season mainly from May to June.</p>
+        <p>The annual <b>Rayong Fruit and Local Products Festival</b> features fruit-decorated parades, the Orchard Princess pageant and stalls of fresh and processed produce. Some orchards offer fruit buffet tours.</p>
+      </div></div></div></div>
+      <div class="acc-item"><button class="acc-btn">Fishing Villages <span class="meta">Coastal &amp; brackish</span><span class="pm">+</span></button><div class="acc-body"><div><div class="inner">
+        <p>Fishing practices range from commercial and small-scale coastal fishing to community-based fisheries, as well as freshwater and brackish-water fishing.</p>
+        <p><b>Phla Beach Pier</b> (Ban Chang) — a working coastal area where fishermen bring boats ashore. From the pier, industrial facilities are visible along the coast, and across the water the airport development at Map Ta Phut is under construction: a view onto the coexistence of traditional livelihoods, industrial expansion and changing coastal landscapes.</p>
+      </div></div></div></div>
+      <div class="acc-item"><button class="acc-btn">Shrimp paste &amp; Fish sauce <span class="meta">ka-pi · nam-pla</span><span class="pm">+</span></button><div class="acc-body"><div><div class="inner">
+        <p>Among Rayong’s renowned local products. Production began as a household practice, grew into a cottage industry and eventually larger factories. Sites range from village producers in Ban Chang to industrial clusters around Pak Nam Rayong, where factories stand alongside homes, boat moorings, fish-landing piers and fermentation facilities.</p>
+        <p>Rayong has the highest concentration of fish sauce factories in Thailand, thanks to abundant anchovies (pla-sai-tan / pla-katak). Both products are fermented in large earthenware jars.</p>
+        <div class="grid g2" style="margin-top:8px">
+          <div class="wp"><div class="k">Shrimp paste</div><div class="v" style="color:var(--muted)">~3–4 months fermentation</div></div>
+          <div class="wp"><div class="k">Fish sauce</div><div class="v" style="color:var(--muted)">~6 months – 1 year to mature</div></div>
+        </div>
+      </div></div></div></div>
+    </div>
+  </div>
+
+  <div class="sub" id="r-sites">
+    <div class="grid g2">
+      <div class="card prose">
+        <span class="label">Mueang Rayong</span>
+        <h3>Yomjinda Road</h3>
+        <p>One of Rayong’s oldest roads and the town’s first transportation route, named after Rayong’s last governor, Phra Si Samut Phok (Im Yomjinda). It became the heart of the town, lined with wooden houses, shops, fresh markets, cinemas and banks, stretching alongside the Rayong River.</p>
+        <p>The neighbourhood includes the <b>Rayong Museum</b>, with local artefacts, antiques and black-and-white photographs. It is associated with three groups of Chinese migrants and three important Chinese shrines, and features select Sino-Portuguese elements brought by a prominent Hainanese trader from Phuket.</p>
+      </div>
+      <div class="card prose">
+        <span class="label">Klaeng</span>
+        <h3>HTMS Prasae Memorial Park</h3>
+        <p>Preserves a decommissioned Royal Thai Navy warship that served in the Korean War — escorting oil tankers and minesweepers and conducting coastal bombardment. Decommissioned 22 June 2000; installed as a memorial on 25 December 2003.</p>
+        <p>Local authorities sought the vessel because it shared the community’s name; an earlier proposal had been to sink it as an artificial reef. Fishing boats helped tow it from Sattahip, Chonburi, while high tides and an excavated channel brought it to its present location over 2 days.</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <span class="label">More information · เอกสารเพิ่มเติม</span>
+      <div class="chips" style="gap:8px">
+        <a class="btn btn-ghost" style="font-size:13px;padding:7px 14px" href="https://www.tourismthailand.org/Destinations/Provinces/Rayong/465" target="_blank" rel="noopener">Tourism Thailand: Rayong ↗</a>
+        <a class="btn btn-ghost" style="font-size:13px;padding:7px 14px" href="https://www.eeco.or.th/en/home/" target="_blank" rel="noopener">EEC Office ↗</a>
+        <a class="btn btn-ghost" style="font-size:13px;padding:7px 14px" href="https://www.uil.unesco.org/en/learning-cities/rayong" target="_blank" rel="noopener">UNESCO Learning City – Rayong ↗</a>
+        <a class="btn btn-ghost" style="font-size:13px;padding:7px 14px" href="https://www.ocac.go.th/news/%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%8A%E0%B8%B8%E0%B8%A1%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%88%E0%B8%B1%E0%B8%94%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%A1%E0%B8%AB%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1%E0%B8%A8/" target="_blank" rel="noopener">OCAC – TB Rayong 2027 ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub" id="r-events">
+    <div class="filters" id="evFilters"></div>
+    <div class="card" id="evList"></div>
+    <p style="margin-top:14px"><a class="ext" href="https://docs.google.com/spreadsheets/d/1-P2gWDsy1KHEyZqYExuAcgk2QRBgUVCVgKbIYM7RLYU/htmlview" target="_blank" rel="noopener">อ่านภาษาไทย · Thai version ↗</a></p>
+  </div>
+</section>
+
+<!-- ============ GUIDELINES ============ -->
+<section class="page" id="p-guidelines">
+  <div class="sec-head">
+    <div><div class="kicker">03 — For participating artists</div><h2>Artist Guideline</h2></div>
+    <p>How participation works, the project timeline from site visit to opening, and how budgets are allocated and released.</p>
+  </div>
+  <div class="seg-wrap"><div class="seg" role="tablist" data-group="g">
+    <button data-sub="g-part">Participation</button>
+    <button data-sub="g-time">Project period</button>
+    <button data-sub="g-budget">Budget</button>
+    <button data-sub="g-sep">Production vs Installation</button>
+  </div></div>
+
+  <div class="sub" id="g-part">
+    <p style="color:var(--muted);max-width:680px;margin:0 0 18px">The Thailand Biennale structures artist participation around three primary engagement models, designed to balance newly produced contextual interventions with established artistic practices.</p>
+    <div class="grid g3" id="models">
+      <button class="card model" aria-pressed="true" data-m="new">
+        <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7fd1c7" stroke-width="2"><path d="M12 3v18M3 12h18"/></svg></div>
+        <h3>New commission</h3><p>Works conceived, funded, and produced specifically for the Biennale edition.</p>
+      </button>
+      <button class="card model" aria-pressed="false" data-m="air">
+        <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e9c46a" stroke-width="2"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg></div>
+        <h3>Artist in Residency (AIR)</h3><p>An immersive, research-driven residency allowing artists to embed within local Rayong communities 1 month before or during fabrication. Also considered as a new commission.</p>
+      </button>
+      <button class="card model" aria-pressed="false" data-m="loan">
+        <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff9f8a" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="m4 16 5-5 4 4 3-3 4 4"/></svg></div>
+        <h3>Existing / Loan work</h3><p>Presentation of pre-existing artworks selected from the artist’s oeuvre, galleries, institutional collections, or private lenders.</p>
+      </button>
+    </div>
+    <div class="card" style="margin-top:14px" id="modelInfo"></div>
+  </div>
+
+  <div class="sub" id="g-time">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:18px">
+        <span class="label" style="margin:0">Dec 2026 – Apr 2028</span>
+        <div class="chips"><span class="chip"><i style="width:8px;height:8px;border-radius:50%;background:#7fd1c7;display:inline-block"></i>Research</span><span class="chip"><i style="width:8px;height:8px;border-radius:50%;background:#e9c46a;display:inline-block"></i>Production</span><span class="chip"><i style="width:8px;height:8px;border-radius:50%;background:#ff7a6b;display:inline-block"></i>Install</span><span class="chip"><i style="width:8px;height:8px;border-radius:50%;background:#fff;display:inline-block"></i>Exhibition</span></div>
+      </div>
+      <div class="gantt"><div class="gantt-in" id="gantt"></div></div>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card tight"><span class="label">Milestone</span><h3 style="margin:0">Final proposal due</h3><p style="margin-top:4px">Submit to OCAC for approval <b style="color:#fff">by 30 April 2027</b>.</p></div>
+      <div class="card tight"><span class="label">AIR × on-site production</span><h3 style="margin:0">Apr – Dec 2027</h3><p style="margin-top:4px">Separated into several periods of 1 – 3 months each (new commission).</p></div>
+    </div>
+  </div>
+
+  <div class="sub" id="g-budget">
+    <div class="grid g2">
+      <div class="card">
+        <span class="label">Artist fee</span>
+        <div class="fee"><span class="amt" id="feeAmt">50,000</span><span class="cur">THB</span></div>
+        <p style="margin-top:10px"><b style="color:#fff">How to get this fee?</b> After the proposal is approved, OCAC will contact the artists to sign an agreement to participate. Then proceed with the payment.</p>
+      </div>
+      <div class="card">
+        <span class="label">Production</span>
+        <h3>How to get this fund?</h3>
+        <ol class="steps">
+          <li>Proposal submission with a breakdown budget for production.</li>
+          <li>OCAC approves the proposal. Then the fund will be unlocked.</li>
+          <li>Report of production progress updates.</li>
+        </ol>
+        <span class="label" style="margin-top:4px">Payment terms · paid directly to the artist</span>
+        <div class="split-bar"><div style="background:#7fd1c7;flex:1">1st · 50%</div><div style="background:#e9c46a;flex:1">2nd · 50%</div></div>
+      </div>
+    </div>
+    <div class="stack" style="margin-top:14px">
+      <div class="warn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><div>The budget must be transferred <b>only to the personal account of the artist</b> or the representative of the artist group.</div></div>
+      <div class="warn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><div>OCAC will make a <b>checklist of items taken from your production breakdown</b> to recheck that the artwork is done as listed in the proposal.</div></div>
+      <div class="warn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg><div>There is <b>no production cost for existing / loan work</b>; site-specific production will be considered as installation cost.</div></div>
+    </div>
+    <h3 style="font-size:20px;margin:34px 0 14px">Who handles what?</h3>
+    <div class="who-pays">
+      <div class="wp"><div class="k">Artist fee</div><div class="v"><span class="chip acc">Paid to artist</span></div></div>
+      <div class="wp"><div class="k">Production</div><div class="v"><span class="chip acc">Paid to artist</span></div></div>
+      <div class="wp"><div class="k">Installation + de-installation</div><div class="v"><span class="chip warm">Organised by Biennale</span></div><p style="font-size:12.5px;color:var(--muted);margin:10px 0 0">Option: receive this budget and install yourself — include an installation budget breakdown in the proposal.</p></div>
+      <div class="wp"><div class="k">Shipping, insurance, maintenance</div><div class="v"><span class="chip warm">Organised by Biennale</span></div></div>
+    </div>
+    <div class="card tight" style="margin-top:14px">
+      <span class="label">How to make sure your work gets installed as wished?</span>
+      <p style="margin:0;color:#fff">Make a precise list of requirements in the proposal, including special equipment / tools for specific installations (if any).</p>
+    </div>
+  </div>
+
+  <div class="sub" id="g-sep">
+    <div style="margin-bottom:16px"><div class="toggle" role="tablist" id="costToggle"><button aria-selected="true" data-v="prod">Artwork production cost</button><button aria-selected="false" data-v="inst">Installation cost</button></div></div>
+    <div class="split">
+      <div class="card" id="costCard"></div>
+      <div class="card tight">
+        <span class="label">Remark</span>
+        <p style="color:#fff">Due to OCAC regulations, in the case of new commission work, <b>return shipping will not be covered</b> by OCAC.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ARRIVING ============ -->
+<section class="page" id="p-arriving">
+  <div class="sec-head">
+    <div><div class="kicker">04 — Arriving in Rayong</div><h2>A little preparation goes a long way</h2></div>
+    <p>Welcome to Rayong! Support for artists throughout their time in the province — from site visits and research to residencies, production, installation and exhibition.</p>
+  </div>
+  <div class="seg-wrap"><div class="seg" role="tablist" data-group="a">
+    <button data-sub="a-pack">Packing &amp; Food</button>
+    <button data-sub="a-help">Emergency &amp; Contacts</button>
+    <button data-sub="a-trans">Getting here</button>
+    <button data-sub="a-around">Getting around</button>
+    <button data-sub="a-eat">Eat · Drink · Shop</button>
+    <button data-sub="a-fac">Biennale Facilities</button>
+  </div></div>
+
+  <div class="sub" id="a-pack">
+    <div class="grid g2">
+      <div class="card">
+        <span class="label">Packing for Rayong</span>
+        <h3>What to bring</h3>
+        <p>Rayong is warm and humid throughout the year. Expect plenty of sunshine, occasional rain, air-conditioned indoor spaces and outdoor visits.</p>
+        <div class="progress"><i id="packBar"></i></div>
+        <div id="packList"></div>
+      </div>
+      <div class="stack">
+        <div class="card tight">
+          <span class="label">Food &amp; dietary requirements</span>
+          <p>Rayong is a great place to explore Thai food, from fresh seafood and local favourites to tropical fruits and street food. Thai food can be quite spicy! If you prefer milder flavours, just let the restaurant know when ordering.</p>
+          <button class="btn btn-ghost" style="font-size:13px;padding:7px 14px" data-go="phrases" data-sub="food">Food phrases →</button>
+        </div>
+        <div class="acc" data-acc>
+          <div class="acc-item"><button class="acc-btn">Vegetarian &amp; Vegan<span class="pm">+</span></button><div class="acc-body"><div><div class="inner"><p>Some Thai dishes may contain fish sauce, shrimp paste, oyster sauce, eggs or dairy, even when they appear vegetarian. It's always best to check ingredients and sauces before ordering.</p></div></div></div></div>
+          <div class="acc-item"><button class="acc-btn">Halal<span class="pm">+</span></button><div class="acc-body"><div><div class="inner"><p>Halal food is available in parts of Rayong, particularly around Mueang Rayong and Map Ta Phut. You can also ask the Biennale team for recommendations.</p></div></div></div></div>
+          <div class="acc-item"><button class="acc-btn">Food Allergies<span class="pm">+</span></button><div class="acc-body"><div><div class="inner"><p>Thai food commonly uses peanuts, seafood, eggs, soy, wheat and other potential allergens. If you have an allergy, please let the Biennale team know in advance so we can help communicate your requirements to restaurants. For serious allergies, carry a translated allergy card and any prescribed emergency medication.</p></div></div></div></div>
+          <div class="acc-item"><button class="acc-btn">Drinking Water<span class="pm">+</span></button><div class="acc-body"><div><div class="inner"><p>Stick to sealed bottled water. When in doubt, check locally before drinking tap water or using ice.</p></div></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub" id="a-help">
+    <span class="label">Emergency numbers · tap to call</span>
+    <div class="em">
+      <a class="red" href="tel:1669"><span class="num">1669</span><span class="lbl">Medical emergency / ambulance</span></a>
+      <a href="tel:191"><span class="num">191</span><span class="lbl">General police emergency</span></a>
+      <a href="tel:199"><span class="num">199</span><span class="lbl">Fire and rescue</span></a>
+      <a href="tel:1155"><span class="num">1155</span><span class="lbl">Tourist Police</span></a>
+      <a href="tel:1672"><span class="num">1672</span><span class="lbl">Tourist information</span></a>
+    </div>
+
+    <h3 style="font-size:20px;margin:34px 0 14px">Biennale contact persons</h3>
+    <div class="grid g2">
+      <div class="card tight contact">
+        <div class="avatar" style="background:#7fd1c7">N</div>
+        <div><div style="font-weight:600">Parichat Tanapiwattanakul <span style="color:var(--muted);font-weight:400">(Neoy)</span></div>
+        <div style="font-size:13.5px;color:var(--muted)">+66 86 992 0220 · parichat.neoy@gmail.com</div>
+        <div class="acts"><a class="btn btn-primary" href="tel:+66869920220">Call</a><a class="btn btn-ghost" href="https://wa.me/66869920220" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn-ghost" href="mailto:parichat.neoy@gmail.com">Email</a></div></div>
+      </div>
+      <div class="card tight contact">
+        <div class="avatar" style="background:#e9c46a">B</div>
+        <div><div style="font-weight:600">Pakchira Chartpanyawut <span style="color:var(--muted);font-weight:400">(Bow)</span></div>
+        <div style="font-size:13.5px;color:var(--muted)">+66 82 454 2996 · pchartpanyawut@gmail.com</div>
+        <div class="acts"><a class="btn btn-primary" href="tel:+66824542996">Call</a><a class="btn btn-ghost" href="https://wa.me/66824542996" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn-ghost" href="mailto:pchartpanyawut@gmail.com">Email</a></div></div>
+      </div>
+    </div>
+    <div class="note">Check-in from 10.00 – 18.00, every day.</div>
+
+    <h3 style="font-size:20px;margin:34px 0 6px">Medical help</h3>
+    <p style="color:var(--muted);margin:0 0 14px">For a medical emergency, call 1669 — or reach out to the Biennale team.</p>
+    <div class="grid g3">
+      <div class="card tight"><span class="label">Public hospitals</span><div class="rows" id="pubH"></div></div>
+      <div class="card tight"><span class="label">Private hospitals</span><div class="rows" id="priH"></div></div>
+      <div class="card tight">
+        <span class="label">Pharmacies · ร้านขายยา <i>raan-khai-yaa</i></span>
+        <p style="font-size:13.5px">Ask a pharmacist about common, minor ailments; seek medical attention when symptoms are serious or persistent.</p>
+        <div class="rows" id="pharm"></div>
+        <a class="ext" style="margin-top:10px" href="https://www.google.com/maps/search/pharmacy+in+Rayong+Thailand/" target="_blank" rel="noopener">Pharmacies on the map ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub" id="a-trans">
+    <div class="grid g2">
+      <div class="card">
+        <span class="label">Bus &amp; Minivan</span>
+        <div class="route"><span>Suvarnabhumi (BKK)</span><span class="line"></span><span>Rayong</span></div>
+        <dl class="kv">
+          <dt>Operator</dt><dd>BH Rayong</dd>
+          <dt>Departs</dt><dd>Suvarnabhumi Airport, 2nd Floor, Gate 5</dd>
+          <dt>Fare</dt><dd>Check the operator's website for current fares</dd>
+        </dl>
+        <a class="btn btn-ghost" style="margin-top:16px;font-size:13px;padding:7px 14px" href="https://www.bh-rayong.com/en-us" target="_blank" rel="noopener">Book with BH Rayong ↗</a>
+      </div>
+      <div class="card">
+        <span class="label">Bus &amp; Minivan · from Bangkok</span>
+        <div class="rows">
+          <div class="r"><div><div class="n">Ekkamai Bus Terminal</div><div class="s">Every 30–60 min</div></div><span class="t">05:00 – 20:30</span></div>
+          <div class="r"><div><div class="n">Mo Chit 2 (Chatuchak)</div><div class="s">Minibuses &amp; vans, about hourly</div></div><span class="t">05:00 – 20:30</span></div>
+          <div class="r"><div><div class="n">Sai Tai Mai (Southern Terminal)</div><div class="s">Minivans</div></div><span class="t">06:00 – 18:00</span></div>
+        </div>
+        <p style="font-size:13.5px;margin-top:12px">Recommended: <b style="color:#fff">Rayong Tour</b> — from all three terminals, approx. THB 154–220.</p>
+        <a class="ext" href="https://www.busx.com/en-us/provider/rayongtour" target="_blank" rel="noopener">Rayong Tour on BusX ↗</a>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <span class="label">Train · Bangkok → Ban Phlu Ta Luang (Chonburi), then road to Rayong</span>
+      <div class="toggle train-tabs" role="tablist" id="trainToggle"><button aria-selected="true" data-v="wk">Mon – Fri</button><button aria-selected="false" data-v="we">Sat – Sun</button></div>
+      <div id="trainInfo"></div>
+      <a class="ext" style="margin-top:12px" href="https://www.dticket.railway.co.th" target="_blank" rel="noopener">State Railway of Thailand ↗</a>
+    </div>
+    <h3 style="font-size:20px;margin:34px 0 14px">Lifestyle apps</h3>
+    <div class="grid g3">
+      <div class="card tight"><h3>Grab</h3><p>All-in-one for transport, delivery and more.</p><div class="chips"><span class="chip">GrabCar</span><span class="chip">GrabBike</span><span class="chip">GrabFood</span><span class="chip">GrabMart</span><span class="chip">GrabExpress</span></div></div>
+      <div class="card tight"><h3>Bolt</h3><p>Ride-hailing across Thailand, including Rayong, with diverse vehicle options.</p></div>
+      <div class="card tight"><h3>Google Maps</h3><p>Search your destination and tap Directions for routes and real-time estimates.</p></div>
+      <div class="card tight" style="grid-column:1/-1"><h3>Accommodation &amp; travel</h3><div class="chips"><span class="chip">Agoda</span><span class="chip">Trip.com</span><span class="chip">Traveloka</span><span class="chip">Booking.com</span></div></div>
+    </div>
+  </div>
+
+  <div class="sub" id="a-around">
+    <div class="grid g2">
+      <div class="card tight"><span class="label">Local</span><h3>Songthaews</h3><p>Shared pick-up trucks — Rayong's transit backbone, running frequent, colour-coded routes out of Rayong Bus Terminal 1 (Old Bus Terminal).</p></div>
+      <div class="card tight"><span class="label">Short trips</span><h3>Motorbike taxis</h3><p>Orange-vested riders fill short-distance gaps, found at almost every street corner and shopping mall in Mueang District.</p></div>
+      <div class="card tight"><span class="label">Downtown</span><h3>Rayong Bus Terminal 1 <span style="color:var(--muted);font-weight:500">(Old)</span></h3><p>In the heart of downtown, ideal for short-distance travel and local transit. Songthaews and vans to <b style="color:#fff">Ban Phe Pier</b> (ferry to Koh Samet), around 30 THB.</p></div>
+      <div class="card tight"><span class="label">Inter-province · <a href="tel:038034125" style="color:var(--accent);text-decoration:none">038-034125</a></span><h3>Rayong Bus Terminal 2 <span style="color:var(--muted);font-weight:500">(New)</span></h3><p>Main hub for buses and vans to Bangkok (Ekkamai, Mochit), Pattaya, Chonburi and beyond. Buses to Bangkok approx. 01:00 – 21:00, from about 151–200 THB. White songthaews shuttle between the New and Old terminals.</p><a class="ext" href="https://www.busonlineticket.co.th/booking/rayong-to-bangkok-bus-tickets" target="_blank" rel="noopener">BusOnlineTicket ↗</a></div>
+      <div class="card tight"><span class="label">Private &amp; on-demand</span><h3>Grab &amp; Bolt, scooters &amp; cars</h3><p>Ride-hailing is reliable at any hour across Mueang District. Scooter and car rentals offer flexibility along the coastline — shops like <a class="ext" href="https://www.facebook.com/CatRiderRayongMotorbikeRental/" target="_blank" rel="noopener">Cat Rider Motorbike Rental</a> are near Terminal 2.</p></div>
+      <div class="card tight"><span class="label">Taxi</span><h3>Taxi tips</h3>
+        <ul class="ticks" style="font-size:14px"><li>Ask the local coordinator which taxi or ride-hailing services are reliable in your area.</li><li>Confirm the destination and fare before departing in an unmetered taxi.</li><li>Save your destination in Thai and share journey details with your host.</li></ul>
+        <div class="rows" style="margin-top:8px"><div class="r"><span class="n">Rayong Taxi Service</span><a href="tel:+66629292896">+66 62 929 2896</a></div><div class="r"><span class="n">Taxi Rayong</span><a href="tel:+66945542221">+66 94 554 2221</a></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub" id="a-eat">
+    <div class="filters">
+      <div class="toggle" role="tablist" id="eatCat"></div>
+      <div class="toggle" role="tablist" id="eatDist"></div>
+      <input class="input" id="eatQ" placeholder="Search name or cuisine…" style="flex:1;min-width:180px">
+    </div>
+    <div class="dir" id="eatList"></div>
+    <div class="card" style="margin-top:24px">
+      <span class="label">Souvenirs · to support local enterprise</span>
+      <div class="grid g3" style="margin-top:6px">
+        <div><h4 style="margin-bottom:4px">Seasonal fruit</h4><p style="font-size:13.5px">Fresh produce in season, dried fruit, preserves and locally made treats.</p></div>
+        <div><h4 style="margin-bottom:4px">Local textiles</h4><p style="font-size:13.5px">Traditional fabrics, including the Rayong Traditional Fabrics Conservation Center.</p></div>
+        <div><h4 style="margin-bottom:4px">Handmade crafts</h4><p style="font-size:13.5px">Baskets and woven products, including <i>krajood</i> sedge weaving from Klaeng.</p></div>
+        <div><h4 style="margin-bottom:4px">Local food products</h4><p style="font-size:13.5px">Snacks, sweets, sauces and products from small producers.</p></div>
+        <div><h4 style="margin-bottom:4px">Community enterprises</h4><p style="font-size:13.5px">Cooperatives, village groups and learning centres selling directly.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub" id="a-fac">
+    <div class="grid g3">
+      <div class="card fac"><span class="label">Community Meeting Point</span><div class="ipa">/hiː/hub</div><div class="sub2">Workshops · meetings · training</div><p>A shared meeting point for the biennale’s education and community-engagement activities, creating opportunities for artists, residents, educators and collaborators to connect. Also proposed as a longer-term cultural space for the Rayong community.</p></div>
+      <div class="card fac"><span class="label">Artist Residency Base</span><div class="ipa">/hiː/home</div><div class="sub2">Longer research &amp; residency</div><p>A home base for artists undertaking longer research and residency periods, supporting closer connection with local communities — time to develop relationships, exchange knowledge and respond to place.</p></div>
+      <div class="card fac"><span class="label">Exhibition Tours</span><div class="ipa">Long Pi</div><div class="sub2">Journeys across Rayong</div><p>The proposed exhibition-tour programme, connecting audiences with artworks and sites across Rayong, in relation to the province’s landscapes, communities and everyday life.</p></div>
+    </div>
+    <div class="card tight" style="margin-top:14px;border-style:dashed">
+      <span class="label">Coming soon · name TBC</span>
+      <h3 style="margin:0">Exhibition Sustainability &amp; Legacy Care</h3>
+      <p style="margin-top:6px">Managing the sustainable pre-, during- and post-exhibition lifecycle of artworks, installations and production materials to maximise long-term value and utility for the Rayong community.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PHRASES ============ -->
+<section class="page" id="p-phrases">
+  <div class="sec-head">
+    <div><div class="kicker">Useful Thai phrases</div><h2>Speak slowly, smile</h2></div>
+    <p>Learning a few Thai words makes everyday interactions easier. Pronunciation is approximate. Tap a card to show it full-screen to someone — or copy the Thai script.</p>
+  </div>
+  <div class="card tight" style="margin-bottom:18px">
+    <span class="label">A note on politeness</span>
+    <p style="margin:0">Thai speakers commonly add <b style="color:#fff">khrap</b> (ครับ), traditionally used by men, or <b style="color:#fff">kha</b> (ค่ะ/คะ), traditionally used by women. For polite questions, <i>kha</i> is often spoken with a rising tone; for statements, with a falling tone.</p>
+    <div class="toggle" role="tablist" id="polite" style="margin-top:14px"><button aria-selected="true" data-v="both">khrap/kha</button><button aria-selected="false" data-v="khrap">khrap ครับ</button><button aria-selected="false" data-v="kha">kha ค่ะ</button></div>
+  </div>
+  <div class="filters">
+    <div class="seg" id="phCat" style="width:auto"></div>
+    <input class="input" id="phQ" placeholder="Search English, Thai or romanised…" style="flex:1;min-width:200px">
+  </div>
+  <div class="ph-grid" id="phList"></div>
+  <div class="note" style="margin-top:18px"><b style="color:#fff">Practical tip:</b> keep the Thai name and address of your accommodation, research site or meeting point saved on your phone. Showing a map pin or written address is often easier than pronouncing a place name.</div>
+</section>
+
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div>
+      <a class="logo" href="#home" data-go="home" style="display:flex"><span class="logo-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7fd1c7" stroke-width="2" stroke-linecap="round"><path d="M3 9c3-3 6 3 9 0s6 3 9 0"/><path d="M3 15c3-3 6 3 9 0s6 3 9 0" stroke="#fff"/></svg></span><span style="display:inline">TB Rayong 2027</span></a>
+      <p>Sin-Samudr, Turning Currents · สิน-สมุทร กระแส<br>Organised by OCAC, Ministry of Culture Thailand.</p>
+    </div>
+    <div><h5>Biennale</h5><button class="fl" data-go="biennale" data-sub="b-concept">Rayong 2027</button><button class="fl" data-go="biennale" data-sub="b-ocac">About OCAC</button><button class="fl" data-go="biennale" data-sub="b-who">Who is who</button></div>
+    <div><h5>For artists</h5><button class="fl" data-go="guidelines" data-sub="g-part">Participation</button><button class="fl" data-go="guidelines" data-sub="g-time">Timeline</button><button class="fl" data-go="guidelines" data-sub="g-budget">Budget</button></div>
+    <div><h5>On the ground</h5><button class="fl" data-go="arriving" data-sub="a-help">Emergency</button><button class="fl" data-go="arriving" data-sub="a-trans">Getting here</button><button class="fl" data-go="phrases">Thai phrases</button></div>
+  </div>
+</footer>
+
+<div class="pal" id="pal" role="dialog" aria-label="Search"><div class="pal-box"><input id="palQ" placeholder="Search the info pack…" autocomplete="off"><div class="pal-res" id="palRes"></div></div></div>
+<div class="big-phrase" id="big" role="dialog"><div><div class="th" id="bigTh"></div><div class="ro" id="bigRo"></div><div class="en" id="bigEn"></div><div class="hint">Tap anywhere to close</div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const TODAY=new Date();
+function setHash(h){try{history.replaceState(null,'','#'+h)}catch(e){}}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1600)}
+
+/* ---------- routing ---------- */
+const PAGES=['home','biennale','rayong','guidelines','arriving','phrases'];
+function go(page,sub,push=true){
+  if(!PAGES.includes(page))page='home';
+  $$('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+page));
+  $$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.go===page));
+  const seg=$('#p-'+page+' .seg[data-group]');
+  if(seg){const ids=$$('button',seg).map(b=>b.dataset.sub);openSub(seg,ids.includes(sub)?sub:ids[0])}
+  if(page==='phrases'&&sub){phState.cat=sub;renderPh()}
+  if(push)setHash(page+(sub?'/'+sub:''));
+  window.scrollTo({top:0,behavior:'instant'});
+}
+function openSub(seg,id){
+  $$('button',seg).forEach(b=>b.setAttribute('aria-selected',b.dataset.sub===id));
+  const page=seg.closest('.page');
+  $$('.sub',page).forEach(s=>s.classList.toggle('on',s.id===id));
+  const btn=$$('button',seg).find(b=>b.dataset.sub===id);btn&&btn.scrollIntoView({block:'nearest',inline:'center'});
+}
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');
+  if(g){e.preventDefault();go(g.dataset.go,g.dataset.sub);return}
+  const s=e.target.closest('.seg[data-group] button');
+  if(s){const seg=s.parentElement;openSub(seg,s.dataset.sub);setHash(seg.closest('.page').id.slice(2)+'/'+s.dataset.sub);
+    const wrap=seg.closest('.seg-wrap');const y=wrap.getBoundingClientRect().top+scrollY-64;if(scrollY>y)window.scrollTo({top:y,behavior:'smooth'})}
+});
+
+/* ---------- accordions & read more ---------- */
+document.addEventListener('click',e=>{
+  const a=e.target.closest('.acc-btn');if(a){a.parentElement.classList.toggle('open');return}
+  const m=e.target.closest('.more');if(m){const p=m.previousElementSibling;p.classList.toggle('open');m.textContent=p.classList.contains('open')?'Show less':'Read more'}
+});
+
+/* generic toggles */
+function bindToggle(id,fn){const el=$('#'+id);el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('button',el).forEach(x=>x.setAttribute('aria-selected',x===b));fn(b.dataset.v)});fn($('button[aria-selected=true]',el).dataset.v)}
+
+/* ---------- countdown & now ---------- */
+(function(){
+  const open=new Date('2027-12-01T00:00:00+07:00');
+  const d=Math.max(0,Math.ceil((open-TODAY)/864e5));
+  const el=$('#cd');let n=0;const step=Math.max(1,Math.round(d/40));
+  const t=setInterval(()=>{n=Math.min(d,n+step);el.textContent=n;if(n>=d)clearInterval(t)},22);
+})();
+
+/* ---------- districts ---------- */
+const DIST={
+  mue:{n:'Mueang Rayong',coast:1,t:'The provincial capital on the Rayong River. Home to the old town around Yomjinda Road, the Phra Chedi Klang Nam mangrove forest, Map Ta Phut industrial estate, Ban Phe pier for Koh Samet, and the fish sauce clusters of Pak Nam Rayong.',c:['Yomjinda Road','Map Ta Phut','Ban Phe','Chedi Klang Nam','Rayong Museum']},
+  bch:{n:'Ban Chang',coast:1,t:'Coastal district to the west, near the Chonburi border. Phla Beach Pier shows fishing livelihoods side by side with industry and the airport development across the water; village-scale shrimp paste producers.',c:['Phla Beach Pier','Shrimp paste','Industrial coast']},
+  kla:{n:'Klaeng',coast:1,t:'Eastern coastal district around the Prasae River — Pak Nam Prasae community, the Golden Mangrove Field, HTMS Prasae memorial, Rayong Botanical Garden, krajood weaving, Koh Mun Nai sea turtles, and the Sunthorn Phu Monument. Rayong dialect is strong here.',c:['Pak Nam Prasae','Golden Mangrove','Krajood','Sunthorn Phu','Fruit orchards']},
+  bkh:{n:'Ban Khai',coast:0,t:'Inland district where the Rayong dialect is still predominantly spoken in rural areas; part of the fruit-growing belt.',c:['Rayong dialect','Fruit orchards']},
+  wan:{n:'Wang Chan',coast:0,t:'Inland, hilly district home to Wangchan Valley — the smart-city development with EECi, VISTEC and KVIS — and durian orchards.',c:['Wangchan Valley','EECi','VISTEC','Orchards']},
+  plu:{n:'Pluak Daeng',coast:0,t:'Northern inland district with industrial estates and mixed forests; Piyavej Rayong Hospital is located here.',c:['Industry','Mixed forest']},
+  cha:{n:'Khao Chamao',coast:0,t:'Mountainous eastern district, mostly covered by Khao Chamao–Khao Wong National Park: evergreen forest, limestone caves and waterfalls — the watershed for the Prasae River.',c:['National park','Waterfalls','Fruit festival']},
+  nik:{n:'Nikhom Phatthana',coast:0,t:'The newest of Rayong’s eight districts, located inland to the north.',c:['Newest district']},
+  sam:{n:'Ko Samet',coast:1,t:'Island off Ban Phe (Mueang Rayong), within Khao Laem Ya–Mu Ko Samet National Park. Featured on the provincial emblem and popularly linked to Koh Kaeo Phitsadan of Phra Aphai Mani.',c:['Emblem','Phra Aphai Mani','National park'],label:'Island'}
+};
+function selDist(k){const d=DIST[k];$$('.map g[data-d] .d').forEach(p=>p.classList.toggle('sel',p.parentElement.dataset.d===k));
+  $$('#distList button').forEach(b=>b.classList.toggle('sel',b.dataset.d===k));
+  $('#dLabel').textContent=d.label||(d.coast?'Coastal district':'Inland district');$('#dName').textContent=d.n;$('#dText').textContent=d.t;
+  $('#dChips').innerHTML=d.c.map(c=>`<span class="chip">${c}</span>`).join('')}
+$('#distList').innerHTML=Object.entries(DIST).map(([k,d])=>`<button data-d="${k}">${d.n}</button>`).join('');
+$$('.map g[data-d]').forEach(g=>g.addEventListener('click',()=>selDist(g.dataset.d)));
+$('#distList').addEventListener('click',e=>{const b=e.target.closest('button');b&&selDist(b.dataset.d)});
+selDist('mue');
+
+bindToggle('nameToggle',v=>{$('#nameText').innerHTML=v==='0'
+ ?`<div style="font-family:'Noto Sans Thai';font-size:40px;font-weight:600;line-height:1.2">รอย็อง</div><div style="color:var(--accent);margin:4px 0 12px">Rɔyɔ̌ng · Boundary / Territory</div><p>The word Rayong may derive from a Khmer or Chong term pronounced Rɔyɔ̌ng, suggesting that the Rayong River Basin was once inhabited by Khmer or Chong communities.</p>`
+ :`<div style="font-family:'Noto Sans Thai';font-size:40px;font-weight:600;line-height:1.2">ต้นประดู่</div><div style="color:var(--accent);margin:4px 0 12px">Pra-Du · Rosewood tree</div><p>The term appears in Khmer–Thai dictionaries, while oral traditions attribute it to the Chong language. Place names like Tha Pradu (ท่าประดู่) and Wat Pa Pradu (วัดป่าประดู่) suggest the area was once abundant in rosewood trees.</p>`});
+
+bindToggle('eraToggle',v=>{$('#era-port').hidden=v!=='port';$('#era-future').hidden=v!=='future'});
+
+/* migrant bars */
+(function(){const data=[['Myanmar',145000,'over 145,000'],['Cambodia',54000,'nearly 54,000'],['Laos',12000,'over 12,000'],['Vietnam & others',16000,'remainder']];
+ $('#migBars').innerHTML=data.map(([n,v,l])=>`<div style="margin-top:10px"><div style="display:flex;justify-content:space-between;font-size:13px"><span>${n}</span><span style="color:var(--faint)">${l}</span></div><div class="progress" style="margin:5px 0 0"><i style="width:${v/145000*100}%"></i></div></div>`).join('')})();
+
+/* ---------- events ---------- */
+const EVENTS=[
+ ['2026-12','Dec 31','Ao Makham Pom Countdown 2027','Ao Makham Pom Pier · Sunthorn Phu Fisheries Association'],
+ ['2027-02','Feb 14','Crab Wedding Festival @ Rak Samae','Rak Samae Bridge · Noen Kho Subdistrict Municipality'],
+ ['2027-02','Feb 21','Sin Samut Run 3','HTMS Prasae Memorial · Tourism Authority of Thailand, Rayong Office'],
+ ['2027-03','Mar 5–6','Prasae Riverside Old Town Cultural Street Festival','Prasae Riverside Cultural Street · Pak Nam Prasae Subdistrict Municipality'],
+ ['2027-03','Mar 24–28','21st Bun Klang Ban Festival (Traditional Community Merit-Making)','Ton Pho Pavilion Pier, Sam Yan Old Town · Mueang Klaeng Subdistrict Municipality'],
+ ['2027-04','Apr 13–15','Songkran Festival','Khao Klaeng Road, Soi 4, Sam Yan'],
+ ['2027-04','Apr 16','Pak Nam Prasae Wan Lai Festival & Buddha Image Procession','In front of Wat Takhian Ngam · Pak Nam Prasae Subdistrict Municipality'],
+ ['2027-05','May 8–9','Annual Pak Nam Prasae Shrine Deity Procession Festival','Hainan Shrine, Riverside Road, Pak Nam Prasae'],
+ ['2027-05','May · TBC','45th Klaeng District Fruit and Local Products Festival','Bangchak Tai Petroleum Gas Station · Klaeng District'],
+ ['2027-05','May · TBC','17th Khao Chamao District Fruit and Local Products Festival','Khao Chamao District Office'],
+ ['2027-05','May · TBC','3rd Wasanta Hunsa Festival (Spring Celebration)','Ton Pho Pavilion Pier, Sam Yan Old Town · Mueang Klaeng Subdistrict Municipality'],
+ ['2027-06','Jun · TBC','Rayong Long Beach Festival','Laem Mae Phim Beach · Rayong Provincial Office of Tourism and Sports'],
+ ['2027-06','Jun 25–28','56th Sunthorn Phu Day — World Poet Celebration','Sunthorn Phu Monument, Klaeng · Rayong Provincial Cultural Office'],
+ ['2027-10','Oct 29 – Nov 8','Vegetarian Festival (Buddhist Welfare Association)','Ha Heng Tua Vegetarian Hall'],
+ ['2027-10','Oct 29 – Nov 8','Vegetarian Festival (Kui Ying Ko Shrine)','Kui Ying Ko Vegetarian Hall · Phuttha Prachanukhro Foundation'],
+ ['2027-10','Oct 29 – Nov 8','Pak Nam Prasae Vegetarian Festival','Cheng Chui Chao Sue Kong Shrine'],
+ ['2027-11','Nov · TBC','Prasae Power Run 2027 (Evening Run)','HTMS Prasae Memorial · Pak Nam Prasae Hainan Shrine / Subdistrict Municipality'],
+ ['2027-12','Dec 18–20','Annual Prince of Chumphon Shrine Festival','Prince of Chumphon Shrine, Pak Nam Prasae']
+];
+let evF='all';
+function renderEv(){
+  const months=[...new Set(EVENTS.map(e=>e[0]))];
+  const name=m=>new Date(m+'-01').toLocaleString('en',{month:'short',year:'2-digit'}).replace(' ',' ’');
+  $('#evFilters').innerHTML=`<button class="fbtn" aria-pressed="${evF==='all'}" data-v="all">All</button>`+months.map(m=>`<button class="fbtn" aria-pressed="${evF===m}" data-v="${m}">${name(m)}</button>`).join('');
+  const list=EVENTS.filter(e=>evF==='all'||e[0]===evF);
+  $('#evList').innerHTML=list.map(e=>`<div class="ev"><div class="date">${e[1]}<small>${e[0].slice(0,4)}</small></div><div><div class="name">${e[2]}</div><div class="where">${e[3]}</div></div></div>`).join('');
+}
+$('#evFilters').addEventListener('click',e=>{const b=e.target.closest('button');if(b){evF=b.dataset.v;renderEv()}});
+renderEv();
+
+/* ---------- participation models ---------- */
+const MODELS={
+ new:{t:'New commission',p:['Site visit in Rayong · Dec 2026 – Feb 2027','Develop proposal · Jan – Mar 2027','Final proposal to OCAC · by 30 Apr 2027','Artwork production · Apr – Oct 2027','Construction & installation · Sep – Nov 2027'],n:'Return shipping for new commission work is not covered by OCAC.'},
+ air:{t:'Artist in Residency (AIR)',p:['Site visit in Rayong · Dec 2026 – Feb 2027','Develop proposal · Jan – Mar 2027','Final proposal to OCAC · by 30 Apr 2027','AIR × on-site production · Apr – Dec 2027, in periods of 1 – 3 months','Residency: 1 month before or during fabrication'],n:'AIR is also considered a new commission — the same budget rules apply.'},
+ loan:{t:'Existing / Loan work',p:['Final proposal to OCAC · by 30 Apr 2027','Loan agreement · Apr – Oct 2027','Shipping · Apr – Oct 2027','Installation · Sep – Nov 2027'],n:'There is no production cost for existing / loan work; site-specific production is considered installation cost.'}
+};
+function selModel(k){$$('#models .model').forEach(m=>m.setAttribute('aria-pressed',m.dataset.m===k));const m=MODELS[k];
+ $('#modelInfo').innerHTML=`<span class="label">Your path · ${m.t}</span><ul class="ticks">${m.p.map(x=>`<li>${x}</li>`).join('')}</ul><div class="note">${m.n}</div>`}
+$('#models').addEventListener('click',e=>{const b=e.target.closest('.model');b&&selModel(b.dataset.m)});selModel('new');
+
+/* ---------- gantt ---------- */
+(function(){
+  const start=new Date(2026,11,1); // Dec 2026, 17 months to Apr 2028
+  const M=17, idx=(y,m)=>(y-2026)*12+m-11;
+  const rows=[
+   ['Site visit (New commission & AIR)',idx(2026,11),idx(2027,1),'a'],
+   ['Developing proposal',idx(2027,0),idx(2027,2),'a'],
+   ['Final proposal to OCAC (by 30 Apr)',idx(2027,3),idx(2027,3),'a'],
+   ['Artwork production (New commission)',idx(2027,3),idx(2027,9),'b'],
+   ['Loan agreement & shipping',idx(2027,3),idx(2027,9),''],
+   ['AIR × on-site production',idx(2027,3),idx(2027,11),'b'],
+   ['Construction & installation',idx(2027,8),idx(2027,10),'d'],
+   ['Exhibition period',idx(2027,11),idx(2028,3),'c']
+  ];
+  const months=[];for(let i=0;i<M;i++){const d=new Date(2026,11+i,1);months.push(d.toLocaleString('en',{month:'short'})[0]+(d.getMonth()===0||i===0?`<br>${String(d.getFullYear()).slice(2)}`:''))}
+  const t=(TODAY.getFullYear()-2026)*12+TODAY.getMonth()-11+TODAY.getDate()/31;
+  const today=t>=0&&t<=M?`<span class="g-today" style="left:${t/M*100}%" title="Today"></span>`:'';
+  $('#gantt').innerHTML=`<div class="g-head"><span></span><div class="g-months">${months.map(m=>`<span>${m}</span>`).join('')}</div></div>`+
+   rows.map(r=>`<div class="g-row"><div class="g-name">${r[0]}</div><div class="g-track">${'<i></i>'.repeat(M)}<span class="g-bar ${r[3]}" style="left:${r[1]/M*100}%;width:calc(${(r[2]-r[1]+1)/M*100}% - 3px)"></span>${today}</div></div>`).join('');
+  // "now" card on home
+  const cur=rows.filter(r=>t>=r[1]&&t<r[2]+1);
+  if(cur.length){$('#nowTitle').textContent=cur.map(r=>r[0].replace(/ \(.*\)/,'')).join(' · ');$('#nowSub').textContent='Current phase of the project period'}
+})();
+
+/* ---------- cost separation ---------- */
+const COST={
+ prod:{t:'Artwork production cost',d:'The direct expenses required to manufacture, build, sculpt, print, or program the physical or digital artwork itself before it ever reaches the exhibition venue.',i:['Raw materials (timber, metal, textiles, specialised pigments, electronics, software licences)','Studio labour and specialised fabricators or technicians hired by the artist to build the pieces','Prototyping, testing, and R&D (research and development)','Local transport or packaging required to get the finished piece out of the studio and ready for freight']},
+ inst:{t:'Installation cost',s:'On-site realisation & engineering',d:'The expenses incurred on-site at the exhibition venue to transport, rig, assemble, position, light, and safely maintain the artwork for the public.',i:['Freight, shipping, customs, and crating from the studio / country of origin to the biennale city','Technical crew wages (riggers, AV technicians, lighting designers, carpenters, local art handlers, etc.)','Equipment rentals on-site (scaffolding, lifts, projectors, sound systems, specialised tools, etc.)','Structural work (wall building, support structure) or safety certifications (e.g. engineering sign-offs for heavy or suspended installations in public or historic halls)','Dismantling, de-installation or disposal costs once the biennale closes']}
+};
+bindToggle('costToggle',v=>{const c=COST[v];$('#costCard').innerHTML=`<span class="label">${c.s||'Before the venue'}</span><h3 style="font-size:24px">${c.t}</h3><p>${c.d}</p><span class="label" style="margin-top:10px">What it covers</span><ul class="ticks">${c.i.map(x=>`<li>${x}</li>`).join('')}</ul>`});
+
+/* ---------- packing checklist ---------- */
+const PACK=['Lightweight, breathable clothing','Comfortable walking shoes and sandals','A light jacket for air-conditioned spaces','Sun hat, sunglasses and sunscreen','Insect repellent','Reusable water bottle','Umbrella or light rain jacket','Swimwear if you plan to visit the coast'];
+let packed=new Set(JSON.parse(store.get('tbr-pack')||'[]'));
+function renderPack(){$('#packList').innerHTML=PACK.map((p,i)=>`<div class="check${packed.has(i)?' done':''}" data-i="${i}" role="checkbox" aria-checked="${packed.has(i)}" tabindex="0"><span class="box"></span><span>${p}</span></div>`).join('');$('#packBar').style.width=packed.size/PACK.length*100+'%'}
+$('#packList').addEventListener('click',e=>{const c=e.target.closest('.check');if(!c)return;const i=+c.dataset.i;packed.has(i)?packed.delete(i):packed.add(i);store.set('tbr-pack',JSON.stringify([...packed]));renderPack()});
+renderPack();
+
+/* ---------- hospitals & pharmacies ---------- */
+const telHref=n=>{const d=n.split(/ or | to /)[0].replace(/\D/g,'');return 'tel:'+(d.length>4&&d[0]==='0'?'+66'+d.slice(1):d)};
+$('#pubH').innerHTML=[['Rayong Hospital','โรงพยาบาลระยอง','038-611-104'],['Ban Chang Hospital','โรงพยาบาลบ้านฉาง','038-603-838'],['Klaeng Hospital','โรงพยาบาลแกลง','038-677-533 to 540'],['Princess Maha Chakri Sirindhorn Rayong Hospital','','038-684-444']].map(h=>`<div class="r"><div><div class="n">${h[0]}</div>${h[1]?`<div class="s">${h[1]}</div>`:''}</div><a href="${telHref(h[2])}">${h[2]}</a></div>`).join('');
+$('#priH').innerHTML=[['Bangkok Hospital Rayong','','1719 or 038-921-999'],['Chularat Rayong Hospital','','038-860-890'],['Mongkut Rayong Hospital','','038-682-136'],['Sri Rayong Hospital','','038-998-555'],['Piyavej Rayong Hospital','Pluak Daeng district','038-020-100']].map(h=>`<div class="r"><div><div class="n">${h[0]}</div>${h[1]?`<div class="s">${h[1]}</div>`:''}</div><a href="${telHref(h[2])}">${h[2]}</a></div>`).join('');
+$('#pharm').innerHTML=[['Yongcharoen','ยงเจริญ','07.40–18.00'],['Baan Osot','บ้านโอสถ','07.00–21.00'],['Maysa Pharmacy','เมษา ฟาร์มาซี','08.00–18.00'],['Guong Pharmacy','กวงเภสัช','08.00–20.00'],['Phakdi Pharmacy','ร้านขายยา เภสัชกรภักดี','10.00–22.00'],['Ya Ek','ยาเอก','08.00–22.00'],['Kapook Osot','กระปุกโอสถ','10.00–21.00'],['Veena Pharmacy','ร้านยาวีน่าฟาร์มาซี','10.00–24.00'],['Nara Osot','นราโอสถ (ร้านหมอบัว) ยาจีน','08.30–19.00']].map(h=>`<div class="r"><div><div class="n">${h[0]}</div><div class="s">${h[1]}</div></div><span class="t">${h[2]}</span></div>`).join('');
+
+/* ---------- trains ---------- */
+bindToggle('trainToggle',v=>{$('#trainInfo').innerHTML=v==='wk'
+ ?`<h3>Ordinary Train</h3><dl class="kv"><dt>Outbound</dt><dd>No. 283 departs Bangkok 06:55</dd><dt>Return</dt><dd>No. 284 departs Ban Phlu Ta Luang area, early afternoon</dd><dt>Fare</dt><dd>approx. THB 32–37</dd><dt>Tickets</dt><dd>Buy at the station on the day of travel</dd></dl>`
+ :`<h3>Special Air-Conditioned Train</h3><dl class="kv"><dt>Outbound</dt><dd>No. 997 departs Bangkok 06:45</dd><dt>Return</dt><dd>No. 998 departs Ban Phlu Ta Luang 15:50</dd><dt>Fare</dt><dd>approx. THB 170</dd><dt>Tickets</dt><dd>Advance booking via State Railway of Thailand</dd></dl>`});
+
+/* ---------- food & drinks directory ---------- */
+const EAT=[
+ ['cafe','Coffee Farm Rayong','Mueang','Riverside café'],['cafe','Venus Bake and More','Mueang','Coffee and bakery'],['cafe','Slurp Coffee Specialist','Mueang','Riverside café'],['cafe','U Cup Coffeebar x Specialty Coffee','Mueang','Coffee and bakery'],['cafe','Leilo x Cozy Factory','','Matcha-focused café'],['cafe','Dool.Cafe','Mueang','Coffee, matcha and bakery'],['cafe','Bellinee’s Rayong–Riverside','Mueang','Coffee and bakery'],['cafe','Soulciety Coffee','Mueang','Coffee, matcha and bakery'],['cafe','Dripper by Art','Mueang','Specialty coffee and pour-over'],['cafe','Shujai House · กาแฟริมน้ำ บ้านชูใจ','','Canal-side coffee shop'],['cafe','Ken All Homemade','Mueang','Artisanal homemade pastries'],['cafe','Park Brasserie Gastro Café','Mueang','Home-cooking fusion, homemade desserts'],['cafe','Kino Matcha','Mueang','Matcha café'],['cafe','Boom Beans Roastery','Ban Chang','Specialty coffee roastery'],['cafe','Phala Craft Coffee Roasters','Ban Chang','Coffee near Phala Beach'],['cafe','Snith Pak Coffee','Ban Chang','Neighbourhood café'],['cafe','Napaanavy Matcha Cafe','Ban Chang','Matcha-focused café'],['cafe','BUA TERRACE','Ban Chang','Café and restaurant'],['cafe','CHIM café · ชิม คาเฟ่','Klaeng','Café on Sukhumvit Road'],['cafe','Chana’s Cafe Bakery and More','Klaeng','Coffee, matcha and homemade cakes'],['cafe','U Forests Cafe','Klaeng','Nature-themed café around Pak Nam Prasae'],['cafe','Fly Space Specialty Coffee Roaster','Klaeng','Specialty coffee and roasting'],['cafe','MACO cafe','Klaeng','Beachfront café at Laem Mae Phim'],['cafe','The Poem Cafe','Klaeng','Café near Laem Mae Phim'],
+ ['food','Ban Kru Muu','Mueang','Local Rayong food'],['food','Phon Nem Nueng · พรแหนมเนือง','Mueang','Vietnamese cuisine'],['food','Krua Saigon Rayong','Mueang','Vietnamese cuisine'],['food','Uncle Ra’s Kitchen','Mueang','Thai food and seafood'],['food','Izakaya Rayong','Mueang','Japanese-style dining'],['food','Kai Seafood Rayong','Mueang','Seafood'],['food','Krua Kaeng Phet · ครัวแกงเผ็ด','Mueang','Thai-Chinese, bold local flavours, spacious'],['food','The Lobby Banchang','Ban Chang','Thai, Japanese and Western dishes'],['food','Ban Chang Riverside · บ้านฉางริมน้ำ','Ban Chang','Thai food and seafood'],['food','Mathurot Restaurant · มธุรสโภชนา','Ban Chang','Thai and Thai-Chinese food'],['food','Purple Parrot Foods','Ban Chang','Western comfort food and Thai dishes'],['food','River Chill on the Beach','Ban Chang','Casual seaside dining'],['food','Khun Krai Rim Khao · คุณไกรริมเขา','Klaeng','Thai food and seafood'],['food','Imthip Restaurant · ครัวอิ่มทิพย์','Klaeng','Thai dishes and seafood'],['food','Wangborn Pizza','Klaeng','Pizza and Western food'],['food','Pramong Kitchen · บ้านครัวประมง','Klaeng','Seafood and Thai food'],['food','Nong Nueng Seafood · น้องหนึ่งซีฟู้ด','Klaeng','Seafood at Laem Mae Phim'],['food','Yummay Pizza','Mueang','Neapolitan pizza, beachfront at Mae Rum Phueng'],['food','La Capanna Mae Phim Beach','Klaeng','Italian and Thai food'],
+ ['halal','Masala Rayong Indian & Muslim Food','Mueang','Indian and Muslim cuisine · confirm current certification'],['halal','Pa Nu Islamic Restaurant','Mueang','Thai-Muslim food'],['halal','Bangkee Burger Halal Food','Mueang','Burgers and casual food'],['halal','Aroy Rimthang Classic · อร่อยริมทาง','Ban Chang','Thai-Muslim food'],['halal','Jimmy’s Spice','Ban Chang','Indian-style and fusion, listed as halal'],['halal','Zarina Seafood Halal Restaurant','Klaeng','Seafood and Thai food'],['halal','Farida Islamic Food · ร้านฟารีดา','Klaeng','Local Muslim food'],
+ ['bar','Zoods & Virtigo Bar & Karaoke','','Live bands, DJs, dancing and karaoke'],['bar','East House Pub & Restaurant','','Thai-style pub with live music'],['bar','Manee Me Bar · มานี มีบาร์','','Thai food, cocktails and live music'],['bar','Moonless World · ธรรมดาโลกไม่จำ','','Atmospheric cocktail bar'],['bar','Brackish Beach Bar','','Relaxed beach bar, occasional live music'],['bar','BEGIN DAY','','Open-air dining and drinks, sea views, live music'],['bar','One Young Come · วัน ยัง ค่ำ','','Thai food, drinks and music-led nightlife'],['bar','YOLO Bar & Garden','','Outdoor pub-restaurant with live entertainment'],['bar','Mood Bar & Grill','','Cocktails, food and live performances'],['bar','Boom Boom Bar','','Casual local bar'],['bar','PURF’S Bar','','Craft beer, outdoor seating'],['bar','The Pizza Factory and Sports Pub','','Pizza, burgers, drinks and pool'],['bar','Wombat Bar','','Laid-back, craft-beer focus'],['bar','Mc Sports Bar','','Sports bar with televised games and pool'],['bar','Chababa Bistro House · ชบาบา','','Thai food, cocktails and live music'],['bar','DRIFT Bar: Ao Khai','','Beachfront bar, ideal for sunset drinks'],['bar','The Dubliner Inn Mae Phim','','Irish-pub atmosphere, sports on TV'],['bar','The Lounge at Rayong Marriott Resort & Spa','','Open-air lounge, occasional live entertainment'],['bar','Naga Bar','Ban Phe','Near Ban Phe, on the way to Koh Samet'],['bar','River Chill on the Beach','Ban Chang','Seaside drinks in an open-air setting']
+];
+const CATN={all:'All',cafe:'Cafés',food:'Restaurants',halal:'Halal',bar:'Bars'};
+const eat={cat:'all',dist:'all',q:''};
+$('#eatCat').innerHTML=Object.entries(CATN).map(([k,v])=>`<button data-v="${k}" aria-selected="${k==='all'}">${v}</button>`).join('');
+$('#eatDist').innerHTML=['all','Mueang','Ban Chang','Klaeng'].map(k=>`<button data-v="${k}" aria-selected="${k==='all'}">${k==='all'?'All areas':k}</button>`).join('');
+function renderEat(){const q=eat.q.toLowerCase();
+ const L=EAT.filter(e=>(eat.cat==='all'||e[0]===eat.cat)&&(eat.dist==='all'||e[2]===eat.dist)&&(!q||(e[1]+' '+e[3]).toLowerCase().includes(q)));
+ $('#eatList').innerHTML=L.length?L.map(e=>`<div class="place"><div class="n">${e[1]}</div><div class="d">${e[3]}</div><div class="foot"><span class="chip${e[0]==='halal'?' acc':''}">${CATN[e[0]]}${e[2]?' · '+e[2]:''}</span><a href="https://www.google.com/maps/search/${encodeURIComponent(e[1].split(' · ')[0]+' Rayong')}" target="_blank" rel="noopener">Map ↗</a></div></div>`).join(''):'<div class="empty">Nothing matches — try another filter.</div>'}
+bindToggle('eatCat',v=>{eat.cat=v;renderEat()});bindToggle('eatDist',v=>{eat.dist=v;renderEat()});
+$('#eatQ').addEventListener('input',e=>{eat.q=e.target.value;renderEat()});
+
+/* ---------- phrases ---------- */
+const PH={
+ greet:['Greetings',[['สวัสดีครับ/ค่ะ','sa-wat-dee khrap/kha','Hello'],['ขอบคุณครับ/ค่ะ','khop-khun khrap/kha','Thank you'],['ขอโทษครับ/ค่ะ','kho-thot khrap/kha','Excuse me / Sorry'],['ฉันชื่อ [ชื่อ]','chan cheu [your name]','My name is [your name]'],['ไม่เป็นไร','mai pen rai','It’s okay / No problem'],['ใช่','chai','Yes'],['ไม่ใช่','mai chai','No / That’s not right'],['ไม่เข้าใจ','mai khao-jai','I don’t understand'],['พูดภาษาอังกฤษได้ไหม','phut phasa ang-grit dai mai','Do you speak English?'],['พูดช้า ๆ ได้ไหม','phut cha-cha dai mai','Could you speak slowly?'],['ช่วยหน่อยได้ไหม','chuai noi dai mai','Could you help me?']]],
+ food:['Food & allergies',[['อันนี้คืออะไร','an-nee kheu a-rai','What is this?'],['ไม่เผ็ด','mai phet','Not spicy'],['เผ็ดน้อย','phet noi','A little spicy / Mild'],['ไม่ใส่พริก','mai sai prik','No chilli'],['ไม่ใส่น้ำตาล','mai sai nam-tan','No sugar, please'],['ไม่ใส่เนื้อสัตว์','mai sai nuea-sat','No meat, please'],['กินมังสวิรัติ','gin mang-sa-wi-rat','I’m vegetarian'],['ไม่กินหมู','mai gin moo','I don’t eat pork'],['มีอาหารเจไหม','mee ahaan jay mai','Do you have jay (strict plant-based Buddhist vegetarian) food?'],['ขอเมนูได้ไหม','kho menu dai mai','Could I have a menu?'],['เช็กบิลด้วยครับ/ค่ะ','chek bin duai khrap/kha','The bill, please']]],
+ go:['Getting around',[['ไปที่นี่ได้ไหม','pai thee-nee dai mai','Can you take me here?'],['ไป [ชื่อสถานที่]','pai [place name]','To [place name], please'],['[ชื่อสถานที่] อยู่ที่ไหน','[place name] yu thee-nai','Where is this?'],['ไกลไหม','glai mai','Is it far?'],['จอดตรงนี้ได้ไหม','jot trong-nee dai mai','Can you stop here?'],['เท่าไหร่','thao-rai','How much?'],['รอสักครู่ได้ไหม','ro sak-khru dai mai','Could you wait a moment?'],['ห้องน้ำอยู่ที่ไหน','hong-nam yu thee-nai','Where is the toilet?']]],
+ shop:['Markets & materials',[['อันนี้ราคาเท่าไหร่','an-nee raakha thao-rai','How much is this?'],['มีขนาดอื่นไหม','mee kha-nat uen mai','Do you have another size?'],['มีสีอื่นไหม','mee see uen mai','Do you have another colour?'],['ซื้อที่ไหนได้บ้าง','sue thee-nai dai bang','Where can I buy this?'],['มีอีกไหม','mee eek mai','Do you have more?'],['ขอถ่ายรูปได้ไหม','kho thai-roop dai mai','May I take a photo?']]],
+ research:['Research & visits',[['ขอเข้าไปได้ไหม','kho khao pai dai mai','May I come in?'],['ขอถ่ายรูปได้ไหม','kho thai-roop dai mai','May I take a photo?'],['ถ่ายวิดีโอได้ไหม','thai video dai mai','May I record a video?'],['ขอสัมภาษณ์ได้ไหม','kho sam-phat dai mai','May I conduct an interview?'],['ขอถามได้ไหม','kho tham dai mai','May I ask a question?'],['ฉันเป็นศิลปิน','chan pen sinlapin','I am an artist'],['ฉันกำลังทำวิจัย','chan kam-lang tham wijai','I am doing research'],['ฉันมาจาก [ชื่อสถานที่]','chan ma jak [place name]','I am from [place name]'],['ขอบคุณที่ให้เข้าชม','khop-khun thee hai khao-chom','Thank you for welcoming me / allowing me to visit']]],
+ words:['Signs & words',[['ห้องน้ำ','hong-nam','Toilet'],['ทางเข้า','thang-khao','Entrance'],['ทางออก','thang-ok','Exit'],['ระวัง','ra-wang','Be careful'],['ห้ามเข้า','ham khao','Do not enter'],['เปิด','poet','Open'],['ปิด','pit','Closed'],['วันนี้','wan-nee','Today'],['พรุ่งนี้','phrung-nee','Tomorrow'],['น้ำ','nam','Water']]]
+};
+const phState={cat:'all',q:'',pol:store.get('tbr-pol')||'both'};
+function pol(th,ro){if(phState.pol==='khrap')return[th.replace('ครับ/ค่ะ','ครับ'),ro.replace('khrap/kha','khrap')];if(phState.pol==='kha')return[th.replace('ครับ/ค่ะ','ค่ะ'),ro.replace('khrap/kha','kha')];return[th,ro]}
+function renderPh(){
+ $('#phCat').innerHTML=`<button data-v="all" aria-selected="${phState.cat==='all'}">All</button>`+Object.entries(PH).map(([k,v])=>`<button data-v="${k}" aria-selected="${phState.cat===k}">${v[0]}</button>`).join('');
+ const q=phState.q.toLowerCase();let out=[];
+ for(const[k,[n,list]]of Object.entries(PH)){if(phState.cat!=='all'&&phState.cat!==k)continue;for(const p of list){if(q&&!p.join(' ').toLowerCase().includes(q))continue;out.push(p)}}
+ $('#phList').innerHTML=out.length?out.map(p=>{const[th,ro]=pol(p[0],p[1]);return`<button class="ph" data-th="${th}" data-ro="${ro}" data-en="${p[2]}"><span><span class="en">${p[2]}</span><div class="th">${th}</div><div class="ro">${ro}</div></span><span class="cp" title="Copy Thai" data-copy><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></button>`}).join(''):'<div class="empty">No phrases found.</div>';
+}
+$('#phCat').addEventListener('click',e=>{const b=e.target.closest('button');if(b){phState.cat=b.dataset.v;renderPh()}});
+$('#phQ').addEventListener('input',e=>{phState.q=e.target.value;renderPh()});
+$$('#polite button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===phState.pol));
+bindToggle('polite',v=>{phState.pol=v;store.set('tbr-pol',v);renderPh()});
+$('#phList').addEventListener('click',e=>{const b=e.target.closest('.ph');if(!b)return;
+ if(e.target.closest('[data-copy]')){navigator.clipboard?.writeText(b.dataset.th).then(()=>toast('Copied: '+b.dataset.th),()=>toast('Copy not available'));return}
+ $('#bigTh').textContent=b.dataset.th;$('#bigRo').textContent=b.dataset.ro;$('#bigEn').textContent=b.dataset.en;$('#big').classList.add('on')});
+$('#big').addEventListener('click',()=>$('#big').classList.remove('on'));
+
+/* ---------- search palette ---------- */
+let INDEX=[];
+function buildIndex(){
+ INDEX=[];
+ $$('.page').forEach(pg=>{const page=pg.id.slice(2);if(page==='home')return;
+  const pname=$('.tab[data-go="'+page+'"]').textContent;
+  const subs=$$('.sub',pg);
+  (subs.length?subs:[pg]).forEach(s=>{
+   const sname=subs.length?$('.seg [data-sub="'+s.id+'"]',pg).textContent:'';
+   $$('h3,.acc-btn,.place .n,.ev .name,.ph .en,.wp .k,.em .lbl',s).forEach(h=>{
+    const t=(h.childNodes[0]?.textContent||h.textContent).trim();if(!t)return;
+    const box=h.closest('.card,.acc-item,.place,.ev,.ph,.wp,a')||h.parentElement;
+    INDEX.push({t,page,sub:subs.length?s.id:null,path:pname+(sname?' › '+sname:''),x:box.textContent.replace(/\s+/g,' ').trim(),el:h})
+   })
+  })
+ })
+}
+let hl=0,res=[];
+function search(q){q=q.trim().toLowerCase();
+ res=!q?INDEX.filter((_,i)=>i%7===0).slice(0,8):INDEX.map(r=>({...r,s:(r.t.toLowerCase().includes(q)?2:0)+(r.x.toLowerCase().includes(q)?1:0)})).filter(r=>r.s).sort((a,b)=>b.s-a.s).slice(0,30);
+ hl=0;$('#palRes').innerHTML=res.length?res.map((r,i)=>{let x=r.x;const k=q?x.toLowerCase().indexOf(q):-1;if(k>40)x='…'+x.slice(k-30);return`<button data-i="${i}" class="${i===0?'hl':''}"><div class="t">${r.t}</div><div class="p">${r.path}</div><div class="x">${x.slice(0,140)}</div></button>`}).join(''):'<div class="empty">No results</div>'}
+function openPal(){if(!INDEX.length)buildIndex();$('#pal').classList.add('on');$('#palQ').value='';search('');setTimeout(()=>$('#palQ').focus(),20)}
+function closePal(){$('#pal').classList.remove('on')}
+function pick(i){const r=res[i];if(!r)return;closePal();go(r.page,r.sub);
+ if(r.page==='phrases'){phState.cat='all';phState.q=r.t;$('#phQ').value=r.t;renderPh();return}
+ setTimeout(()=>{const acc=r.el.closest('.acc-item');acc&&acc.classList.add('open');if(r.el.closest('.place')){$('#eatQ').value=r.t;eat.q=r.t;renderEat();return}
+  r.el.scrollIntoView({behavior:'smooth',block:'center'});const c=r.el.closest('.card,.acc-item,.ev,.wp')||r.el;c.animate([{boxShadow:'0 0 0 2px #7fd1c7'},{boxShadow:'0 0 0 0 transparent'}],{duration:1600})},60)}
+$('#openPal').addEventListener('click',openPal);
+$('#pal').addEventListener('click',e=>{if(e.target.id==='pal')closePal();const b=e.target.closest('.pal-res button');b&&pick(+b.dataset.i)});
+$('#palQ').addEventListener('input',e=>search(e.target.value));
+document.addEventListener('keydown',e=>{
+ if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#pal').classList.contains('on')?closePal():openPal();return}
+ if(e.key==='Escape'){closePal();$('#big').classList.remove('on')}
+ if($('#pal').classList.contains('on')){const bs=$$('#palRes button');if(!bs.length)return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();hl=(hl+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length;bs.forEach((b,i)=>b.classList.toggle('hl',i===hl));bs[hl].scrollIntoView({block:'nearest'})}
+  if(e.key==='Enter'){e.preventDefault();pick(hl)}}
+ if(e.key===' '||e.key==='Enter'){const c=document.activeElement;if(c&&c.classList.contains('check')){e.preventDefault();c.click()}}
+});
+
+/* init */
+renderEat();renderPh();
+const [p0,s0]=location.hash.slice(1).split('/');go(p0||'home',s0,false);
+window.addEventListener('hashchange',()=>{const[p,s]=location.hash.slice(1).split('/');go(p,s,false)});
+</script>
+</body>
+</html>

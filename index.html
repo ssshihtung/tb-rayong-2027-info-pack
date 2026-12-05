@@ -8,16 +8,41 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+(function(){var t=null;try{t=localStorage.getItem('tbr-theme')}catch(e){}
+if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)})();
+</script>
 <style>
 :root{
   --bg:#0a0a0a; --surface:#141414; --surface-2:#1c1c1c; --surface-3:#242424;
   --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.14);
   --text:#fff; --muted:rgba(255,255,255,.6); --faint:rgba(255,255,255,.38);
   --accent:#7fd1c7; --accent-2:#e9c46a; --danger:#ff7a6b;
-  --pill-bg:#fff; --pill-fg:#0a0a0a;
+  --pill-bg:#fff; --pill-fg:#0a0a0a; --pill-hover:#e6e6e6;
+  --line-3:rgba(255,255,255,.4); --ink-2:rgba(255,255,255,.76);
+  --banner-bg:#050505; --nav-bg:rgba(10,10,10,.78); --dot:rgba(255,255,255,.09); --coast:#1f2a29;
+  color-scheme:dark;
   --r-lg:28px; --r-md:18px; --r-sm:12px;
   --head:"Plus Jakarta Sans","Noto Sans Thai",Inter,system-ui,sans-serif;
   --body:Inter,"Noto Sans Thai",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
+  --bg:#f7f7f5; --surface:#fff; --surface-2:#f0f0ee; --surface-3:#e6e6e3;
+  --line:rgba(0,0,0,.08); --line-2:rgba(0,0,0,.14); --line-3:rgba(0,0,0,.4);
+  --text:#121212; --ink-2:rgba(0,0,0,.74); --muted:rgba(0,0,0,.58); --faint:rgba(0,0,0,.42);
+  --accent:#1f8a7e; --accent-2:#a8771a; --danger:#d4432c;
+  --pill-bg:#121212; --pill-fg:#fff; --pill-hover:#333;
+  --banner-bg:#eeeeeb; --nav-bg:rgba(247,247,245,.8); --dot:rgba(0,0,0,.1); --coast:#d2e8e4;
+  color-scheme:light;
+}}
+:root[data-theme="light"]{
+  --bg:#f7f7f5; --surface:#fff; --surface-2:#f0f0ee; --surface-3:#e6e6e3;
+  --line:rgba(0,0,0,.08); --line-2:rgba(0,0,0,.14); --line-3:rgba(0,0,0,.4);
+  --text:#121212; --ink-2:rgba(0,0,0,.74); --muted:rgba(0,0,0,.58); --faint:rgba(0,0,0,.42);
+  --accent:#1f8a7e; --accent-2:#a8771a; --danger:#d4432c;
+  --pill-bg:#121212; --pill-fg:#fff; --pill-hover:#333;
+  --banner-bg:#eeeeeb; --nav-bg:rgba(247,247,245,.8); --dot:rgba(0,0,0,.1); --coast:#d2e8e4;
+  color-scheme:light;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -27,21 +52,26 @@ button{font:inherit;color:inherit;cursor:pointer}
 ::selection{background:var(--accent);color:#000}
 
 /* top banner + nav */
-.banner{display:flex;justify-content:center;align-items:center;gap:8px;height:28px;font-size:12.5px;color:var(--muted);border-bottom:1px solid var(--line);background:#050505}
+.banner{display:flex;justify-content:center;align-items:center;gap:8px;height:28px;font-size:12.5px;color:var(--muted);border-bottom:1px solid var(--line);background:var(--banner-bg)}
 .banner b{color:var(--accent);font-weight:500}
-.banner .tag{border:1px solid var(--line-2);border-radius:6px;padding:0 6px;font-size:11px;color:#fff}
-header.nav{position:sticky;top:0;z-index:40;background:rgba(10,10,10,.78);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.banner .tag{border:1px solid var(--line-2);border-radius:6px;padding:0 6px;font-size:11px;color:var(--text)}
+header.nav{position:sticky;top:0;z-index:40;background:var(--nav-bg);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
 .nav-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:20px;height:64px;padding:0 16px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--head);font-weight:600;letter-spacing:-.01em;white-space:nowrap}
 .logo-mark{width:32px;height:32px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line-2);display:grid;place-items:center}
 .tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
 .tabs::-webkit-scrollbar{display:none}
 .tab{background:none;border:0;padding:7px 12px;border-radius:999px;color:var(--muted);font-size:14px;white-space:nowrap;transition:color .15s,background .15s}
-.tab:hover{color:#fff}
-.tab[aria-selected=true]{color:#fff;background:var(--surface-2)}
+.tab:hover{color:var(--text)}
+.tab[aria-selected=true]{color:var(--text);background:var(--surface-2)}
 .search-btn{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 12px 7px 12px;color:var(--muted);font-size:13.5px;white-space:nowrap}
+.theme-btn{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+.theme-btn:hover{color:var(--text);border-color:var(--line-2)}
+.theme-btn .i-moon{display:none}
+:root[data-mode="light"] .theme-btn .i-sun{display:none}
+:root[data-mode="light"] .theme-btn .i-moon{display:block}
 .search-btn kbd{font:11px var(--body);color:var(--faint);margin-left:10px}
-.search-btn:hover{border-color:var(--line-2);color:#fff}
+.search-btn:hover{border-color:var(--line-2);color:var(--text)}
 
 main{max-width:1180px;margin:0 auto;padding:0 16px 80px}
 .page{display:none;animation:fade .35s ease}
@@ -50,20 +80,20 @@ main{max-width:1180px;margin:0 auto;padding:0 16px 80px}
 
 /* hero */
 .hero{position:relative;text-align:center;padding:96px 0 72px}
-.hero::before{content:"";position:absolute;inset:0 -16px;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse 60% 70% at 50% 45%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 60% 70% at 50% 45%,#000 30%,transparent 75%);pointer-events:none;z-index:-1}
+.hero::before{content:"";position:absolute;inset:0 -16px;background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse 60% 70% at 50% 45%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 60% 70% at 50% 45%,#000 30%,transparent 75%);pointer-events:none;z-index:-1}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:var(--surface)}
 .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
 h1,h2,h3,h4{font-family:var(--head);font-weight:600;letter-spacing:-.02em;margin:0}
 .hero h1{font-size:clamp(34px,6vw,58px);line-height:1.08;margin:22px auto 6px;max-width:820px}
 .hero .thai{font-family:"Noto Sans Thai",var(--head);font-size:clamp(18px,2.4vw,22px);color:var(--muted);margin-bottom:18px}
 .hero p.lead{max-width:600px;margin:0 auto;color:var(--muted);font-size:16.5px}
-.hero p.lead b{color:#fff;font-weight:500}
+.hero p.lead b{color:var(--text);font-weight:500}
 .cta-row{display:flex;gap:10px;justify-content:center;margin-top:30px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:10px 18px;font-size:14.5px;font-weight:500;border:1px solid transparent;text-decoration:none;transition:transform .12s,background .15s}
 .btn:active{transform:scale(.97)}
 .btn-primary{background:var(--pill-bg);color:var(--pill-fg)}
-.btn-primary:hover{background:#e6e6e6}
-.btn-ghost{background:var(--surface);border-color:var(--line-2);color:#fff}
+.btn-primary:hover{background:var(--pill-hover)}
+.btn-ghost{background:var(--surface);border-color:var(--line-2);color:var(--text)}
 .btn-ghost:hover{background:var(--surface-2)}
 
 .stats{display:flex;justify-content:center;gap:clamp(20px,6vw,72px);margin-top:56px;flex-wrap:wrap}
@@ -87,7 +117,7 @@ h1,h2,h3,h4{font-family:var(--head);font-weight:600;letter-spacing:-.02em;margin
 .card-link .num{font-family:var(--head);font-size:13px;color:var(--faint)}
 .card-link h3{font-size:22px;margin-top:40px}
 .card-link .arrow{position:absolute;top:22px;right:22px;width:34px;height:34px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;transition:background .2s,color .2s}
-.card-link:hover .arrow{background:#fff;color:#000}
+.card-link:hover .arrow{background:var(--pill-bg);color:var(--pill-fg)}
 .card-link .art{position:absolute;right:-30px;bottom:-30px;opacity:.5;pointer-events:none}
 
 /* section head */
@@ -101,8 +131,8 @@ h1,h2,h3,h4{font-family:var(--head);font-weight:600;letter-spacing:-.02em;margin
 .seg{display:flex;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px;overflow-x:auto;scrollbar-width:none;width:max-content;max-width:100%}
 .seg::-webkit-scrollbar{display:none}
 .seg button{background:none;border:0;border-radius:999px;padding:7px 14px;font-size:13.5px;color:var(--muted);white-space:nowrap;transition:background .15s,color .15s}
-.seg button:hover{color:#fff}
-.seg button[aria-selected=true]{background:#fff;color:#000;font-weight:500}
+.seg button:hover{color:var(--text)}
+.seg button[aria-selected=true]{background:var(--pill-bg);color:var(--pill-fg);font-weight:500}
 .sub{display:none;animation:fade .3s ease}
 .sub.on{display:block}
 
@@ -110,8 +140,8 @@ h1,h2,h3,h4{font-family:var(--head);font-weight:600;letter-spacing:-.02em;margin
 .prose{max-width:760px}
 .prose h3{font-size:24px;margin:0 0 14px}
 .prose h4{font-size:16px;margin:26px 0 8px;font-weight:600}
-.prose p{color:rgba(255,255,255,.74);margin:0 0 14px}
-.prose b,.prose strong{color:#fff;font-weight:600}
+.prose p{color:var(--ink-2);margin:0 0 14px}
+.prose b,.prose strong{color:var(--text);font-weight:600}
 .split{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
 @media (max-width:860px){.split{grid-template-columns:1fr}}
 .quote{font-family:var(--head);font-size:clamp(19px,2.4vw,24px);line-height:1.4;letter-spacing:-.01em;font-weight:500}
@@ -136,9 +166,9 @@ h1,h2,h3,h4{font-family:var(--head);font-weight:600;letter-spacing:-.02em;margin
 .acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
 .acc-item.open .acc-body{grid-template-rows:1fr}
 .acc-body>div{overflow:hidden}
-.acc-body .inner{padding:0 20px 18px;color:rgba(255,255,255,.72)}
+.acc-body .inner{padding:0 20px 18px;color:var(--ink-2)}
 .acc-body .inner p{margin:0 0 12px}
-.acc-body .inner b{color:#fff}
+.acc-body .inner b{color:var(--text)}
 
 /* people */
 .person{display:flex;flex-direction:column;gap:12px}
@@ -154,7 +184,7 @@ h1,h2,h3,h4{font-family:var(--head);font-weight:600;letter-spacing:-.02em;margin
 .ed{position:relative;display:block;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:18px;text-decoration:none;transition:border-color .2s,transform .2s}
 a.ed:hover{border-color:var(--line-2);transform:translateY(-2px)}
 .ed .arrow{position:absolute;top:16px;right:16px;width:30px;height:30px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;transition:background .2s,color .2s}
-a.ed:hover .arrow{background:#fff;color:#000}
+a.ed:hover .arrow{background:var(--pill-bg);color:var(--pill-fg)}
 .ed .y{font-family:var(--head);font-size:28px;font-weight:600;letter-spacing:-.02em}
 .ed .c{font-weight:600}
 .ed .t{color:var(--muted);font-size:13px;margin-top:4px}
@@ -164,14 +194,14 @@ a.ed:hover .arrow{background:#fff;color:#000}
 .map-wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px}
 @media (max-width:860px){.map-wrap{grid-template-columns:1fr}}
 .map svg{width:100%;height:auto;display:block}
-.map .d{fill:var(--surface-2);stroke:#0a0a0a;stroke-width:2;cursor:pointer;transition:fill .2s}
-.map .d.coast{fill:#1f2a29}
+.map .d{fill:var(--surface-2);stroke:var(--bg);stroke-width:2;cursor:pointer;transition:fill .2s}
+.map .d.coast{fill:var(--coast)}
 .map .d:hover,.map .d.sel{fill:var(--accent)}
-.map text{font:600 11px var(--body);fill:rgba(255,255,255,.7);pointer-events:none}
-.map .d.sel+text,.map g:hover text{fill:#000}
+.map text{font:600 11px var(--body);fill:var(--ink-2);pointer-events:none}
+.map .d.sel+text,.map g:hover text{fill:var(--bg)}
 .dist-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .dist-list button{border:1px solid var(--line);background:var(--surface-2);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--muted)}
-.dist-list button.sel{background:#fff;color:#000}
+.dist-list button.sel{background:var(--pill-bg);color:var(--pill-fg)}
 
 /* timeline */
 .tl{position:relative;padding-left:28px}
@@ -191,11 +221,11 @@ a.ed:hover .arrow{background:#fff;color:#000}
 .g-row:first-child{border-top:0}
 .g-name{font-size:13px;color:var(--muted)}
 .g-track{position:relative;height:22px;display:grid;grid-template-columns:repeat(17,1fr)}
-.g-track i{border-left:1px dashed rgba(255,255,255,.05)}
+.g-track i{border-left:1px dashed var(--line)}
 .g-bar{position:absolute;top:3px;height:16px;border-radius:999px;background:var(--surface-3);border:1px solid var(--line-2)}
 .g-bar.a{background:rgba(127,209,199,.75);border-color:transparent}
 .g-bar.b{background:rgba(233,196,106,.75);border-color:transparent}
-.g-bar.c{background:#fff;border-color:transparent}
+.g-bar.c{background:var(--pill-bg);border-color:transparent}
 .g-bar.d{background:rgba(255,122,107,.75);border-color:transparent}
 .g-head{display:grid;grid-template-columns:190px 1fr;gap:12px;font-size:11px;color:var(--faint);padding-bottom:6px}
 .g-months{display:grid;grid-template-columns:repeat(17,1fr);text-align:left}
@@ -204,15 +234,15 @@ a.ed:hover .arrow{background:#fff;color:#000}
 /* models */
 .model{cursor:pointer;transition:border-color .2s}
 .model .icon{width:44px;height:44px;border-radius:14px;background:var(--surface-2);display:grid;place-items:center;margin-bottom:28px}
-.model[aria-pressed=true]{border-color:rgba(255,255,255,.4)}
+.model[aria-pressed=true]{border-color:var(--line-3)}
 
 /* budget */
 .fee{display:flex;align-items:baseline;gap:8px;font-family:var(--head);font-weight:600;letter-spacing:-.03em}
 .fee .amt{font-size:clamp(40px,6vw,56px);font-variant-numeric:tabular-nums}
 .fee .cur{font-size:18px;color:var(--muted)}
 .steps{counter-reset:s;list-style:none;padding:0;margin:14px 0 0}
-.steps li{counter-increment:s;position:relative;padding:0 0 14px 40px;color:rgba(255,255,255,.75)}
-.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--surface-3);display:grid;place-items:center;font-size:12.5px;font-weight:600;color:#fff}
+.steps li{counter-increment:s;position:relative;padding:0 0 14px 40px;color:var(--ink-2)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--surface-3);display:grid;place-items:center;font-size:12.5px;font-weight:600;color:var(--text)}
 .split-bar{display:flex;height:42px;border-radius:12px;overflow:hidden;margin-top:14px;font-size:13px;font-weight:600}
 .split-bar div{display:grid;place-items:center;color:#000}
 .who-pays{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
@@ -223,12 +253,12 @@ a.ed:hover .arrow{background:#fff;color:#000}
 .toggle{display:inline-flex;background:var(--surface-2);border-radius:999px;padding:4px;gap:2px;max-width:100%;overflow-x:auto;scrollbar-width:none}
 .toggle::-webkit-scrollbar{display:none}
 .toggle button{white-space:nowrap;flex:none;border:0;background:none;padding:6px 14px;border-radius:999px;font-size:13.5px;color:var(--muted)}
-.toggle button[aria-selected=true]{background:#fff;color:#000}
+.toggle button[aria-selected=true]{background:var(--pill-bg);color:var(--pill-fg)}
 ul.ticks{list-style:none;padding:0;margin:0}
-ul.ticks li{position:relative;padding:8px 0 8px 26px;border-top:1px solid var(--line);color:rgba(255,255,255,.78)}
+ul.ticks li{position:relative;padding:8px 0 8px 26px;border-top:1px solid var(--line);color:var(--ink-2)}
 ul.ticks li:first-child{border-top:0}
 ul.ticks li::before{content:"";position:absolute;left:2px;top:15px;width:10px;height:6px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
-.warn{display:flex;gap:12px;align-items:flex-start;background:rgba(255,122,107,.07);border:1px solid rgba(255,122,107,.25);border-radius:var(--r-md);padding:14px 16px;color:rgba(255,255,255,.85);font-size:14px}
+.warn{display:flex;gap:12px;align-items:flex-start;background:rgba(255,122,107,.07);border:1px solid rgba(255,122,107,.25);border-radius:var(--r-md);padding:14px 16px;color:var(--ink-2);font-size:14px}
 .warn svg{flex:none;color:var(--danger);margin-top:2px}
 
 /* checklist */
@@ -266,15 +296,15 @@ ul.ticks li::before{content:"";position:absolute;left:2px;top:15px;width:10px;he
 .route .line{flex:1;min-width:30px;height:2px;background:repeating-linear-gradient(90deg,var(--faint) 0 6px,transparent 6px 10px)}
 dl.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:14px 0 0;font-size:14px}
 dl.kv dt{color:var(--faint)}
-dl.kv dd{margin:0;color:rgba(255,255,255,.85)}
+dl.kv dd{margin:0;color:var(--ink-2)}
 .train-tabs{margin-bottom:14px}
 
 /* directory */
 .filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
-.input{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 16px;color:#fff;font:inherit;font-size:14px;outline:none;min-width:0}
+.input{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 16px;color:var(--text);font:inherit;font-size:14px;outline:none;min-width:0}
 .input:focus{border-color:var(--line-2)}
 .fbtn{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font-size:13.5px;color:var(--muted)}
-.fbtn[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.fbtn[aria-pressed=true]{background:var(--pill-bg);color:var(--pill-fg);border-color:var(--pill-bg)}
 .dir{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 @media (max-width:860px){.dir{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.dir{grid-template-columns:1fr}}
@@ -307,7 +337,7 @@ dl.kv dd{margin:0;color:rgba(255,255,255,.85)}
 .ph .th{font-family:"Noto Sans Thai",var(--body);font-size:19px;font-weight:500;line-height:1.4}
 .ph .ro{font-size:14px;color:var(--accent)}
 .ph .cp{flex:none;width:32px;height:32px;border-radius:10px;background:var(--surface-3);display:grid;place-items:center;color:var(--muted)}
-.big-phrase{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.86);backdrop-filter:blur(8px);display:none;place-items:center;padding:24px;text-align:center}
+.big-phrase{position:fixed;inset:0;z-index:80;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);display:none;place-items:center;padding:24px;text-align:center}
 .big-phrase.on{display:grid}
 .big-phrase .th{font-family:"Noto Sans Thai",sans-serif;font-size:clamp(40px,9vw,88px);font-weight:600;line-height:1.3}
 .big-phrase .ro{font-size:22px;color:var(--accent);margin-top:10px}
@@ -324,7 +354,7 @@ dl.kv dd{margin:0;color:rgba(255,255,255,.85)}
 .deck-count small{font-size:18px;color:var(--faint);font-weight:500}
 .deck-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .deck-btns .btn{font-size:13.5px;padding:8px 14px}
-.deck-btns .btn[aria-pressed=true]{background:#fff;color:#000}
+.deck-btns .btn[aria-pressed=true]{background:var(--pill-bg);color:var(--pill-fg)}
 .deck-hint{font-size:12.5px;color:var(--faint);margin-top:14px}
 
 /* ══ Card swap ════════════════════════════════════════════
@@ -383,10 +413,12 @@ dl.kv dd{margin:0;color:rgba(255,255,255,.85)}
   padding: 18px 18px 58px;
   border-radius: 17px;
   background: linear-gradient(160deg, var(--tint), #161616 75%);
+  /* the face is a dark "photo" in either theme, so its ink is fixed */
+  color: #fff;
   pointer-events: none;}
 .csw-photo .k{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.55)}
 .csw-photo .th{font-family:"Noto Sans Thai",var(--body);font-size:30px;font-weight:600;line-height:1.35;margin-top:auto;overflow-wrap:anywhere}
-.csw-photo .ro{font-size:15px;color:var(--accent);margin-top:6px}
+.csw-photo .ro{font-size:15px;color:#7fd1c7;margin-top:6px}
 .csw-photo .en{font-size:13.5px;color:rgba(255,255,255,.7);margin-top:4px}
 
 .csw-tag {
@@ -401,14 +433,14 @@ dl.kv dd{margin:0;color:rgba(255,255,255,.85)}
   pointer-events: none;}
 
 /* toast */
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:#fff;color:#000;font-size:13.5px;font-weight:500;padding:9px 16px;border-radius:999px;transition:.25s;z-index:90;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:var(--pill-bg);color:var(--pill-fg);font-size:13.5px;font-weight:500;padding:9px 16px;border-radius:999px;transition:.25s;z-index:90;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
 /* search palette */
 .pal{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);display:none;align-items:flex-start;justify-content:center;padding:12vh 16px 16px}
 .pal.on{display:flex}
 .pal-box{width:100%;max-width:580px;background:var(--surface);border:1px solid var(--line-2);border-radius:20px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
-.pal-box input{width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:18px 20px;color:#fff;font:inherit;font-size:16px;outline:none}
+.pal-box input{width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:18px 20px;color:var(--text);font:inherit;font-size:16px;outline:none}
 .pal-res{max-height:52vh;overflow-y:auto;padding:6px}
 .pal-res button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:12px;padding:10px 14px}
 .pal-res button:hover,.pal-res button.hl{background:var(--surface-2)}
@@ -419,9 +451,9 @@ dl.kv dd{margin:0;color:rgba(255,255,255,.85)}
 footer{border-top:1px solid var(--line);margin-top:40px}
 .foot-in{max-width:1180px;margin:0 auto;padding:40px 16px 60px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px;font-size:13.5px}
 @media (max-width:760px){.foot-in{grid-template-columns:1fr 1fr}}
-.foot-in h5{margin:0 0 10px;font-size:13px;color:#fff;font-weight:600}
+.foot-in h5{margin:0 0 10px;font-size:13px;color:var(--text);font-weight:600}
 .foot-in a,.foot-in button.fl{display:block;color:var(--muted);text-decoration:none;background:none;border:0;padding:3px 0;text-align:left;font-size:13.5px}
-.foot-in a:hover,.foot-in button.fl:hover{color:#fff}
+.foot-in a:hover,.foot-in button.fl:hover{color:var(--text)}
 .foot-in p{color:var(--faint);margin:8px 0 0}
 
 @media (max-width:620px){
@@ -443,7 +475,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 <header class="nav">
   <div class="nav-in">
     <a class="logo" href="#home" data-go="home">
-      <span class="logo-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7fd1c7" stroke-width="2" stroke-linecap="round"><path d="M3 9c3-3 6 3 9 0s6 3 9 0"/><path d="M3 15c3-3 6 3 9 0s6 3 9 0" stroke="#fff"/></svg></span>
+      <span class="logo-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"><path d="M3 9c3-3 6 3 9 0s6 3 9 0"/><path d="M3 15c3-3 6 3 9 0s6 3 9 0" stroke="currentColor"/></svg></span>
       <span>TB Rayong 2027</span>
     </a>
     <nav class="tabs" role="tablist" aria-label="Sections">
@@ -454,6 +486,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
       <button class="tab" role="tab" data-go="arriving">Arriving</button>
       <button class="tab" role="tab" data-go="phrases">Thai Phrases</button>
     </nav>
+    <button class="theme-btn" id="themeBtn" aria-label="Switch to light mode" title="Light / dark"><svg class="i-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
     <button class="search-btn" id="openPal" aria-label="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="st">Search</span><kbd>⌘K</kbd></button>
   </div>
 </header>
@@ -529,7 +562,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
     <div class="split">
       <div class="card">
         <span class="label">Thailand Biennale Rayong 2027</span>
-        <p class="quote" style="color:#fff;margin:0 0 22px">The biennale does not resolve the tensions of currents turning back and forth between its local character and the city of the future. Instead, it <em>inhabits those currents</em>.</p>
+        <p class="quote" style="color:var(--text);margin:0 0 22px">The biennale does not resolve the tensions of currents turning back and forth between its local character and the city of the future. Instead, it <em>inhabits those currents</em>.</p>
         <div class="prose">
           <p>Rayong exists within two parallel currents. One is Thailand’s Eastern Economic Corridor, where refineries, ports, and supply chains shape the industrial landscape. The other is the life of its long-established communities, recorded on European maps as early as the Ayutthaya period, and its river basins, which connect inland territories to the sea.</p>
           <p>Thailand Biennale Rayong 2027 takes the mangrove and Rayong’s coastal ecology as its working method rather than its subject. The mangrove roots exactly where salt water and fresh water meet, exposed and branching, turning sediment into land through decades of patient accumulation. It offers a way of thinking that refuses the divide between natural and cultural, mythical and material, human and non-human, instead understanding all of these as continuous and entangled with one another.</p>
@@ -595,7 +628,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
         <p style="max-width:720px">Government agency under Thailand’s Ministry of Culture, established in 2002 to strengthen Thailand's artistic and cultural heritage by connecting tradition with contemporary creativity. Supports a unified and comprehensive approach to arts and culture under the Ministry of Culture, in addition to the Fine Arts Department (est. 1911) and the Department of Cultural Promotion (est. 1958).</p>
       </div>
       <div class="card tight"><span class="label">History &amp; identity</span><h3>Est. 2002</h3><p>Connecting tradition with contemporary creativity under the Ministry of Culture.</p></div>
-      <div class="card tight"><span class="label">Vision (2023 – 2027)</span><p style="color:#fff">To be a leading national and international organisation that leverages contemporary arts and culture to foster a creative, inclusive, and sustainable society and economy.</p></div>
+      <div class="card tight"><span class="label">Vision (2023 – 2027)</span><p style="color:var(--text)">To be a leading national and international organisation that leverages contemporary arts and culture to foster a creative, inclusive, and sustainable society and economy.</p></div>
       <div class="card tight"><span class="label">Mission</span><p>Promote and support the use of cultural capital and contemporary arts and culture to enhance public awareness, deepen understanding, and create value for society. Strengthen collaboration among contemporary arts and cultural networks to advance artistic and cultural development at both the national and international levels.</p></div>
     </div>
   </div>
@@ -768,15 +801,15 @@ footer{border-top:1px solid var(--line);margin-top:40px}
         </div>
         <div class="card tight">
           <span class="label">Rayong Tongue</span>
-          <p>The Rayong dialect has its own accent, vocabulary and expressions, spoken mostly in rural areas — particularly <b style="color:#fff">Ban Khai</b> and <b style="color:#fff">Klaeng</b>, and parts of Mueang Rayong. Central Thai is widely spoken; some residents retain Chong and Chinese languages.</p>
+          <p>The Rayong dialect has its own accent, vocabulary and expressions, spoken mostly in rural areas — particularly <b style="color:var(--text)">Ban Khai</b> and <b style="color:var(--text)">Klaeng</b>, and parts of Mueang Rayong. Central Thai is widely spoken; some residents retain Chong and Chinese languages.</p>
           <div style="display:flex;align-items:center;gap:14px;margin-top:12px;background:var(--surface-2);border-radius:14px;padding:14px">
             <div style="font-family:'Noto Sans Thai';font-size:34px;font-weight:600;line-height:1">ฮิ</div>
-            <div style="font-size:13.5px;color:var(--muted)"><b style="color:#fff">“Hi”</b> — a Chong polite particle at the end of sentences, like <i>ka</i> (ค่ะ) or <i>krub</i> (ครับ) in Thai.</div>
+            <div style="font-size:13.5px;color:var(--muted)"><b style="color:var(--text)">“Hi”</b> — a Chong polite particle at the end of sentences, like <i>ka</i> (ค่ะ) or <i>krub</i> (ครับ) in Thai.</div>
           </div>
         </div>
         <div class="card tight">
           <span class="label">Rayong Emblem</span>
-          <p>The provincial emblem features <b style="color:#fff">Koh Samet</b>, a coconut tree and a royal pavilion built by order of King Rama VI as a residence during his visits to the island. Koh Samet, off Ban Phe in Mueang Rayong, is known for coconut trees, white sandy beaches and a lighthouse for coastal vessels.</p>
+          <p>The provincial emblem features <b style="color:var(--text)">Koh Samet</b>, a coconut tree and a royal pavilion built by order of King Rama VI as a residence during his visits to the island. Koh Samet, off Ban Phe in Mueang Rayong, is known for coconut trees, white sandy beaches and a lighthouse for coastal vessels.</p>
         </div>
       </div>
     </div>
@@ -819,7 +852,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
   <div class="sub" id="r-nature">
     <div class="card" style="margin-bottom:14px">
       <span class="label">Mangrove &amp; community</span>
-      <p class="quote" style="color:#fff;margin:0">Mangrove forests grow along Rayong's eastern coastline, in brackish water <em>where rivers meet the sea</em> — where most fishing communities are situated.</p>
+      <p class="quote" style="color:var(--text);margin:0">Mangrove forests grow along Rayong's eastern coastline, in brackish water <em>where rivers meet the sea</em> — where most fishing communities are situated.</p>
       <p style="margin-top:12px">These ecosystems provide vital habitats and nursery grounds for diverse species. Most have been developed into public spaces and eco-tourism learning centres through collaboration between government agencies and local communities, to prevent ecological degradation while serving as the community’s “green lungs.”</p>
     </div>
     <div class="acc" data-acc>
@@ -972,12 +1005,12 @@ footer{border-top:1px solid var(--line);margin-top:40px}
     <div class="card">
       <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:18px">
         <span class="label" style="margin:0">Dec 2026 – Apr 2028</span>
-        <div class="chips"><span class="chip"><i style="width:8px;height:8px;border-radius:50%;background:#7fd1c7;display:inline-block"></i>Research</span><span class="chip"><i style="width:8px;height:8px;border-radius:50%;background:#e9c46a;display:inline-block"></i>Production</span><span class="chip"><i style="width:8px;height:8px;border-radius:50%;background:#ff7a6b;display:inline-block"></i>Install</span><span class="chip"><i style="width:8px;height:8px;border-radius:50%;background:#fff;display:inline-block"></i>Exhibition</span></div>
+        <div class="chips"><span class="chip"><i style="width:8px;height:8px;border-radius:50%;background:#7fd1c7;display:inline-block"></i>Research</span><span class="chip"><i style="width:8px;height:8px;border-radius:50%;background:#e9c46a;display:inline-block"></i>Production</span><span class="chip"><i style="width:8px;height:8px;border-radius:50%;background:#ff7a6b;display:inline-block"></i>Install</span><span class="chip"><i style="width:8px;height:8px;border-radius:50%;background:var(--pill-bg);display:inline-block"></i>Exhibition</span></div>
       </div>
       <div class="gantt"><div class="gantt-in" id="gantt"></div></div>
     </div>
     <div class="grid g2" style="margin-top:14px">
-      <div class="card tight"><span class="label">Milestone</span><h3 style="margin:0">Final proposal due</h3><p style="margin-top:4px">Submit to OCAC for approval <b style="color:#fff">by 30 April 2027</b>.</p></div>
+      <div class="card tight"><span class="label">Milestone</span><h3 style="margin:0">Final proposal due</h3><p style="margin-top:4px">Submit to OCAC for approval <b style="color:var(--text)">by 30 April 2027</b>.</p></div>
       <div class="card tight"><span class="label">AIR × on-site production</span><h3 style="margin:0">Apr – Dec 2027</h3><p style="margin-top:4px">Separated into several periods of 1 – 3 months each (new commission).</p></div>
     </div>
   </div>
@@ -987,7 +1020,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
       <div class="card">
         <span class="label">Artist fee</span>
         <div class="fee"><span class="amt" id="feeAmt">50,000</span><span class="cur">THB</span></div>
-        <p style="margin-top:10px"><b style="color:#fff">How to get this fee?</b> After the proposal is approved, OCAC will contact the artists to sign an agreement to participate. Then proceed with the payment.</p>
+        <p style="margin-top:10px"><b style="color:var(--text)">How to get this fee?</b> After the proposal is approved, OCAC will contact the artists to sign an agreement to participate. Then proceed with the payment.</p>
       </div>
       <div class="card">
         <span class="label">Production</span>
@@ -1015,7 +1048,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
     </div>
     <div class="card tight" style="margin-top:14px">
       <span class="label">How to make sure your work gets installed as wished?</span>
-      <p style="margin:0;color:#fff">Make a precise list of requirements in the proposal, including special equipment / tools for specific installations (if any).</p>
+      <p style="margin:0;color:var(--text)">Make a precise list of requirements in the proposal, including special equipment / tools for specific installations (if any).</p>
     </div>
   </div>
 
@@ -1025,7 +1058,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
       <div class="card" id="costCard"></div>
       <div class="card tight">
         <span class="label">Remark</span>
-        <p style="color:#fff">Due to OCAC regulations, in the case of new commission work, <b>return shipping will not be covered</b> by OCAC.</p>
+        <p style="color:var(--text)">Due to OCAC regulations, in the case of new commission work, <b>return shipping will not be covered</b> by OCAC.</p>
       </div>
     </div>
   </div>
@@ -1131,7 +1164,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
           <div class="r"><div><div class="n">Mo Chit 2 (Chatuchak)</div><div class="s">Minibuses &amp; vans, about hourly</div></div><span class="t">05:00 – 20:30</span></div>
           <div class="r"><div><div class="n">Sai Tai Mai (Southern Terminal)</div><div class="s">Minivans</div></div><span class="t">06:00 – 18:00</span></div>
         </div>
-        <p style="font-size:13.5px;margin-top:12px">Recommended: <b style="color:#fff">Rayong Tour</b> — from all three terminals, approx. THB 154–220.</p>
+        <p style="font-size:13.5px;margin-top:12px">Recommended: <b style="color:var(--text)">Rayong Tour</b> — from all three terminals, approx. THB 154–220.</p>
         <a class="ext" href="https://www.busx.com/en-us/provider/rayongtour" target="_blank" rel="noopener">Rayong Tour on BusX ↗</a>
       </div>
     </div>
@@ -1154,7 +1187,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
     <div class="grid g2">
       <div class="card tight"><span class="label">Local</span><h3>Songthaews</h3><p>Shared pick-up trucks — Rayong's transit backbone, running frequent, colour-coded routes out of Rayong Bus Terminal 1 (Old Bus Terminal).</p></div>
       <div class="card tight"><span class="label">Short trips</span><h3>Motorbike taxis</h3><p>Orange-vested riders fill short-distance gaps, found at almost every street corner and shopping mall in Mueang District.</p></div>
-      <div class="card tight"><span class="label">Downtown</span><h3>Rayong Bus Terminal 1 <span style="color:var(--muted);font-weight:500">(Old)</span></h3><p>In the heart of downtown, ideal for short-distance travel and local transit. Songthaews and vans to <b style="color:#fff">Ban Phe Pier</b> (ferry to Koh Samet), around 30 THB.</p></div>
+      <div class="card tight"><span class="label">Downtown</span><h3>Rayong Bus Terminal 1 <span style="color:var(--muted);font-weight:500">(Old)</span></h3><p>In the heart of downtown, ideal for short-distance travel and local transit. Songthaews and vans to <b style="color:var(--text)">Ban Phe Pier</b> (ferry to Koh Samet), around 30 THB.</p></div>
       <div class="card tight"><span class="label">Inter-province · <a href="tel:038034125" style="color:var(--accent);text-decoration:none">038-034125</a></span><h3>Rayong Bus Terminal 2 <span style="color:var(--muted);font-weight:500">(New)</span></h3><p>Main hub for buses and vans to Bangkok (Ekkamai, Mochit), Pattaya, Chonburi and beyond. Buses to Bangkok approx. 01:00 – 21:00, from about 151–200 THB. White songthaews shuttle between the New and Old terminals.</p><a class="ext" href="https://www.busonlineticket.co.th/booking/rayong-to-bangkok-bus-tickets" target="_blank" rel="noopener">BusOnlineTicket ↗</a></div>
       <div class="card tight"><span class="label">Private &amp; on-demand</span><h3>Grab &amp; Bolt, scooters &amp; cars</h3><p>Ride-hailing is reliable at any hour across Mueang District. Scooter and car rentals offer flexibility along the coastline — shops like <a class="ext" href="https://www.facebook.com/CatRiderRayongMotorbikeRental/" target="_blank" rel="noopener">Cat Rider Motorbike Rental</a> are near Terminal 2.</p></div>
       <div class="card tight"><span class="label">Taxi</span><h3>Taxi tips</h3>
@@ -1205,7 +1238,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
   </div>
   <div class="card tight" style="margin-bottom:18px">
     <span class="label">A note on politeness</span>
-    <p style="margin:0">Thai speakers commonly add <b style="color:#fff">khrap</b> (ครับ), traditionally used by men, or <b style="color:#fff">kha</b> (ค่ะ/คะ), traditionally used by women. For polite questions, <i>kha</i> is often spoken with a rising tone; for statements, with a falling tone.</p>
+    <p style="margin:0">Thai speakers commonly add <b style="color:var(--text)">khrap</b> (ครับ), traditionally used by men, or <b style="color:var(--text)">kha</b> (ค่ะ/คะ), traditionally used by women. For polite questions, <i>kha</i> is often spoken with a rising tone; for statements, with a falling tone.</p>
     <div class="toggle" role="tablist" id="polite" style="margin-top:14px"><button aria-selected="true" data-v="both">khrap/kha</button><button aria-selected="false" data-v="khrap">khrap ครับ</button><button aria-selected="false" data-v="kha">kha ค่ะ</button></div>
   </div>
   <div class="filters">
@@ -1229,7 +1262,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
       <p class="deck-hint">Press the front card, or drag and fling it, to send it to the back. Arrow keys work too.</p>
     </div>
   </div>
-  <div class="note" style="margin-top:18px"><b style="color:#fff">Practical tip:</b> keep the Thai name and address of your accommodation, research site or meeting point saved on your phone. Showing a map pin or written address is often easier than pronouncing a place name.</div>
+  <div class="note" style="margin-top:18px"><b style="color:var(--text)">Practical tip:</b> keep the Thai name and address of your accommodation, research site or meeting point saved on your phone. Showing a map pin or written address is often easier than pronouncing a place name.</div>
 </section>
 
 </main>
@@ -1237,7 +1270,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 <footer>
   <div class="foot-in">
     <div>
-      <a class="logo" href="#home" data-go="home" style="display:flex"><span class="logo-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7fd1c7" stroke-width="2" stroke-linecap="round"><path d="M3 9c3-3 6 3 9 0s6 3 9 0"/><path d="M3 15c3-3 6 3 9 0s6 3 9 0" stroke="#fff"/></svg></span><span style="display:inline">TB Rayong 2027</span></a>
+      <a class="logo" href="#home" data-go="home" style="display:flex"><span class="logo-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"><path d="M3 9c3-3 6 3 9 0s6 3 9 0"/><path d="M3 15c3-3 6 3 9 0s6 3 9 0" stroke="currentColor"/></svg></span><span style="display:inline">TB Rayong 2027</span></a>
       <p>Sin-Samudr, Turning Currents · สิน-สมุทร กระแส<br>Organised by OCAC, Ministry of Culture Thailand.</p>
     </div>
     <div><h5>Biennale</h5><button class="fl" data-go="biennale" data-sub="b-concept">Rayong 2027</button><button class="fl" data-go="biennale" data-sub="b-ocac">About OCAC</button><button class="fl" data-go="biennale" data-sub="b-who">Who is who</button></div>
@@ -1256,6 +1289,17 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 const TODAY=new Date();
 function setHash(h){try{history.replaceState(null,'','#'+h)}catch(e){}}
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1600)}
+
+/* ---------- light / dark ----------
+   No stored choice: follow the system. The toggle stores one. data-mode
+   always holds the theme in effect, for the icon. */
+(function(){
+  const root=document.documentElement, mq=matchMedia('(prefers-color-scheme: light)');
+  const mode=()=>root.dataset.theme||(mq.matches?'light':'dark');
+  const sync=()=>{const m=mode();root.dataset.mode=m;$('#themeBtn').setAttribute('aria-label',m==='light'?'Switch to dark mode':'Switch to light mode')};
+  $('#themeBtn').addEventListener('click',()=>{root.dataset.theme=mode()==='light'?'dark':'light';store.set('tbr-theme',root.dataset.theme);sync()});
+  mq.addEventListener?.('change',sync);sync();
+})();
 
 /* ---------- routing ---------- */
 const PAGES=['home','biennale','rayong','guidelines','arriving','phrases'];

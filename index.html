@@ -431,9 +431,9 @@ dl.kv dd{margin:0;color:var(--ink-2)}
   color: #fff;
   pointer-events: none;}
 .csw-photo .k{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.55)}
-.csw-photo .th{font-family:"Noto Sans Thai",var(--body);font-size:30px;font-weight:600;line-height:1.35;margin-top:auto;overflow-wrap:anywhere}
-.csw-photo .ro{font-size:15px;color:#7fd1c7;margin-top:6px}
-.csw-photo .en{font-size:13.5px;color:rgba(255,255,255,.7);margin-top:4px}
+.csw-photo .en{font-family:var(--head);font-size:28px;font-weight:600;line-height:1.2;letter-spacing:-.01em;color:#fff;margin-top:auto;overflow-wrap:anywhere}
+.csw-photo .th{font-family:"Noto Sans Thai",var(--body);font-size:17px;font-weight:500;line-height:1.4;color:rgba(255,255,255,.75);margin-top:12px;overflow-wrap:anywhere}
+.csw-photo .ro{font-size:14px;color:#7fd1c7;margin-top:2px}
 
 .csw-tag {
   position: absolute;
@@ -1574,7 +1574,7 @@ deck=(()=>{
     unhook();st.drag=null;
     list=out.map(p=>{const[th,ro]=pol(p[0],p[1]);return{th,ro,en:p[2],cat:p.cat}});
     order=list.map((_,i)=>i);
-    stage.innerHTML=list.map((c,i)=>`<div class="csw-card" data-i="${i}" style="--tint:${TINT[c.cat]}"><div class="csw-photo"><span class="k">${esc(PH[c.cat][0])}</span><div class="th">${esc(c.th)}</div><div class="ro">${esc(c.ro)}</div><div class="en">${esc(c.en)}</div></div><div class="csw-tag">${i+1} / ${list.length}</div></div>`).join('')
+    stage.innerHTML=list.map((c,i)=>`<div class="csw-card" data-i="${i}" style="--tint:${TINT[c.cat]}"><div class="csw-photo"><span class="k">${esc(PH[c.cat][0])}</span><div class="en">${esc(c.en)}</div><div class="th">${esc(c.th)}</div><div class="ro">${esc(c.ro)}</div></div><div class="csw-tag">${i+1} / ${list.length}</div></div>`).join('')
       ||'<div class="empty" style="width:'+CW+'px">No phrases found.</div>';
     els=$$('.csw-card',stage);
     apply();

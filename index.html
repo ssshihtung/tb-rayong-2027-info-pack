@@ -178,6 +178,16 @@ h1,h2,h3,h4{font-family:var(--head);font-weight:600;letter-spacing:-.02em;margin
 .clamp{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .clamp.open{-webkit-line-clamp:unset}
 
+/* who-is-who banner: a black-on-white line drawing. Light mode shows it
+   as drawn; dark mode inverts it to light lines on the card surface
+   (invert .92 turns the white ground into ~#141414). The drawing sits in
+   the middle two-thirds of a 2:1 image, so phones crop to 4:3 safely. */
+.who-banner{margin:0 0 34px;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);background:#fff}
+.who-banner img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:50% 50%}
+@media (max-width:620px){.who-banner img{aspect-ratio:4/3}}
+:root:not([data-mode="light"]) .who-banner{background:#141414}
+:root:not([data-mode="light"]) .who-banner img{filter:invert(.92)}
+
 /* editions */
 .editions{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 @media (max-width:860px){.editions{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -634,6 +644,9 @@ footer{border-top:1px solid var(--line);margin-top:40px}
   </div>
 
   <div class="sub" id="b-who">
+    <figure class="who-banner">
+      <img src="images/who-is-who.jpg" width="2000" height="1000" alt="Line drawings of the team: Chia-Wei, Awika (Imm), Jiradej, Pornpilai, Shih-Tung, Parichat (Neoy), Pakchira (Bow), Krittaporn (Ploy), Emily, Gesyada and Tyuki">
+    </figure>
     <h3 style="font-size:20px;margin-bottom:14px">Artistic Director team</h3>
     <div class="grid g2">
       <div class="card person">

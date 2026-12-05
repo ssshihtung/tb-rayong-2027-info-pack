@@ -250,7 +250,8 @@ a.ed:hover .arrow{background:var(--pill-bg);color:var(--pill-fg)}
 .g-today{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--accent);border-radius:2px}
 
 /* models */
-.model{cursor:pointer;transition:border-color .2s}
+/* a <button> centres its content vertically; stack from the top so the icons line up across cards of different heights */
+.model{cursor:pointer;transition:border-color .2s;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;text-align:left}
 .model .icon{width:44px;height:44px;border-radius:14px;background:var(--surface-2);display:grid;place-items:center;margin-bottom:28px}
 .model[aria-pressed=true]{border-color:var(--line-3)}
 

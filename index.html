@@ -352,7 +352,7 @@ dl.kv dd{margin:0;color:var(--ink-2)}
 .ph .tc{display:block;border-radius:20px;box-shadow:0 20px 44px -8px rgba(15,23,42,.22)}
 .ph:focus-visible{outline:none}
 .ph:focus-visible .tc{outline:2px solid var(--accent);outline-offset:3px}
-.ph .face{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:190px;padding:16px 18px 18px;border-radius:20px;background:linear-gradient(165deg,var(--tint) 0%,var(--tint-2) 72%);color:#fff}
+.ph .face{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:190px;padding:16px 18px 18px;border-radius:20px;background:var(--ph-face);color:#fff}
 .ph .k{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:rgba(0,0,0,.45);padding-right:40px}
 .ph .en{display:block;font-family:var(--head);font-size:22px;font-weight:600;line-height:1.2;letter-spacing:-.01em;color:#fff;margin-top:auto;padding-top:22px;overflow-wrap:anywhere}
 .ph .th{font-family:"Noto Sans Thai",var(--body);font-size:16px;font-weight:500;line-height:1.4;color:rgba(255,255,255,.9);margin-top:10px;overflow-wrap:anywhere}
@@ -372,6 +372,10 @@ dl.kv dd{margin:0;color:var(--ink-2)}
    pointer — the dark one under it and the light one at its mirror. It
    inherits the corner rather than being told one. Text sits above it. */
 .tlt-sheen{position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+/* the card face follows the page: a touch deeper on the dark page, a touch
+   lighter on the light one, so neither glares nor goes muddy */
+.ph .face,.csw-photo{--ph-face:linear-gradient(165deg,color-mix(in srgb,var(--tint) 80%,#000) 0%,color-mix(in srgb,var(--tint-2) 78%,#000) 72%)}
+[data-mode="light"] .ph .face,[data-mode="light"] .csw-photo{--ph-face:linear-gradient(165deg,color-mix(in srgb,var(--tint) 72%,#fff) 0%,color-mix(in srgb,var(--tint-2) 90%,#fff) 72%)}
 /* a soft shadow under the white text keeps it legible over the bright middle of the gradient */
 .ph .face>.en,.ph .face>.th,.ph .face>.ro,.csw-photo>.en,.csw-photo>.th,.csw-photo>.ro{text-shadow:0 1px 2px rgba(0,0,0,.18)}
 .ph .face>.k,.ph .face>.en,.ph .face>.th,.ph .face>.ro,.csw-photo>.k,.csw-photo>.en,.csw-photo>.th,.csw-photo>.ro{position:relative}
@@ -453,7 +457,7 @@ dl.kv dd{margin:0;color:var(--ink-2)}
   height: 100%;
   padding: 18px 18px 58px;
   border-radius: 20px;
-  background: linear-gradient(165deg,var(--tint) 0%,var(--tint-2) 72%);
+  background: var(--ph-face);
   /* the face is a saturated "photo" in either theme, so its ink is fixed */
   color: #fff;
   pointer-events: none;}

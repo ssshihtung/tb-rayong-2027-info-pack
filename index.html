@@ -1693,7 +1693,7 @@ const tilt=(()=>{
 }
 /* ---------- pronunciation: the browser's own Thai voice (Web Speech API) ---------- */
 function sayable(th){return th.replace(/\[[^\]]*\]/g,' ').replace(/([\u0E00-\u0E7F]+)\/[\u0E00-\u0E7F]+/g,'$1').replace(/\s+/g,' ').trim()}
-let sayEl=null,sayU=null;
+let sayEl=null,sayU=null;const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function sayThai(th,el){
  const ss=window.speechSynthesis;
  if(!ss||!window.SpeechSynthesisUtterance){toast('Audio isn’t supported in this browser');return}
@@ -1702,14 +1702,19 @@ function sayThai(th,el){
  sayEl&&sayEl.classList.remove('speaking');
  const u=new SpeechSynthesisUtterance(sayable(th));u.lang='th-TH';u.rate=.8;u.volume=1;
  const vs=ss.getVoices(),v=vs.find(x=>/^th/i.test(x.lang.replace('_','-')));
- if(v)u.voice=v;else if(vs.length){toast('This browser has no Thai voice — try Safari, or a phone');return}
+ if(!v&&vs.length){toast('This browser has no Thai voice — try Safari, or a phone');return}
+ /* iOS lists Thai voices that may not be downloaded; naming one plays silence, so let iOS pick its own Thai voice from the language */
+ if(v&&!IOS)u.voice=v;
+ /* Safari 17+: play as media so the ring/silent switch doesn't mute it */
+ try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(_){}
  sayU=u; /* keep a reference: Chrome can garbage-collect a playing utterance */
  sayEl=el||null;sayEl&&sayEl.classList.add('speaking');
  const done=()=>sayEl&&sayEl.classList.remove('speaking');
  u.onend=done;u.onerror=e=>{done();if(e.error!=='interrupted'&&e.error!=='canceled')toast('Couldn’t play audio ('+e.error+')')};
  ss.resume();ss.speak(u);
+ if(IOS&&!sayThai.hinted){sayThai.hinted=1;toast('Can’t hear it? Turn off Silent mode and turn up the volume')}
  /* if nothing starts, tell the user rather than failing silently */
- setTimeout(()=>{if(sayU===u&&!ss.speaking&&!ss.pending&&sayEl&&sayEl.classList.contains('speaking')){done();toast('No sound? Check the volume — on iPhone, also the silent switch')}},2500)}
+ setTimeout(()=>{if(sayU===u&&!ss.speaking&&!ss.pending&&sayEl&&sayEl.classList.contains('speaking')){done();toast('No sound? Check the volume — on iPhone, also turn off Silent mode')}},2500)}
 if('speechSynthesis'in window){speechSynthesis.getVoices();speechSynthesis.addEventListener?.('voiceschanged',()=>speechSynthesis.getVoices())}
 function showBig(th,ro,en){$('#bigTh').textContent=th;$('#bigRo').textContent=ro;$('#bigEn').textContent=en;$('#big').classList.add('on')}
 

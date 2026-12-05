@@ -1626,7 +1626,7 @@ const tilt=(()=>{
     if(o.shadow)t.card.style.boxShadow=`0 ${mix(20,9,l)}px ${mix(44,24,l)}px -8px rgba(15,23,42,${mix(.22,.15,l)})`;
     /* the pointer as a PERCENTAGE, so the gradient lands in the same
        place whatever size the card is drawn at */
-    const px=(x+1)/2*100, py=(y+1)/2*100, dark=SHADE/100*.55*l, rim=SHADE/100*.34*l;
+    const px=(x+1)/2*100, py=(y+1)/2*100, dark=SHADE/100*.55*l*(document.documentElement.dataset.mode==='light'?.4:1), rim=SHADE/100*.34*l;
     t.sheen.style.backgroundImage=l<.001?'':`radial-gradient(42% 34% at ${px}% ${py}%,rgba(9,14,28,${dark}) 0%,rgba(9,14,28,0) 100%),radial-gradient(52% 42% at ${100-px}% ${100-py}%,color-mix(in srgb,var(--ph-glow) ${(rim/.204*22).toFixed(1)}%,transparent) 0%,transparent 100%)`}
   /* Frames, not milliseconds: damping is RAISED to dt rather than
      multiplied by it, so a dropped frame decays the same energy as the

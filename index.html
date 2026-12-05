@@ -346,10 +346,13 @@ dl.kv dd{margin:0;color:var(--ink-2)}
 .ph-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
 @media (max-width:520px){.ph-grid{grid-template-columns:1fr}}
 /* grid cards share the flashcard look: a tinted dark face in a thin slab frame */
-.ph{display:block;width:100%;padding:3px;border-radius:20px;background:var(--fill-slab,#fff);text-align:left;box-shadow:0 0 0 1px color-mix(in srgb,var(--fill-on,#17181a) 12%,transparent);transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s}
-.ph:hover{transform:translateY(-3px);box-shadow:0 0 0 1px color-mix(in srgb,var(--fill-on,#17181a) 18%,transparent),0 12px 28px -14px rgba(0,0,0,.5)}
-.ph:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.ph .face{position:relative;display:flex;flex-direction:column;min-height:190px;padding:16px 18px 18px;border-radius:17px;background:linear-gradient(160deg,var(--tint),#161616 75%);color:#fff}
+/* .ph is the tilt FRAME (never moves, carries the perspective); .tc is
+   the card that gives under the pointer — see "Tilt card" in the script */
+.ph{display:block;width:100%;padding:0;border:0;background:none;text-align:left;perspective:800px;-webkit-tap-highlight-color:transparent}
+.ph .tc{display:block;padding:3px;border-radius:20px;background:var(--fill-slab,#fff);box-shadow:0 20px 44px -8px rgba(15,23,42,.22),0 0 0 1px color-mix(in srgb,var(--fill-on,#17181a) 12%,transparent)}
+.ph:focus-visible{outline:none}
+.ph:focus-visible .tc{outline:2px solid var(--accent);outline-offset:3px}
+.ph .face{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:190px;padding:16px 18px 18px;border-radius:17px;background:linear-gradient(160deg,var(--tint),#161616 75%);color:#fff}
 .ph .k{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.55);padding-right:40px}
 .ph .en{display:block;font-family:var(--head);font-size:22px;font-weight:600;line-height:1.2;letter-spacing:-.01em;color:#fff;margin-top:auto;padding-top:22px;overflow-wrap:anywhere}
 .ph .th{font-family:"Noto Sans Thai",var(--body);font-size:16px;font-weight:500;line-height:1.4;color:rgba(255,255,255,.75);margin-top:10px;overflow-wrap:anywhere}
@@ -364,6 +367,15 @@ dl.kv dd{margin:0;color:var(--ink-2)}
 .big-phrase .th{cursor:pointer}
 .ph .cp{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.12);display:grid;place-items:center;color:rgba(255,255,255,.8);transition:background .2s}
 .ph .cp:hover{background:rgba(255,255,255,.22)}
+/* ══ Tilt card — after Bencho's "Tilt card" (bencho.dev, MIT — bencho.dev/licence)
+   The dent and the rim: one element, two gradients, both placed from the
+   pointer — the dark one under it and the light one at its mirror. It
+   inherits the corner rather than being told one. Text sits above it. */
+.tlt-sheen{position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.ph .face>.k,.ph .face>.en,.ph .face>.th,.ph .face>.ro,.csw-photo>.k,.csw-photo>.en,.csw-photo>.th,.csw-photo>.ro{position:relative}
+/* the flashcard's slab is the frame there, so the face tilts inside it */
+.csw-card{perspective:800px}
+.csw-photo{position:relative;overflow:hidden}
 .big-phrase{position:fixed;inset:0;z-index:80;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);display:none;place-items:center;padding:24px;text-align:center}
 .big-phrase.on{display:grid}
 .big-phrase .th{font-family:"Noto Sans Thai",sans-serif;font-size:clamp(40px,9vw,88px);font-weight:600;line-height:1.3}
@@ -1536,7 +1548,7 @@ function renderPh(){
  const q=phState.q.toLowerCase();let out=[];
  for(const[k,[n,list]]of Object.entries(PH)){if(phState.cat!=='all'&&phState.cat!==k)continue;for(const p of list){if(q&&!p.join(' ').toLowerCase().includes(q))continue;out.push(Object.assign([...p],{cat:k}))}}
  if(phState.view==='cards'&&deck)deck.load(out);
- $('#phList').innerHTML=out.length?out.map(p=>{const[th,ro]=pol(p[0],p[1]);return`<button class="ph" data-th="${th}" data-ro="${ro}" data-en="${p[2]}" style="--tint:${PHTINT[p.cat]}"><span class="face"><span class="k">${PH[p.cat][0]}</span><span class="en">${p[2]}</span><span class="th" data-say title="Listen" aria-label="Listen: ${th}">${th}<svg class="spk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></span><span class="ro">${ro}</span><span class="cp" title="Copy Thai" data-copy><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></span></button>`}).join(''):'<div class="empty">No phrases found.</div>';
+ $('#phList').innerHTML=out.length?out.map(p=>{const[th,ro]=pol(p[0],p[1]);return`<button class="ph" data-th="${th}" data-ro="${ro}" data-en="${p[2]}" style="--tint:${PHTINT[p.cat]}"><span class="tc"><span class="face"><span class="tlt-sheen" aria-hidden="true"></span><span class="k">${PH[p.cat][0]}</span><span class="en">${p[2]}</span><span class="th" data-say title="Listen" aria-label="Listen: ${th}">${th}<svg class="spk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></span><span class="ro">${ro}</span><span class="cp" title="Copy Thai" data-copy><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span></span></span></button>`}).join(''):'<div class="empty">No phrases found.</div>';
 }
 $('#phCat').addEventListener('click',e=>{const b=e.target.closest('button');if(b){phState.cat=b.dataset.v;renderPh()}});
 $('#phQ').addEventListener('input',e=>{phState.q=e.target.value;renderPh()});
@@ -1547,6 +1559,118 @@ $('#phList').addEventListener('click',e=>{const b=e.target.closest('.ph');if(!b)
  if(e.target.closest('[data-copy]')){navigator.clipboard?.writeText(b.dataset.th).then(()=>toast('Copied: '+b.dataset.th),()=>toast('Copy not available'));return}
  showBig(b.dataset.th,b.dataset.ro,b.dataset.en)});
 $('#big').addEventListener('click',e=>{if(e.target.closest('#bigSay,#bigTh')){sayThai($('#bigTh').textContent,$('#bigSay'));return}$('#big').classList.remove('on');if('speechSynthesis'in window)speechSynthesis.cancel()});
+/* ══ Tilt card ═════════════════════════════════════════════
+   Ported to plain DOM from Bencho's "Tilt card" (bencho.dev, MIT —
+   bencho.dev/licence). A card that gives under the pointer.
+
+   IT SINKS, IT DOES NOT LIFT. Every tilt card on the internet rotates
+   TOWARD the cursor: the corner you are nearest rises to meet you and
+   the card reads as a slab of glass catching the light. This one does
+   the opposite — the point you are over goes AWAY, and the far side
+   comes up. A surface that rises to your finger is being displayed to
+   you; a surface that gives under it is being touched. Cursor at the
+   top → the top edge goes back, a POSITIVE rotateX; cursor at the
+   right → the right edge goes back, a positive rotateY. Hence
+   `rx = -ny` and `ry = +nx`, the negation of the usual pair.
+
+   THE ROTATION ALONE IS NOT ENOUGH. On its own it reads as a card
+   pivoting, not one being pressed. What makes it a press is that the
+   darkest point tracks the pointer — a depression catches shadow at
+   its deepest — and the rim opposite catches light.
+
+   ONE PAIR OF NUMBERS IS THE STATE. Two springs hold where the pointer
+   is, normalised to -1..1, and the rotation, both gradients and the
+   shadow are all read off them, so they can never disagree. */
+const tilt=(()=>{
+  /* Read once: a preference, not a live input. */
+  const still=!!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  /* One spring, at the middle of Bencho's tuning range (50):
+     stiffness 0.16, per-frame decay 0.72 — zeta about 0.41, near enough
+     to arrive with one small settle and never ring. */
+  const K=0.16,D=0.72;
+  /* how deep the room is lives in the CSS (perspective:800px on the frame):
+     about two and a half card heights back, so foreshortening is a
+     suggestion rather than a fisheye. */
+  /* how far the card retreats while touched. Small on purpose: past about
+     twenty it stops being a press and becomes a zoom. */
+  const SINK=14, SHADE=60;
+  const clamp=(v,lo,hi)=>Math.min(hi,Math.max(lo,v)), mix=(a,b,t)=>a+(b-a)*t;
+  const all=new WeakMap();
+  function of(frame,card,sheen,o){
+    let t=all.get(card);
+    if(!t){t={card,sheen,o,x:0,y:0,l:0,vx:0,vy:0,vl:0,tx:0,ty:0,tl:0,raf:0,prev:0};all.set(card,t)}
+    t.frame=frame;return t}
+  function paint(t){
+    const {x,y,l,o}=t, rx=-y*o.max, ry=x*o.max;
+    /* translateZ FIRST, so the retreat is measured in the room's axes
+       rather than the card's own — after a rotation, "back" stops
+       meaning back. */
+    t.card.style.transform=(l<.001&&Math.abs(x)<.001&&Math.abs(y)<.001)?'':`translateZ(${-SINK*l}px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+    /* the shadow TIGHTENS: a thing pressed into a surface has less air
+       under it. Growing it on hover is what a card that LIFTS would do. */
+    if(o.shadow)t.card.style.boxShadow=`0 ${mix(20,9,l)}px ${mix(44,24,l)}px -8px rgba(15,23,42,${mix(.22,.15,l)}),0 0 0 1px color-mix(in srgb,var(--fill-on,#17181a) 12%,transparent)`;
+    /* the pointer as a PERCENTAGE, so the gradient lands in the same
+       place whatever size the card is drawn at */
+    const px=(x+1)/2*100, py=(y+1)/2*100, dark=SHADE/100*.55*l, rim=SHADE/100*.34*l;
+    t.sheen.style.backgroundImage=l<.001?'':`radial-gradient(42% 34% at ${px}% ${py}%,rgba(9,14,28,${dark}) 0%,rgba(9,14,28,0) 100%),radial-gradient(52% 42% at ${100-px}% ${100-py}%,rgba(255,255,255,${rim}) 0%,rgba(255,255,255,0) 100%)`}
+  /* Frames, not milliseconds: damping is RAISED to dt rather than
+     multiplied by it, so a dropped frame decays the same energy as the
+     two it replaced. The loop parks itself the moment it settles. */
+  function run(t){
+    if(still){t.x=t.tx;t.y=t.ty;t.l=t.tl;paint(t);return}
+    if(t.raf)return;
+    t.prev=0;
+    const tick=now=>{
+      const dt=t.prev?clamp((now-t.prev)/16.67,0,2.5):1;t.prev=now;
+      let busy=false;
+      for(const [p,v,g] of [['x','vx','tx'],['y','vy','ty'],['l','vl','tl']]){
+        t[v]+=(t[g]-t[p])*K*dt;t[v]*=Math.pow(D,dt);t[p]+=t[v]*dt;
+        /* the snap threshold is absolute, so it is checked in 0..100
+           terms: a spring over 0..1 would be "settled" before it moved */
+        if(Math.abs(t[g]-t[p])*100<.02&&Math.abs(t[v])*100<.02){t[p]=t[g];t[v]=0}else busy=true}
+      paint(t);
+      t.raf=busy?requestAnimationFrame(tick):0};
+    t.raf=requestAnimationFrame(tick)}
+  return{
+    /* measured from the FRAME, which never moves. Reading the card would
+       be asking a rotating object where it is. */
+    track(frame,card,sheen,e,o){
+      const t=of(frame,card,sheen,o),r=frame.getBoundingClientRect();
+      t.tx=clamp((e.clientX-r.left)/r.width*2-1,-1,1);
+      t.ty=clamp((e.clientY-r.top)/r.height*2-1,-1,1);
+      t.tl=1;run(t)},
+    off(card){const t=card&&all.get(card);if(!t)return;t.tx=t.ty=t.tl=0;run(t)}
+  }
+})();
+/* grid: the button is the frame, .tc the card. Pointer, not mouse, so a
+   finger dragged across a card gets the effect too. */
+{
+  const GRID={max:10,shadow:true};
+  const list=$('#phList');
+  list.addEventListener('pointermove',e=>{const f=e.target.closest('.ph');if(!f)return;
+    tilt.track(f,f.querySelector('.tc'),f.querySelector('.tlt-sheen'),e,GRID)});
+  /* `out` with a containment test rather than `leave`; null counts as
+     outside, which is the honest answer for a pointer leaving the window */
+  list.addEventListener('pointerout',e=>{const f=e.target.closest('.ph');if(!f)return;
+    const to=e.relatedTarget;if(!to||!f.contains(to))tilt.off(f.querySelector('.tc'))});
+  /* a touch taken over by a scroll never reports leaving */
+  list.addEventListener('pointercancel',e=>{const f=e.target.closest('.ph');f&&tilt.off(f.querySelector('.tc'))});
+}
+/* flashcards: the slab is the frame and the face tilts inside it, a little
+   less, and never while the card is being dragged — the drag owns it then */
+{
+  const DECK={max:7,shadow:false};
+  const box=$('#phDeck');let cur=null;
+  const drop=()=>{if(cur){tilt.off(cur.querySelector('.csw-photo'));cur=null}};
+  box.addEventListener('pointermove',e=>{
+    const f=e.target.closest('.csw-card');
+    if(!f||!f.hasAttribute('data-front')||e.buttons){drop();return}
+    if(cur!==f)drop();cur=f;
+    tilt.track(f,f.querySelector('.csw-photo'),f.querySelector('.tlt-sheen'),e,DECK)});
+  box.addEventListener('pointerdown',drop);
+  box.addEventListener('pointerout',e=>{const to=e.relatedTarget;if(cur&&(!to||!cur.contains(to)))drop()});
+  box.addEventListener('pointercancel',drop);
+}
 /* ---------- pronunciation: the browser's own Thai voice (Web Speech API) ---------- */
 function sayable(th){return th.replace(/\[[^\]]*\]/g,' ').replace(/([\u0E00-\u0E7F]+)\/[\u0E00-\u0E7F]+/g,'$1').replace(/\s+/g,' ').trim()}
 let sayEl=null,sayU=null;
@@ -1612,7 +1736,7 @@ deck=(()=>{
     unhook();st.drag=null;
     list=out.map(p=>{const[th,ro]=pol(p[0],p[1]);return{th,ro,en:p[2],cat:p.cat}});
     order=list.map((_,i)=>i);
-    stage.innerHTML=list.map((c,i)=>`<div class="csw-card" data-i="${i}" style="--tint:${TINT[c.cat]}"><div class="csw-photo"><span class="k">${esc(PH[c.cat][0])}</span><div class="en">${esc(c.en)}</div><div class="th">${esc(c.th)}</div><div class="ro">${esc(c.ro)}</div></div><div class="csw-tag">${i+1} / ${list.length}</div></div>`).join('')
+    stage.innerHTML=list.map((c,i)=>`<div class="csw-card" data-i="${i}" style="--tint:${TINT[c.cat]}"><div class="csw-photo"><span class="tlt-sheen" aria-hidden="true"></span><span class="k">${esc(PH[c.cat][0])}</span><div class="en">${esc(c.en)}</div><div class="th">${esc(c.th)}</div><div class="ro">${esc(c.ro)}</div></div><div class="csw-tag">${i+1} / ${list.length}</div></div>`).join('')
       ||'<div class="empty" style="width:'+CW+'px">No phrases found.</div>';
     els=$$('.csw-card',stage);
     apply();

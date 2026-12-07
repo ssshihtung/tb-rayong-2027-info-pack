@@ -156,6 +156,10 @@ h1,h2,h3,h4{font-family:var(--head);font-weight:600;letter-spacing:-.02em;margin
 .chip.warm{color:var(--accent-2);border-color:rgba(233,196,106,.3);background:rgba(233,196,106,.08)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .ext{display:inline-flex;align-items:center;gap:6px;color:var(--accent);text-decoration:none;font-size:14px}
+#r-future .fut-intro{font-size:18px;line-height:1.6;max-width:820px;margin:0 0 24px}
+#r-future .fut-src{display:inline;margin-top:6px;line-height:1.5}
+#r-future .tl a{color:var(--accent)}
+#fut-sea{scroll-margin-top:90px}
 .ext:hover{text-decoration:underline}
 .note{border-left:2px solid var(--accent-2);padding:4px 0 4px 14px;color:var(--muted);font-size:14px;margin:14px 0}
 .stack>*+*{margin-top:14px}
@@ -946,27 +950,44 @@ footer{border-top:1px solid var(--line);margin-top:40px}
   </div>
 
   <div class="sub" id="r-future">
+    <p class="fut-intro">“City of the Future” is a promise attached to Rayong’s industrial and innovation plans, and it carries both opportunities and challenges. The three sections below look at where this promise is being built, on an industrial estate, in a science valley and out at sea, and at the people who live and work alongside it.</p>
     <div class="grid g2">
       <div class="card prose">
         <span class="label">Mueang Rayong</span>
         <h3>Map Ta Phut District</h3>
-        <p>Initiated under the Eastern Seaboard Development Programme in 1982, the Map Ta Phut Industrial Estate was planned for large-scale industries including petrochemicals, oil refineries, natural gas separation, iron and steel, plastics, chemicals and fertilisers, and automotive manufacturing.</p>
+        <p>Map Ta Phut marked a major turning point in Rayong’s transformation into an industrial centre. Initiated under the Eastern Seaboard Development Programme in 1982, the Map Ta Phut Industrial Estate was planned for large-scale industries, including petrochemicals, oil refineries, natural gas separation, iron and steel, plastics, chemicals and fertilisers, and automotive manufacturing.</p>
+        <p>The Industrial Port grew in successive phases to support this expansion.</p>
         <div class="tl" style="margin-top:18px">
-          <div class="tl-item past"><div class="when">Phase 1 · 1992</div><div class="what">Two liquid-cargo berths + one general-cargo berth</div></div>
-          <div class="tl-item past"><div class="when">Phase 2 · 1999</div><div class="what">Dredging channels &amp; manoeuvring areas</div></div>
-          <div class="tl-item now"><div class="when">Phase 3 · EEC</div><div class="what">Sea reclamation, gas terminals, liquid-cargo berths</div><div class="who">Expanding capacity for the petrochemical industry</div></div>
+          <div class="tl-item past"><div class="when">Phase 1 · 1992</div><div class="what">Two liquid-cargo berths and one general-cargo berth</div></div>
+          <div class="tl-item past"><div class="when">Phase 2 · 1999</div><div class="what">Dredging of channels and manoeuvring areas, to accommodate vessels and improve port safety</div></div>
+          <div class="tl-item now"><div class="when">Phase 3 · EEC</div><div class="what">Sea reclamation, gas terminals and liquid-cargo berths</div><div class="who">Expanding capacity for the petrochemical industry. See <a href="#fut-sea" data-jump="fut-sea">The Sea</a>.</div></div>
         </div>
+        <p>Together, these phases have strengthened Map Ta Phut’s role as a centre of Thailand’s petrochemical and heavy industries, and continue to reshape Rayong’s economic landscape.</p>
+      </div>
+      <div class="card prose">
+        <span class="label">Map Ta Phut</span>
+        <h3>Living alongside the estate</h3>
+        <p>The growth of the estate has also changed life around it. A 2012 study by landscape architect Ariya Aruninta (Chulalongkorn University) describes how land around Map Ta Phut was rezoned from agriculture to industry, with residential communities displaced or converted. The area has been designated a pollution control zone.</p>
+        <p>The study notes that over 80% of Rayong’s factories lie outside designated industrial zones, and reports that air monitoring in 2011 found benzene, 1,3-butadiene and 1,2-dichloroethane above satisfactory levels near the estate. It proposes green belts, green corridors and buffer planting to reduce these impacts, while noting that they supplement rather than replace pollution control.</p>
+        <a class="ext fut-src" href="https://www.scirp.net/journal/paperinformation?paperid=25056" target="_blank" rel="noopener">Green Design and Planning Resolutions for an Eco-Industrial Town: A Case Study of Polluted Industrial Estate in Rayong Province, Thailand ↗</a>
       </div>
       <div class="card prose">
         <span class="label">Wang Chan</span>
-        <h3>Smart city — Wangchan Valley</h3>
-        <p>A smart-city development bringing together science, technology, education, research and industry, developed by PTT Public Company Limited and the National Science and Technology Development Agency (NSTDA) on a Silicon Valley-inspired model.</p>
+        <h3>Smart city: Wangchan Valley</h3>
+        <p>Wangchan Valley is a smart-city development that brings together science, technology, education, research and industry. Developed by PTT Public Company Limited and the National Science and Technology Development Agency (NSTDA), it follows a Silicon Valley-inspired model to build an ecosystem for innovation and future industries. Through EECi, the valley is part of the same Eastern Economic Corridor framework as Phase 3 of the port.</p>
         <div class="rows" style="margin:14px 0">
           <div class="r"><div><div class="n">EECi</div><div class="s">Eastern Economic Corridor of Innovation</div></div></div>
           <div class="r"><div><div class="n">VISTEC</div><div class="s">Vidyasirimedhi Institute of Science and Technology</div></div></div>
           <div class="r"><div><div class="n">KVIS</div><div class="s">Kamnoetvidya Science Academy</div></div></div>
         </div>
         <p class="note">These institutions offer potential opportunities for research and exchange with scientists and laboratory access.</p>
+      </div>
+      <div class="card prose" id="fut-sea">
+        <span class="label">Rayong Coast</span>
+        <h3>The Sea: Reclamation, LNG and Fishing Communities</h3>
+        <p>Out at sea, Phase 3 of the port is where industrial plans meet the fishing grounds. Thailand’s plan to become a regional LNG hub includes LNG terminal and regasification projects in the eastern provinces. Natural gas supplies about 58% of the country’s power generation, according to Energy Regulatory Commission data cited in <i>The Diplomat</i>.</p>
+        <p>According to that 2026 article, fisherfolk in Rayong report fewer fish and longer journeys to fishing grounds, and are asking for compensation for lost livelihoods. In September 2025, they submitted a complaint to the UN Working Group on Business and Human Rights, stating that communities were excluded from the environmental and health impact assessment (EHIA) process and from decision-making. A legal analysis of the first LNG project’s EHIA in late 2024, cited in the article, found limited information on fisheries impacts and compensation.</p>
+        <a class="ext fut-src" href="https://thediplomat.com/2026/08/the-last-breath-of-rayong/" target="_blank" rel="noopener">The Last Breath of Rayong ↗</a>
       </div>
     </div>
   </div>
@@ -1715,6 +1736,7 @@ function sayThai(th,el){
  if(IOS&&!sayThai.hinted){sayThai.hinted=1;toast('Can’t hear it? Turn off Silent mode and turn up the volume')}
  /* if nothing starts, tell the user rather than failing silently */
  setTimeout(()=>{if(sayU===u&&!ss.speaking&&!ss.pending&&sayEl&&sayEl.classList.contains('speaking')){done();toast('No sound? Check the volume — on iPhone, also turn off Silent mode')}},2500)}
+document.addEventListener('click',e=>{const j=e.target.closest('[data-jump]');if(!j)return;e.preventDefault();const t=document.getElementById(j.dataset.jump);t&&t.scrollIntoView({behavior:'smooth',block:'start'})});
 if('speechSynthesis'in window){speechSynthesis.getVoices();speechSynthesis.addEventListener?.('voiceschanged',()=>speechSynthesis.getVoices())}
 function showBig(th,ro,en){$('#bigTh').textContent=th;$('#bigRo').textContent=ro;$('#bigEn').textContent=en;$('#big').classList.add('on')}
 

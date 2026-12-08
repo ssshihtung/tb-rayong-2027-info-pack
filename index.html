@@ -88,6 +88,11 @@ h1,h2,h3,h4{font-family:var(--head);font-weight:600;letter-spacing:-.02em;margin
 .hero .thai{font-family:"Noto Sans Thai",var(--head);font-size:clamp(18px,2.4vw,22px);color:var(--muted);margin-bottom:18px}
 .hero p.lead{max-width:600px;margin:0 auto;color:var(--muted);font-size:16.5px}
 .hero p.lead b{color:var(--text);font-weight:500}
+.emblem-row{display:flex;gap:18px;align-items:flex-start}
+.emblem-row p{margin:0}
+.emblem{flex:none;width:112px;height:112px;margin-top:2px}
+[data-mode="dark"] .emblem{filter:invert(1);opacity:.9}
+@media (max-width:420px){.emblem-row{flex-direction:column;align-items:center}.emblem{width:120px;height:120px}}
 .hero-top{position:relative}
 .hero-bg{position:absolute;top:-96px;bottom:-30px;left:calc(50% - 50vw);width:100vw;z-index:-2;pointer-events:none;--o:color-mix(in srgb,var(--bg) 50%,transparent);--c:color-mix(in srgb,var(--bg) 60%,transparent);background:radial-gradient(ellipse 42% 46% at 50% 56%,var(--c) 0%,transparent 100%),linear-gradient(180deg,var(--o) 0%,var(--o) 65%,var(--bg) 100%),url("images/hero-chedi-klang-nam.jpg") center 55%/cover no-repeat}
 [data-mode="light"] .hero-bg{--o:color-mix(in srgb,var(--bg) 52%,transparent);--c:color-mix(in srgb,var(--bg) 70%,transparent)}
@@ -894,7 +899,10 @@ footer{border-top:1px solid var(--line);margin-top:40px}
         </div>
         <div class="card tight">
           <span class="label">Rayong Emblem</span>
+          <div class="emblem-row">
+          <img class="emblem" src="images/rayong-emblem.png" alt="Rayong provincial emblem: Koh Samet with a coconut tree and a royal pavilion" width="250" height="250" loading="lazy">
           <p>The provincial emblem features <b style="color:var(--text)">Koh Samet</b>, a coconut tree and a royal pavilion built by order of King Rama VI as a residence during his visits to the island. Koh Samet, off Ban Phe in Mueang Rayong, is known for coconut trees, white sandy beaches and a lighthouse for coastal vessels.</p>
+          </div>
         </div>
       </div>
     </div>

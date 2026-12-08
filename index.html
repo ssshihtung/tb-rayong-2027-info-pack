@@ -156,6 +156,11 @@ h1,h2,h3,h4{font-family:var(--head);font-weight:600;letter-spacing:-.02em;margin
 .chip.warm{color:var(--accent-2);border-color:rgba(233,196,106,.3);background:rgba(233,196,106,.08)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .ext{display:inline-flex;align-items:center;gap:6px;color:var(--accent);text-decoration:none;font-size:14px}
+#distInfo{display:flex;flex-direction:column}
+.d-photo{position:relative;flex:1;min-height:220px;margin:22px 0 0;border-radius:14px;overflow:hidden;background:var(--surface-2,rgba(127,127,127,.12))}
+.d-photo[hidden]{display:none}
+.d-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.d-photo figcaption{position:absolute;left:12px;bottom:10px;padding:4px 10px;border-radius:999px;font-size:12px;color:#fff;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 #r-future .fut-intro{font-size:18px;line-height:1.6;max-width:820px;margin:0 0 24px}
 #r-future .fut-intro .hl{color:var(--accent);font-weight:600}
 #r-future .fut-src{display:inline;margin-top:6px;line-height:1.5}
@@ -785,6 +790,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
         <h3 id="dName" style="font-size:24px">Rayong</h3>
         <p id="dText"></p>
         <div class="chips" id="dChips"></div>
+        <figure class="d-photo" id="dPhoto" hidden><img id="dImg" alt="" loading="lazy" decoding="async"><figcaption id="dCap"></figcaption></figure>
       </div>
     </div>
     <div class="grid g2" style="margin-top:14px">
@@ -1432,7 +1438,7 @@ function bindToggle(id,fn){const el=$('#'+id);el.addEventListener('click',e=>{co
 
 /* ---------- districts ---------- */
 const DIST={
-  mue:{n:'Mueang Rayong',coast:1,t:'The provincial capital on the Rayong River. Home to the old town around Yomjinda Road, the Phra Chedi Klang Nam mangrove forest, Map Ta Phut industrial estate, Ban Phe pier for Koh Samet, and the fish sauce clusters of Pak Nam Rayong.',c:['Yomjinda Road','Map Ta Phut','Ban Phe','Chedi Klang Nam','Rayong Museum']},
+  mue:{n:'Mueang Rayong',coast:1,t:'The provincial capital on the Rayong River. Home to the old town around Yomjinda Road, the Phra Chedi Klang Nam mangrove forest, Map Ta Phut industrial estate, Ban Phe pier for Koh Samet, and the fish sauce clusters of Pak Nam Rayong.',c:['Yomjinda Road','Map Ta Phut','Ban Phe','Chedi Klang Nam','Rayong Museum'],img:'images/mueang-rayong-yomjinda.jpg',cap:'Yomjinda Road, Rayong old town'},
   bch:{n:'Ban Chang',coast:1,t:'Coastal district to the west, near the Chonburi border. Phla Beach Pier shows fishing livelihoods side by side with industry and the airport development across the water; village-scale shrimp paste producers.',c:['Phla Beach Pier','Shrimp paste','Industrial coast']},
   kla:{n:'Klaeng',coast:1,t:'Eastern coastal district around the Prasae River — Pak Nam Prasae community, the Golden Mangrove Field, HTMS Prasae memorial, Rayong Botanical Garden, krajood weaving, Koh Mun Nai sea turtles, and the Sunthorn Phu Monument. Rayong dialect is strong here.',c:['Pak Nam Prasae','Golden Mangrove','Krajood','Sunthorn Phu','Fruit orchards']},
   bkh:{n:'Ban Khai',coast:0,t:'Inland district where the Rayong dialect is still predominantly spoken in rural areas; part of the fruit-growing belt.',c:['Rayong dialect','Fruit orchards']},
@@ -1445,7 +1451,8 @@ const DIST={
 function selDist(k){const d=DIST[k];$$('.map g[data-d] .d').forEach(p=>p.classList.toggle('sel',p.parentElement.dataset.d===k));
   $$('#distList button').forEach(b=>b.classList.toggle('sel',b.dataset.d===k));
   $('#dLabel').textContent=d.label||(d.coast?'Coastal district':'Inland district');$('#dName').textContent=d.n;$('#dText').textContent=d.t;
-  $('#dChips').innerHTML=d.c.map(c=>`<span class="chip">${c}</span>`).join('')}
+  $('#dChips').innerHTML=d.c.map(c=>`<span class="chip">${c}</span>`).join('');
+  const ph=$('#dPhoto');ph.hidden=!d.img;if(d.img){$('#dImg').src=d.img;$('#dImg').alt=d.cap||d.n;$('#dCap').textContent=d.cap||''}}
 $('#distList').innerHTML=Object.entries(DIST).map(([k,d])=>`<button data-d="${k}">${d.n}</button>`).join('');
 $$('.map g[data-d]').forEach(g=>g.addEventListener('click',()=>selDist(g.dataset.d)));
 $('#distList').addEventListener('click',e=>{const b=e.target.closest('button');b&&selDist(b.dataset.d)});

@@ -88,6 +88,13 @@ h1,h2,h3,h4{font-family:var(--head);font-weight:600;letter-spacing:-.02em;margin
 .hero .thai{font-family:"Noto Sans Thai",var(--head);font-size:clamp(18px,2.4vw,22px);color:var(--muted);margin-bottom:18px}
 .hero p.lead{max-width:600px;margin:0 auto;color:var(--muted);font-size:16.5px}
 .hero p.lead b{color:var(--text);font-weight:500}
+.hero-top{position:relative}
+.hero-bg{position:absolute;top:-96px;bottom:-30px;left:calc(50% - 50vw);width:100vw;z-index:-2;pointer-events:none;--o:color-mix(in srgb,var(--bg) 50%,transparent);--c:color-mix(in srgb,var(--bg) 60%,transparent);background:radial-gradient(ellipse 42% 46% at 50% 56%,var(--c) 0%,transparent 100%),linear-gradient(180deg,var(--o) 0%,var(--o) 65%,var(--bg) 100%),url("images/hero-chedi-klang-nam.jpg") center 55%/cover no-repeat}
+[data-mode="light"] .hero-bg{--o:color-mix(in srgb,var(--bg) 52%,transparent);--c:color-mix(in srgb,var(--bg) 70%,transparent)}
+.hero:has(.hero-bg) p.lead{color:color-mix(in srgb,var(--text) 82%,transparent)}
+@media (max-width:620px){.hero-bg{top:-64px;background-position:center,center,72% 55%}}
+.hero:has(.hero-bg)::before{display:none}
+html,body{overflow-x:clip}
 .cta-row{display:flex;gap:10px;justify-content:center;margin-top:30px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:10px 18px;font-size:14.5px;font-weight:500;border:1px solid transparent;text-decoration:none;transition:transform .12s,background .15s}
 .btn:active{transform:scale(.97)}
@@ -565,6 +572,8 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 <!-- ============ HOME ============ -->
 <section class="page" id="p-home">
   <div class="hero">
+    <div class="hero-top">
+    <div class="hero-bg" aria-hidden="true"></div>
     <span class="eyebrow"><span class="dot"></span>Exhibition · Dec 2027 – Apr 2028</span>
     <h1>Sin-Samudr,<br>Turning Currents</h1>
     <div class="thai">สิน-สมุทร กระแส</div>
@@ -572,6 +581,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
     <div class="cta-row">
       <button class="btn btn-primary" data-go="guidelines">Artist guidelines</button>
       <button class="btn btn-ghost" data-go="biennale">Read the concept</button>
+    </div>
     </div>
     <div class="stats">
       <div class="stat"><div class="n" id="cd">—</div><div class="l">days to opening</div></div>

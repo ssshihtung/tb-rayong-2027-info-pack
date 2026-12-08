@@ -1440,7 +1440,7 @@ function bindToggle(id,fn){const el=$('#'+id);el.addEventListener('click',e=>{co
 /* ---------- districts ---------- */
 const DIST={
   mue:{n:'Mueang Rayong',coast:1,t:'The provincial capital on the Rayong River. Home to the old town around Yomjinda Road, the Phra Chedi Klang Nam mangrove forest, Map Ta Phut industrial estate, Ban Phe pier for Koh Samet, and the fish sauce clusters of Pak Nam Rayong.',c:['Yomjinda Road','Map Ta Phut','Ban Phe','Chedi Klang Nam','Rayong Museum'],img:'images/mueang-rayong-yomjinda.jpg',cap:'Yomjinda Road, Rayong old town'},
-  bch:{n:'Ban Chang',coast:1,t:'Coastal district to the west, near the Chonburi border. Phla Beach Pier shows fishing livelihoods side by side with industry and the airport development across the water; village-scale shrimp paste producers.',c:['Phla Beach Pier','Shrimp paste','Industrial coast']},
+  bch:{n:'Ban Chang',coast:1,t:'Coastal district to the west, near the Chonburi border. Phla Beach Pier shows fishing livelihoods side by side with industry and the airport development across the water; village-scale shrimp paste producers.',c:['Phla Beach Pier','Shrimp paste','Industrial coast'],img:'images/ban-chang-burapha-theatre.jpg',cap:'Burapha Theatre, Ban Chang',pos:'center 20%'},
   kla:{n:'Klaeng',coast:1,t:'Eastern coastal district around the Prasae River — Pak Nam Prasae community, the Golden Mangrove Field, HTMS Prasae memorial, Rayong Botanical Garden, krajood weaving, Koh Mun Nai sea turtles, and the Sunthorn Phu Monument. Rayong dialect is strong here.',c:['Pak Nam Prasae','Golden Mangrove','Krajood','Sunthorn Phu','Fruit orchards']},
   bkh:{n:'Ban Khai',coast:0,t:'Inland district where the Rayong dialect is still predominantly spoken in rural areas; part of the fruit-growing belt.',c:['Rayong dialect','Fruit orchards']},
   wan:{n:'Wang Chan',coast:0,t:'Inland, hilly district home to Wangchan Valley — the smart-city development with EECi, VISTEC and KVIS — and durian orchards.',c:['Wangchan Valley','EECi','VISTEC','Orchards']},
@@ -1453,7 +1453,7 @@ function selDist(k){const d=DIST[k];$$('.map g[data-d] .d').forEach(p=>p.classLi
   $$('#distList button').forEach(b=>b.classList.toggle('sel',b.dataset.d===k));
   $('#dLabel').textContent=d.label||(d.coast?'Coastal district':'Inland district');$('#dName').textContent=d.n;$('#dText').textContent=d.t;
   $('#dChips').innerHTML=d.c.map(c=>`<span class="chip">${c}</span>`).join('');
-  const ph=$('#dPhoto');ph.hidden=!d.img;if(d.img){$('#dImg').src=d.img;$('#dImg').alt=d.cap||d.n;$('#dCap').textContent=d.cap||''}}
+  const ph=$('#dPhoto');ph.hidden=!d.img;if(d.img){$('#dImg').src=d.img;$('#dImg').style.objectPosition=d.pos||'';$('#dImg').alt=d.cap||d.n;$('#dCap').textContent=d.cap||''}}
 $('#distList').innerHTML=Object.entries(DIST).map(([k,d])=>`<button data-d="${k}">${d.n}</button>`).join('');
 $$('.map g[data-d]').forEach(g=>g.addEventListener('click',()=>selDist(g.dataset.d)));
 $('#distList').addEventListener('click',e=>{const b=e.target.closest('button');b&&selDist(b.dataset.d)});

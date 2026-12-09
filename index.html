@@ -206,14 +206,14 @@ html,body{overflow-x:clip}
 .clamp.open{-webkit-line-clamp:unset}
 .bn-text p{margin:0 0 .8em}.bn-text p:last-child{margin-bottom:0}
 
-/* who-is-who banner: a black-on-white line drawing. Light mode shows it
-   as drawn; dark mode inverts it to light lines on the card surface
-   (invert .92 turns the white ground into ~#141414). The drawing sits in
-   the middle two-thirds of a 2:1 image, so phones crop to 4:3 safely. */
-.who-banner{margin:0 0 34px;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);background:#fff}
-.who-banner img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:50% 50%}
-:root:not([data-mode="light"]) .who-banner{background:#141414}
-:root:not([data-mode="light"]) .who-banner img{filter:invert(.92)}
+/* Meet the Team banner: a black-on-white line drawing, full-bleed like the
+   home hero. Blend modes drop the white paper into the page background
+   (multiply in light; invert + screen in dark). Phones crop the empty side
+   margins only: the faces sit within the middle ~70% of the 2:1 image. */
+.who-banner{width:100vw;margin:0 0 34px calc(50% - 50vw);padding:0}
+.who-banner img{display:block;width:100%;height:min(50vw,620px);object-fit:contain;mix-blend-mode:multiply}
+:root:not([data-mode="light"]) .who-banner img{filter:invert(1);mix-blend-mode:screen;opacity:.9}
+@media (max-width:620px){.who-banner img{height:auto;aspect-ratio:1.42/1;object-fit:cover;object-position:50% 50%}}
 
 /* editions */
 .editions{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}

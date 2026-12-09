@@ -88,6 +88,7 @@ h1,h2,h3,h4{font-family:var(--head);font-weight:600;letter-spacing:-.02em;margin
 .hero .thai{font-family:"Noto Sans Thai",var(--head);font-size:clamp(18px,2.4vw,22px);color:var(--muted);margin-bottom:18px}
 .hero p.lead{max-width:600px;margin:0 auto;color:var(--muted);font-size:16.5px}
 .hero p.lead b{color:var(--text);font-weight:500}
+[hidden]{display:none!important} /* the hidden attribute must beat any display rule (e.g. .split{display:grid}) */
 [data-hide]{display:none!important}
 .card.map-card{padding:0}
 .map-card{display:block;width:100%;text-align:left;cursor:zoom-in;font:inherit;color:inherit;position:relative}

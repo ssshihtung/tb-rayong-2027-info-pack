@@ -156,6 +156,35 @@ html,body{overflow-x:clip}
 .card-link h3{font-size:22px;margin-top:56px}
 .card-link .arrow{position:absolute;top:22px;right:22px;width:34px;height:34px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;transition:background .2s,color .2s}
 .card-link:hover .arrow{background:var(--pill-bg);color:var(--pill-fg)}
+/* home: "Right now" + site updates log */
+.home-foot{margin-top:14px}
+.tl-only-head{display:none}
+body.tl-only .tl-only-head{display:flex}
+body.tl-only .tl-hide{display:none!important}
+.home-foot .upd-card{grid-column:span 2}
+.now-card{display:flex;flex-direction:column;align-items:flex-start}
+.now-card .btn{margin-top:auto}
+.now-card #nowSub{margin-bottom:20px!important}
+@media (max-width:860px){.home-foot{grid-template-columns:1fr}.home-foot .upd-card{grid-column:auto}}
+.upd-list{list-style:none;margin:6px 0 0;padding:0}
+/* expanded: the latest rounds in a scrolling box, so the card never grows too tall */
+.upd-list.open{max-height:420px;overflow-y:auto;overscroll-behavior:contain;padding-right:10px;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent;border-bottom:1px solid var(--line)}
+.upd-entry{display:grid;grid-template-columns:96px 1fr;gap:18px;padding:16px 0;border-top:1px solid var(--line)}
+.upd-entry:first-child{border-top:0;padding-top:8px}
+.upd-date{font-family:var(--head);font-size:14px;color:var(--text);line-height:1.5}
+.upd-date small{display:block;font-family:var(--body,inherit);font-size:12px;color:var(--faint)}
+.upd-items{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.upd-items li{font-size:14.5px;line-height:1.55;color:var(--muted);display:flex;gap:10px;align-items:baseline}
+.upd-tag{flex:none;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;padding:2px 0;border-radius:999px;background:var(--surface-2);color:var(--muted);width:68px;text-align:center}
+.upd-tag.new{background:color-mix(in srgb,var(--accent) 24%,transparent);color:var(--text)}
+.upd-items a{color:var(--text);text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px;cursor:pointer}
+.upd-items a:hover{text-decoration-color:currentColor}
+/* people named in the log wear their Meet the Team colour: Baan Noorg yellow, Tyuki green */
+.who{display:inline-block;padding:0 7px;border-radius:999px;background:color-mix(in srgb,var(--c) 45%,transparent);color:var(--text);line-height:1.5}
+.who.bn{--c:#e9c46a}.who.ti{--c:#9fd36b}
+.upd-more{margin-top:2px;background:none;border:0;padding:6px 0 0;font:inherit;font-size:13.5px;color:var(--muted);cursor:pointer}
+.upd-more:hover{color:var(--text)}
+@media (max-width:620px){.upd-entry{grid-template-columns:1fr;gap:8px}.upd-date small{display:inline;margin-left:8px}}
 .card-link .art{position:absolute;right:-30px;bottom:-30px;opacity:.5;pointer-events:none}
 
 /* section head */
@@ -662,13 +691,18 @@ footer{border-top:1px solid var(--line);margin-top:40px}
     </button>
   </div>
 
-  <div class="card" style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap">
-    <div>
+  <div class="grid g3 home-foot">
+    <div class="card now-card">
       <span class="label">Right now</span>
       <h3 id="nowTitle" style="margin:0">Artist site visits in Rayong</h3>
       <p id="nowSub" style="margin:4px 0 0">New commission &amp; AIR artists · Dec 2026 – Feb 2027</p>
+      <button class="btn btn-ghost" data-go="guidelines" data-sub="g-time">See full timeline</button>
     </div>
-    <button class="btn btn-ghost" data-go="guidelines" data-sub="g-time" data-hide>See full timeline</button>
+    <div class="card upd-card">
+      <span class="label">Site updates</span>
+      <ol class="upd-list" id="updList"></ol>
+      <button class="upd-more" id="updMore" hidden aria-expanded="false"></button>
+    </div>
   </div>
 </section>
 
@@ -1196,11 +1230,16 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 
 <!-- ============ GUIDELINES ============ -->
 <section class="page" id="p-guidelines">
-  <div class="sec-head">
+  <!-- shown while Guidelines is hidden and only the timeline is open (from "See full timeline" on Home) -->
+  <div class="sec-head tl-only-head">
+    <div><div class="kicker">Project period</div><h2>Project timeline</h2></div>
+    <p>From artist site visits in December 2026 to the opening in December 2027 and the close in April 2028.</p>
+  </div>
+  <div class="sec-head tl-hide">
     <div><div class="kicker">03 — For participating artists</div><h2>Artist Guideline</h2></div>
     <p>How participation works, the project timeline from site visit to opening, and how budgets are allocated and released.</p>
   </div>
-  <div class="seg-wrap"><div class="seg" role="tablist" data-group="g">
+  <div class="seg-wrap tl-hide"><div class="seg" role="tablist" data-group="g">
     <button data-sub="g-part">Participation</button>
     <button data-sub="g-time">Project period</button>
     <button data-sub="g-budget">Budget</button>
@@ -1234,7 +1273,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
       </div>
       <div class="gantt"><div class="gantt-in" id="gantt"></div></div>
     </div>
-    <div class="grid g2" style="margin-top:14px">
+    <div class="grid g2 tl-hide" style="margin-top:14px">
       <div class="card tight"><span class="label">Milestone</span><h3 style="margin:0">Final proposal due</h3><p style="margin-top:4px">Submit to OCAC for approval <b style="color:var(--text)">by 30 April 2027</b>.</p></div>
       <div class="card tight"><span class="label">AIR × on-site production</span><h3 style="margin:0">Apr – Dec 2027</h3><p style="margin-top:4px">Separated into several periods of 1 – 3 months each (new commission).</p></div>
     </div>
@@ -1535,8 +1574,12 @@ function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clea
 /* ---------- routing ---------- */
 /* Guidelines is hidden for now: put 'guidelines' back in PAGES, delete the data-hide attributes, and renumber Arriving's kicker and home card back to 04 to restore it */
 const PAGES=['home','biennale','rayong','arriving','phrases'];
+/* while Guidelines is hidden, only its timeline can be opened (Home's "See full timeline"); its tabs and other sections stay hidden */
+const TL_ONLY=!PAGES.includes('guidelines');
 function go(page,sub,push=true){
-  if(!PAGES.includes(page))page='home';
+  const tlOnly=TL_ONLY&&page==='guidelines'&&sub==='g-time';
+  document.body.classList.toggle('tl-only',tlOnly);
+  if(!PAGES.includes(page)&&!tlOnly)page='home';
   $$('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+page));
   $$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.go===page));
   const seg=$('#p-'+page+' .seg[data-group]');
@@ -1890,6 +1933,36 @@ function sayThai(th,el){
  if(IOS&&!sayThai.hinted){sayThai.hinted=1;toast('Can’t hear it? Turn off Silent mode and turn up the volume')}
  /* if nothing starts, tell the user rather than failing silently */
  setTimeout(()=>{if(sayU===u&&!ss.speaking&&!ss.pending&&sayEl&&sayEl.classList.contains('speaking')){done();toast('No sound? Check the volume — on iPhone, also turn off Silent mode')}},2500)}
+/* ---------- site updates log (home) ----------
+   One entry per date, newest first. Written together with the site owner when they ask for an update summary,
+   not for every small change. tag: new | update | fix. Optional link: go (page) + sub (section).
+   People: <span class="who bn">Name</span> for Baan Noorg members (yellow), <span class="who ti">Tyuki</span> (green), as in Meet the Team.
+*/
+const UPDATES=[
+ {d:'2026-12-10',items:[
+  {tag:'new',t:'Thai Phrases: <i>khrap</i> mode now uses a male voice, <i>kha</i> a female voice',go:'phrases'},
+  {tag:'new',t:'Geography: photos added to the district map',go:'rayong',sub:'r-geo'},
+  {tag:'new',t:'About Rayong: photos added across the sections — more to come, in collaboration with <span class="who bn">Ploy</span>, <span class="who bn">Neoy</span> and the Rayong team',go:'rayong'},
+  {tag:'update',t:'Incorporated feedback from <span class="who ti">Tyuki</span>'},
+  {tag:'update',t:'Content aligned with the info pack PDF prepared by <span class="who bn">Ploy</span> (9 Dec)'},
+  {tag:'update',t:'Refined wording of titles, tabs and descriptions'},
+  {tag:'update',t:'Polished page layout, visuals and interactions'}]}
+];
+(()=>{const list=document.getElementById('updList');if(!list)return;const MAXD=2,MAXI=5,KEEP=5,TAG={new:'New',update:'Updated',fix:'Fixed'};
+ const day=d=>new Date(d+'T00:00:00');
+ const fmt=d=>day(d).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+ const rel=d=>{const n=Math.round((new Date(new Date().toDateString())-day(d))/864e5);return n===0?'Today':n===1?'Yesterday':n>1&&n<7?n+' days ago':day(d).getFullYear()};
+ /* how much shows before "Show more": whole dates, newest first, up to MAXD dates and MAXI lines; the newest date always shows, cut at MAXI lines */
+ /* only the latest KEEP rounds are shown at all; older ones stay in the code but off the page */
+ const LOG=UPDATES.slice(0,KEEP);
+ let budget=MAXI,shownD=0;const vis=LOG.map((u,i)=>{if(i===0){shownD=1;const n=Math.min(u.items.length,MAXI);budget-=n;return n}if(shownD<MAXD&&u.items.length<=budget){shownD++;budget-=u.items.length;return u.items.length}budget=0;return 0});
+ const hiddenN=LOG.reduce((a,u,i)=>a+u.items.length-vis[i],0);
+ list.innerHTML=LOG.map((u,i)=>`<li class="upd-entry"${vis[i]?'':' hidden'}><div class="upd-date"><time datetime="${u.d}">${fmt(u.d)}</time><small>${rel(u.d)}</small></div><ul class="upd-items">${u.items.map((x,j)=>`<li${j>=vis[i]?' hidden data-more':''}><span class="upd-tag ${x.tag}">${TAG[x.tag]||x.tag}</span><span>${x.go?`<a data-go="${x.go}"${x.sub?` data-sub="${x.sub}"`:''}>${x.t}</a>`:x.t}</span></li>`).join('')}</ul></li>`).join('');
+ const more=document.getElementById('updMore');
+ if(hiddenN>0){more.hidden=false;const lab=o=>more.textContent=o?'Show fewer':'Show all updates';lab(false);
+  more.addEventListener('click',()=>{const o=more.getAttribute('aria-expanded')!=='true';more.setAttribute('aria-expanded',o);lab(o);list.classList.toggle('open',o);list.scrollTop=0;
+   list.querySelectorAll('.upd-entry').forEach((e,i)=>{if(!vis[i])e.hidden=!o});list.querySelectorAll('[data-more]').forEach(e=>e.hidden=!o)})}
+})();
 /* ---------- click-to-enlarge images (tap the enlarged image again for full size) ---------- */
 (()=>{const v=$('#zoomView'),img=$('#zoomImg'),cap=$('#zoomCap');let last=null;
  const close=()=>{v.hidden=true;v.classList.remove('zoomed');document.body.style.overflow='';last&&last.focus()};

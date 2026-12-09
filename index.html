@@ -218,8 +218,11 @@ html,body{overflow-x:clip}
 /* accordion */
 .acc-item{border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);overflow:hidden}
 .acc-item+.acc-item{margin-top:8px}
-.acc-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;background:none;border:0;text-align:left;font-family:var(--head);font-size:16px;font-weight:600;letter-spacing:-.01em}
-.acc-btn .meta{font-family:var(--body);font-size:12.5px;color:var(--faint);font-weight:400;margin-left:8px}
+.acc-btn{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:16px;row-gap:3px;padding:16px 20px;background:none;border:0;text-align:left;font-family:var(--head);font-size:16px;font-weight:600;letter-spacing:-.01em}
+/* subtitle sits on its own line under the title, left-aligned; place names get a small pin */
+.acc-btn .meta{grid-column:1;grid-row:2;display:flex;align-items:center;gap:5px;font-family:var(--body);font-size:13px;letter-spacing:0;color:var(--muted);font-weight:400}
+.acc-btn .meta.loc::before{content:"";flex:none;width:12px;height:12px;background:currentColor;opacity:.8;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E") center/contain no-repeat}
+.acc-btn .pm{grid-column:2;grid-row:1/span 2}
 .acc-btn .pm{flex:none;position:relative;width:26px;height:26px;border-radius:50%;background:var(--surface-2);font-size:0;color:var(--text);transition:transform .25s}
 /* the + / × is drawn with two bars so it sits exactly in the centre of the circle (text glyphs sit off-centre) */
 .acc-btn .pm::before,.acc-btn .pm::after,.zoom-close::before,.zoom-close::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.6px;border-radius:1px;background:currentColor;transform:translate(-50%,-50%)}
@@ -963,7 +966,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 
   <div class="sub" id="r-heritage">
     <div class="acc" data-acc>
-      <div class="acc-item open"><button class="acc-btn">Ta Kamuk traditional textile <span class="meta">Ban Phe</span><span class="pm">+</span></button><div class="acc-body"><div><div class="inner her">
+      <div class="acc-item open"><button class="acc-btn">Ta Kamuk traditional textile <span class="meta loc">Ban Phe</span><span class="pm">+</span></button><div class="acc-body"><div><div class="inner her">
         <div class="her-text">
           <p>Ta Kamuk (also known as Ta Samuk) is more than a traditional textile; it is part of Rayong’s local heritage, particularly in the Ban Phe community. Historical records from 1876, during the reign of King Rama V, mention the fabric being presented to the King by Rayong’s governor during his visit to the eastern coast. The same records also describe local residents growing cotton, reflecting the area's history of textile production and weaving. A local memoir from 1944 further mentions Ta Samuk as a popular fabric of the time.</p>
           <p>The fabric is named after a traditional woven container known locally as a “Kamuk” or “Samuk”. Its distinctive small grid pattern is created by weaving light and dark threads in alternating sequences, resembling the structure of the basket. After gradually disappearing from everyday life for almost 80 years, it was revived in 2021 and officially recognised as Rayong’s provincial fabric pattern in 2022.</p>
@@ -978,7 +981,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
             <span class="her-cap">Ta Kamuk traditional textile in the Rayong Traditional Fabrics Conservation Center</span>
           </button>
       </div></div></div></div>
-      <div class="acc-item"><button class="acc-btn">Krajood Weaving <span class="meta">Klaeng</span><span class="pm">+</span></button><div class="acc-body"><div><div class="inner her">
+      <div class="acc-item"><button class="acc-btn">Krajood Weaving <span class="meta loc">Klaeng</span><span class="pm">+</span></button><div class="acc-body"><div><div class="inner her">
         <div class="her-text">
           <p>Krajood weaving is a longstanding local craft in Klaeng district, using sedge plants harvested from local wetlands to produce mats and household items. The practice is documented in Sunthorn Phu’s <i>Nirat Mueang Klaeng</i> (1807), which describes local women weaving mats and refers to them as <i>suai</i> (tribute) sent to the capital. Beyond serving as a source of livelihood and trade, mat weaving was historically part of the local taxation system, connecting wetland resources and community craftsmanship to the central economy. Today, the tradition continues through community enterprise.</p>
           <div class="visit">
@@ -1007,23 +1010,23 @@ footer{border-top:1px solid var(--line);margin-top:40px}
       <p style="margin-top:12px">These ecosystems provide vital habitats and nursery grounds for diverse species. Most have been developed into public spaces and eco-tourism learning centres through collaboration between government agencies and local communities, to prevent ecological degradation while serving as the community’s “green lungs.”</p>
     </div>
     <div class="acc" data-acc>
-      <div class="acc-item"><button class="acc-btn">Phra Chedi Klang Nam Mangrove Forest <span class="meta">Mueang Rayong</span><span class="pm">+</span></button><div class="acc-body"><div><div class="inner">
+      <div class="acc-item"><button class="acc-btn">Phra Chedi Klang Nam Mangrove Forest <span class="meta loc">Mueang Rayong</span><span class="pm">+</span></button><div class="acc-body"><div><div class="inner">
         <p>Once an important source of food and aquatic resources for local residents, this mangrove forest has been transformed into an urban green space through collaboration between communities, local authorities, and conservation groups — a public park and ecological learning centre officially opened in 2012, with an approximately 400-metre nature trail.</p>
         <p>Residents have developed channels to improve tidal water circulation. One distinctive initiative is the <b>“Crab Condominiums”</b> (คอนโดปู), made of mangrove wood and natural debris to create shelters and breeding habitats for sesarmid crabs, mud crabs, and other marine life. The area also features artificial habitats for mudskippers and breeding enclosures for local shellfish.</p>
         <p><b>The Chedi Klang Nam</b> (Pagoda in the Middle of the River) stands on an island in the Rayong River. Historically a navigational landmark signalling to sailors that they had reached Rayong, it hosts annual traditions including the Kathin Robe Offering Ceremony and the Chedi Klang Nam Robe-Wrapping Festival.</p>
       </div></div></div></div>
-      <div class="acc-item"><button class="acc-btn">Golden Mangrove Field <span class="meta">Prasae River, Klaeng</span><span class="pm">+</span></button><div class="acc-body"><div><div class="inner">
+      <div class="acc-item"><button class="acc-btn">Golden Mangrove Field <span class="meta loc">Prasae River, Klaeng</span><span class="pm">+</span></button><div class="acc-body"><div><div class="inner">
         <p>A mangrove landscape near the Prasae River estuary, named after the golden appearance of densely growing prong trees (ต้นโปรง), whose yellow-green foliage becomes striking in sunlight. An elevated wooden boardwalk (approx. 2.7 km) passes through the mangroves towards Prasae Beach and the HTMS Prasae Memorial.</p>
         <p>A former agricultural and fishing landscape rehabilitated by the municipality and residents. The Prasae estuary and mudflats provide habitat for migratory shorebirds, including the globally Endangered <b>Nordmann’s Greenshank</b> (<i>Tringa guttifer</i> — นกทะเลขาเขียวลายจุด).</p>
       </div></div></div></div>
-      <div class="acc-item"><button class="acc-btn">Rayong Botanical Garden <span class="meta">Klaeng</span><span class="pm">+</span></button><div class="acc-body"><div><div class="inner">
+      <div class="acc-item"><button class="acc-btn">Rayong Botanical Garden <span class="meta loc">Klaeng</span><span class="pm">+</span></button><div class="acc-body"><div><div class="inner">
         <p>Part of a nationally significant wetland ecosystem within Bueng Samnak Yai (Nong Chamuang). The wetland consists of peat swamp, marshes and terrestrial forest, supporting freshwater fish and abundant krajood (<i>Lepironia articulata</i>) across approximately 1,000 rai — the raw material for the Mab Lao Cha On Krajood Weaving Community Enterprise.</p>
       </div></div></div></div>
-      <div class="acc-item"><button class="acc-btn">Koh Mun Nai Sea Turtle Conservation Project <span class="meta">Klaeng</span><span class="pm">+</span></button><div class="acc-body"><div><div class="inner">
+      <div class="acc-item"><button class="acc-btn">Koh Mun Nai Sea Turtle Conservation Project <span class="meta loc">Klaeng</span><span class="pm">+</span></button><div class="acc-body"><div><div class="inner">
         <p>On 11 August 1979, Her Majesty Queen Sirikit, the Queen Mother, granted Koh Mun Nai Island as the site of a Sea Turtle Conservation Centre. Now the Eastern Gulf of Thailand Marine and Coastal Resources Research Centre, it also researches dugongs, dolphins, coral reefs, seagrass, oceanography and the marine environment.</p>
         <p><b>Koh Mun Nai</b> is the island closest to shore of the three Mun Islands (approx. 209,600 m²), with scenic bays such as Ao Ton Makham, Ao Hin Khot Ya, Ao Gonggang and Ao Na Ban, known for its coral reefs.</p>
       </div></div></div></div>
-      <div class="acc-item"><button class="acc-btn">Marine Endangered Species Veterinary Hospital <span class="meta">Klaeng</span><span class="pm">+</span></button><div class="acc-body"><div><div class="inner">
+      <div class="acc-item"><button class="acc-btn">Marine Endangered Species Veterinary Hospital <span class="meta loc">Klaeng</span><span class="pm">+</span></button><div class="acc-body"><div><div class="inner">
         <p>Provides care for marine wildlife along the eastern coast — Chanthaburi, Trat, Rayong and Chonburi. Holding tanks and rearing pools make it a good place to bring young children to feed the sea turtles. A veterinarian is on site.</p>
       </div></div></div></div>
       <div class="acc-item"><button class="acc-btn">Mountains and National Parks <span class="meta">Inland &amp; coast</span><span class="pm">+</span></button><div class="acc-body"><div><div class="inner">
@@ -1082,7 +1085,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
         <p>A historic riverside community dating back to the Ayutthaya period, at the mouth of the Prasae River. From the reign of King Rama V onwards, Prasae flourished as an important maritime port. As land transport replaced river trade, it became known for commercial fishing, with fleets venturing into international waters, and later turned to heritage preservation and community-based tourism.</p>
         <p>Today, residents manage tourism through the Pak Nam Prasae Community Tourism Enterprise. Traditional wooden houses and century-old shophouses host homestays, restaurants and small businesses. Visitors can join fishing-boat excursions, river cruises, firefly watching, mangrove exploration and local food experiences — and try products like traditional <b>khlue leaf tea</b>.</p>
       </div></div></div></div>
-      <div class="acc-item"><button class="acc-btn">Baan Phe Subdistrict Community Learning Center <span class="meta">Ban Phe</span><span class="pm">+</span></button><div class="acc-body"><div><div class="inner">
+      <div class="acc-item"><button class="acc-btn">Baan Phe Subdistrict Community Learning Center <span class="meta loc">Ban Phe</span><span class="pm">+</span></button><div class="acc-body"><div><div class="inner">
         <p>A community-based educational and research hub — a resource centre for community engagement, local studies and regional development initiatives in the Ban Phe area.</p>
       </div></div></div></div>
       <div class="acc-item"><button class="acc-btn">Fruit Season <span class="meta">May – June</span><span class="pm">+</span></button><div class="acc-body"><div><div class="inner">

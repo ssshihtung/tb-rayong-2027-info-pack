@@ -225,8 +225,9 @@ html,body{overflow-x:clip}
 .acc-btn{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:16px;row-gap:3px;padding:16px 20px;background:none;border:0;text-align:left;font-family:var(--head);font-size:16px;font-weight:600;letter-spacing:-.01em}
 /* subtitle sits on its own line under the title, left-aligned; place names get a small pin */
 .acc-btn .meta{grid-column:1;grid-row:2;display:flex;align-items:center;gap:5px;font-family:var(--body);font-size:13px;letter-spacing:0;color:var(--muted);font-weight:400}
-.acc-btn .meta.loc::before{content:"";flex:none;width:12px;height:12px;background:currentColor;opacity:.8;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E") center/contain no-repeat}
+.acc-btn .meta.loc::before,.loc-line::before{content:"";flex:none;width:12px;height:12px;background:currentColor;opacity:.8;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E") center/contain no-repeat}
 .acc-btn .pm{grid-column:2;grid-row:1/span 2}
+.loc-line{display:flex;align-items:center;gap:5px;margin:-4px 0 14px;font-size:13px;color:var(--muted)}
 .acc-btn .pm{flex:none;position:relative;width:26px;height:26px;border-radius:50%;background:var(--surface-2);font-size:0;color:var(--text);transition:transform .25s}
 /* the + / × is drawn with two bars so it sits exactly in the centre of the circle (text glyphs sit off-centre) */
 .acc-btn .pm::before,.acc-btn .pm::after,.zoom-close::before,.zoom-close::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.6px;border-radius:1px;background:currentColor;transform:translate(-50%,-50%)}
@@ -1118,8 +1119,8 @@ footer{border-top:1px solid var(--line);margin-top:40px}
           <img src="images/yomjinda-old-market.webp" alt="Empty covered market hall with a high steel-truss roof and rows of stall counters" loading="lazy" style="object-position:center 55%">
           <span class="tp-cap">Old market in Yomjinda Road</span>
         </button>
-        <span class="label">Mueang Rayong</span>
         <h3>Yomjinda Road</h3>
+        <span class="loc-line">Mueang Rayong</span>
         <p>One of Rayong’s oldest roads and the town’s first transportation route, named after Rayong’s last governor, Phra Si Samut Phok (Im Yomjinda). It became the heart of the town, lined with wooden houses, shops, fresh markets, cinemas and banks, stretching alongside the Rayong River.</p>
         <p>The neighbourhood includes the <b>Rayong Museum</b>, with local artefacts, antiques and black-and-white photographs. It is associated with three groups of Chinese migrants and three important Chinese shrines, and features select Sino-Portuguese elements brought by a prominent Hainanese trader from Phuket.</p>
       </div>
@@ -1128,8 +1129,8 @@ footer{border-top:1px solid var(--line);margin-top:40px}
           <img src="images/htms-prasae.webp" alt="Grey navy warship numbered 412 displayed on a paved plaza, decorated with Thai flags" loading="lazy" style="object-position:center 45%">
           <span class="tp-cap">The decommissioned warship from outside</span>
         </button>
-        <span class="label">Klaeng</span>
         <h3>HTMS Prasae Memorial Park</h3>
+        <span class="loc-line">Klaeng</span>
         <p>Preserves a decommissioned Royal Thai Navy warship that served in the Korean War — escorting oil tankers and minesweepers and conducting coastal bombardment. Decommissioned 22 June 2000; installed as a memorial on 25 December 2003.</p>
         <p>Local authorities sought the vessel because it shared the community’s name; an earlier proposal had been to sink it as an artificial reef. Fishing boats helped tow it from Sattahip, Chonburi, while high tides and an excavated channel brought it to its present location over 2 days.</p>
       </div>

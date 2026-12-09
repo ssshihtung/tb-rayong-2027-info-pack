@@ -220,7 +220,12 @@ html,body{overflow-x:clip}
 .acc-item+.acc-item{margin-top:8px}
 .acc-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;background:none;border:0;text-align:left;font-family:var(--head);font-size:16px;font-weight:600;letter-spacing:-.01em}
 .acc-btn .meta{font-family:var(--body);font-size:12.5px;color:var(--faint);font-weight:400;margin-left:8px}
-.acc-btn .pm{flex:none;width:26px;height:26px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;transition:transform .25s}
+.acc-btn .pm{flex:none;position:relative;width:26px;height:26px;border-radius:50%;background:var(--surface-2);font-size:0;color:var(--text);transition:transform .25s}
+/* the + / × is drawn with two bars so it sits exactly in the centre of the circle (text glyphs sit off-centre) */
+.acc-btn .pm::before,.acc-btn .pm::after,.zoom-close::before,.zoom-close::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.6px;border-radius:1px;background:currentColor;transform:translate(-50%,-50%)}
+.acc-btn .pm::after,.zoom-close::after{transform:translate(-50%,-50%) rotate(90deg)}
+.zoom-close::before{width:15px;transform:translate(-50%,-50%) rotate(45deg)}
+.zoom-close::after{width:15px;transform:translate(-50%,-50%) rotate(-45deg)}
 .acc-item.open .pm{transform:rotate(45deg)}
 .acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
 .acc-item.open .acc-body{grid-template-rows:1fr}
@@ -1445,7 +1450,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 
 <div class="pal" id="pal" role="dialog" aria-label="Search"><div class="pal-box"><input id="palQ" placeholder="Search the info pack…" autocomplete="off"><div class="pal-res" id="palRes"></div></div></div>
 <div class="zoom-view" id="zoomView" role="dialog" aria-modal="true" aria-label="Enlarged image" hidden>
-  <button class="zoom-close" type="button" aria-label="Close">✕</button>
+  <button class="zoom-close" type="button" aria-label="Close"></button>
   <div class="zoom-scroll"><img id="zoomImg" alt=""></div>
   <div class="zoom-cap" id="zoomCap"></div>
 </div>

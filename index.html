@@ -90,10 +90,7 @@ h1,h2,h3,h4{font-family:var(--head);font-weight:600;letter-spacing:-.02em;margin
 .hero p.lead b{color:var(--text);font-weight:500}
 [hidden]{display:none!important} /* the hidden attribute must beat any display rule (e.g. .split{display:grid}) */
 [data-hide]{display:none!important}
-.her-wide{grid-template-columns:minmax(0,1fr) 340px}
-.her-fig.natural img{aspect-ratio:auto;height:auto}
-.her-fig.illus img{background:#fff;object-fit:contain;max-height:300px;padding:10px}
-@media (max-width:760px){.her-wide{grid-template-columns:1fr}.her-fig.natural img{aspect-ratio:auto}.her-fig.illus img{max-height:220px;width:auto;margin:0 auto}}
+.top-photo.illus img{object-fit:contain;background:#fff;padding:14px}
 .top-photo{display:block;position:relative;width:calc(100% + 52px);margin:-26px -26px 22px;padding:0;border:0;background:var(--surface-2);cursor:zoom-in;font:inherit}
 .top-photo img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
 .tp-cap{position:absolute;left:16px;bottom:14px;padding:4px 10px;border-radius:999px;font-size:12px;color:#fff;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
@@ -231,6 +228,7 @@ html,body{overflow-x:clip}
 .acc-btn .meta{grid-column:1;grid-row:2;display:flex;align-items:center;gap:5px;font-family:var(--body);font-size:13px;letter-spacing:0;color:var(--muted);font-weight:400}
 .acc-btn .meta.loc::before,.loc-line::before{content:"";flex:none;width:12px;height:12px;background:currentColor;opacity:.8;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E") center/contain no-repeat}
 .acc-btn .pm{grid-column:2;grid-row:1/span 2}
+.sub-line{display:block;margin:-4px 0 14px;font-size:13px;color:var(--muted)}
 .loc-line{display:flex;align-items:center;gap:5px;margin:-4px 0 14px;font-size:13px;color:var(--muted)}
 .acc-btn .pm{flex:none;position:relative;width:26px;height:26px;border-radius:50%;background:var(--surface-2);font-size:0;color:var(--text);transition:transform .25s}
 /* the + / × is drawn with two bars so it sits exactly in the centre of the circle (text glyphs sit off-centre) */
@@ -1089,57 +1087,57 @@ footer{border-top:1px solid var(--line);margin-top:40px}
   </div>
 
   <div class="sub" id="r-live">
-    <div class="acc" data-acc>
-      <div class="acc-item open"><button class="acc-btn">Pak Nam Prasae Community <span class="meta">Historic fishing community · Community-based tourism</span><span class="pm">+</span></button><div class="acc-body"><div><div class="inner her her-wide">
-        <div class="her-text">
-          <p>A historic riverside community dating back to the Ayutthaya period, at the mouth of the Prasae River. From the reign of King Rama V onwards, Prasae flourished as an important maritime port. As land transport replaced river trade, it became known for commercial fishing, with fleets venturing into international waters, and later turned to heritage preservation and community-based tourism.</p>
-          <p>Today, residents manage tourism through the Pak Nam Prasae Community Tourism Enterprise. Traditional wooden houses and century-old shophouses host homestays, restaurants and small businesses. Visitors can join fishing-boat excursions, river cruises, firefly watching, mangrove exploration and local food experiences — and try products like traditional <b>khlue leaf tea</b>.</p>
-        </div>
-          <button class="her-fig natural" type="button" data-zoom="images/pak-nam-prasae-house.webp" data-cap="An old wooden house in Pak Nam Prasae" aria-label="Enlarge image">
-            <img src="images/pak-nam-prasae-house.webp" alt="Old two-storey wooden shophouse on a street corner, with vendors selling food at its open front" loading="lazy">
-            <span class="her-cap">An old wooden house in Pak Nam Prasae</span>
-          </button>
-      </div></div></div></div>
-      <div class="acc-item"><button class="acc-btn">Baan Phe Subdistrict Community Learning Center <span class="meta loc">Ban Phe</span><span class="pm">+</span></button><div class="acc-body"><div><div class="inner her her-wide">
-        <div class="her-text">
-          <p>A community-based educational and research hub — a resource centre for community engagement, local studies and regional development initiatives in the Ban Phe area.</p>
-        </div>
-          <button class="her-fig natural" type="button" data-zoom="images/ban-phe-police-station-archive.webp" data-cap="" aria-label="Enlarge image">
-            <img src="images/ban-phe-police-station-archive.webp" alt="Archival photograph on display: the opening of the Ban Phe police station building at the head of the market, later used as a fire station" loading="lazy">
-          </button>
-      </div></div></div></div>
-      <div class="acc-item"><button class="acc-btn">Fruit Season <span class="meta">May – June</span><span class="pm">+</span></button><div class="acc-body"><div><div class="inner her her-wide">
-        <div class="her-text">
-          <p>Durian farming is an important livelihood, with orchards across Klaeng, Mueang Rayong, Khao Chamao, Wang Chan and Ban Khai. Durian, rambutan, mangosteen and sweet salak are in season mainly from May to June.</p>
-          <p>The annual <b>Rayong Fruit and Local Products Festival</b> features fruit-decorated parades, the Orchard Princess pageant and stalls of fresh and processed produce. Some orchards offer fruit buffet tours.</p>
-        </div>
-          <button class="her-fig natural" type="button" data-zoom="images/warin-jujube-garden.webp" data-cap="Warin Jujube Garden in Ban Chang" aria-label="Enlarge image">
-            <img src="images/warin-jujube-garden.webp" alt="A two-storey house behind a garden of fruit trees and banana plants" loading="lazy">
-            <span class="her-cap">Warin Jujube Garden in Ban Chang</span>
-          </button>
-      </div></div></div></div>
-      <div class="acc-item"><button class="acc-btn">Fishing Villages <span class="meta">Coastal &amp; brackish</span><span class="pm">+</span></button><div class="acc-body"><div><div class="inner her her-wide">
-        <div class="her-text">
-          <p>Fishing practices range from commercial and small-scale coastal fishing to community-based fisheries, as well as freshwater and brackish-water fishing.</p>
-          <p><b>Phla Beach Pier</b> (Ban Chang) — a working coastal area where fishermen bring boats ashore. From the pier, industrial facilities are visible along the coast, and across the water the airport development at Map Ta Phut is under construction: a view onto the coexistence of traditional livelihoods, industrial expansion and changing coastal landscapes.</p>
-        </div>
-          <button class="her-fig natural" type="button" data-zoom="images/phla-beach-pier-fishing.webp" data-cap="" aria-label="Enlarge image">
-            <img src="images/phla-beach-pier-fishing.webp" alt="Two men fishing from a concrete pier, with hotels and industrial buildings along the coast behind them" loading="lazy">
-          </button>
-      </div></div></div></div>
-      <div class="acc-item"><button class="acc-btn">Shrimp paste &amp; Fish sauce <span class="meta">ka-pi · nam-pla</span><span class="pm">+</span></button><div class="acc-body"><div><div class="inner her her-wide">
-        <div class="her-text">
-          <p>Among Rayong’s renowned local products. Production began as a household practice, grew into a cottage industry and eventually larger factories. Sites range from village producers in Ban Chang to industrial clusters around Pak Nam Rayong, where factories stand alongside homes, boat moorings, fish-landing piers and fermentation facilities.</p>
-          <p>Rayong has the highest concentration of fish sauce factories in Thailand, thanks to abundant anchovies (pla-sai-tan / pla-katak). Both products are fermented in large earthenware jars.</p>
-          <div class="grid g2" style="margin-top:8px">
-            <div class="wp"><div class="k">Shrimp paste</div><div class="v" style="color:var(--muted)">~3–4 months fermentation</div></div>
-            <div class="wp"><div class="k">Fish sauce</div><div class="v" style="color:var(--muted)">~6 months – 1 year to mature</div></div>
-          </div>
-        </div>
-          <button class="her-fig natural illus" type="button" data-zoom="images/kapi-nampla-illustration.png" data-cap="" aria-label="Enlarge image">
-            <img src="images/kapi-nampla-illustration.png" alt="Illustration of a bowl of shrimp paste and a bottle of fish sauce with a spoon" loading="lazy">
-          </button>
-      </div></div></div></div>
+    <div class="grid g2">
+      <div class="card prose">
+        <button class="top-photo" type="button" data-zoom="images/pak-nam-prasae-house.webp" data-cap="An old wooden house in Pak Nam Prasae" aria-label="Enlarge image">
+          <img src="images/pak-nam-prasae-house.webp" alt="Old two-storey wooden shophouse on a street corner, with vendors selling food at its open front" loading="lazy">
+          <span class="tp-cap">An old wooden house in Pak Nam Prasae</span>
+        </button>
+        <h3>Pak Nam Prasae Community</h3>
+        <span class="sub-line">Historic fishing community · Community-based tourism</span>
+        <p>A historic riverside community dating back to the Ayutthaya period, at the mouth of the Prasae River. From the reign of King Rama V onwards, Prasae flourished as an important maritime port. As land transport replaced river trade, it became known for commercial fishing, with fleets venturing into international waters, and later turned to heritage preservation and community-based tourism.</p>
+        <p>Today, residents manage tourism through the Pak Nam Prasae Community Tourism Enterprise. Traditional wooden houses and century-old shophouses host homestays, restaurants and small businesses. Visitors can join fishing-boat excursions, river cruises, firefly watching, mangrove exploration and local food experiences — and try products like traditional <b>khlue leaf tea</b>.</p>
+      </div>
+      <div class="card prose">
+        <button class="top-photo" type="button" data-zoom="images/ban-phe-police-station-archive.webp" data-cap="" aria-label="Enlarge image">
+          <img src="images/ban-phe-police-station-archive.webp" alt="Archival photograph on display: the opening of the Ban Phe police station building at the head of the market, later used as a fire station" loading="lazy">
+        </button>
+        <h3>Baan Phe Subdistrict Community Learning Center</h3>
+        <span class="loc-line">Ban Phe</span>
+        <p>A community-based educational and research hub — a resource centre for community engagement, local studies and regional development initiatives in the Ban Phe area.</p>
+      </div>
+      <div class="card prose">
+        <button class="top-photo" type="button" data-zoom="images/warin-jujube-garden.webp" data-cap="Warin Jujube Garden in Ban Chang" aria-label="Enlarge image">
+          <img src="images/warin-jujube-garden.webp" alt="A two-storey house behind a garden of fruit trees and banana plants" loading="lazy">
+          <span class="tp-cap">Warin Jujube Garden in Ban Chang</span>
+        </button>
+        <h3>Fruit Season</h3>
+        <span class="sub-line">May – June</span>
+        <p>Durian farming is an important livelihood, with orchards across Klaeng, Mueang Rayong, Khao Chamao, Wang Chan and Ban Khai. Durian, rambutan, mangosteen and sweet salak are in season mainly from May to June.</p>
+        <p>The annual <b>Rayong Fruit and Local Products Festival</b> features fruit-decorated parades, the Orchard Princess pageant and stalls of fresh and processed produce. Some orchards offer fruit buffet tours.</p>
+      </div>
+      <div class="card prose">
+        <button class="top-photo" type="button" data-zoom="images/phla-beach-pier-fishing.webp" data-cap="" aria-label="Enlarge image">
+          <img src="images/phla-beach-pier-fishing.webp" alt="Two men fishing from a concrete pier, with hotels and industrial buildings along the coast behind them" loading="lazy">
+        </button>
+        <h3>Fishing Villages</h3>
+        <span class="sub-line">Coastal &amp; brackish</span>
+        <p>Fishing practices range from commercial and small-scale coastal fishing to community-based fisheries, as well as freshwater and brackish-water fishing.</p>
+        <p><b>Phla Beach Pier</b> (Ban Chang) — a working coastal area where fishermen bring boats ashore. From the pier, industrial facilities are visible along the coast, and across the water the airport development at Map Ta Phut is under construction: a view onto the coexistence of traditional livelihoods, industrial expansion and changing coastal landscapes.</p>
+      </div>
+      <div class="card prose">
+        <button class="top-photo illus" type="button" data-zoom="images/kapi-nampla-illustration.png" data-cap="" aria-label="Enlarge image">
+          <img src="images/kapi-nampla-illustration.png" alt="Illustration of a bowl of shrimp paste and a bottle of fish sauce with a spoon" loading="lazy">
+        </button>
+        <h3>Shrimp paste &amp; Fish sauce</h3>
+        <span class="sub-line">ka-pi · nam-pla</span>
+        <p>Among Rayong’s renowned local products. Production began as a household practice, grew into a cottage industry and eventually larger factories. Sites range from village producers in Ban Chang to industrial clusters around Pak Nam Rayong, where factories stand alongside homes, boat moorings, fish-landing piers and fermentation facilities.</p>
+        <p>Rayong has the highest concentration of fish sauce factories in Thailand, thanks to abundant anchovies (pla-sai-tan / pla-katak). Both products are fermented in large earthenware jars.</p>
+        <div class="grid g2" style="margin-top:8px">
+          <div class="wp"><div class="k">Shrimp paste</div><div class="v" style="color:var(--muted)">~3–4 months fermentation</div></div>
+          <div class="wp"><div class="k">Fish sauce</div><div class="v" style="color:var(--muted)">~6 months – 1 year to mature</div></div>
+
+      </div>
     </div>
   </div>
 

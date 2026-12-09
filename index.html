@@ -1790,7 +1790,7 @@ $('#phList').addEventListener('click',e=>{const b=e.target.closest('.ph');if(!b)
  const sy=e.target.closest('[data-say]');if(sy){sayThai(b.dataset.th,sy);return}
  if(e.target.closest('[data-copy]')){navigator.clipboard?.writeText(b.dataset.th).then(()=>toast('Copied: '+b.dataset.th),()=>toast('Copy not available'));return}
  showBig(b.dataset.th,b.dataset.ro,b.dataset.en)});
-$('#big').addEventListener('click',e=>{if(e.target.closest('#bigSay,#bigTh')){sayThai($('#bigTh').textContent,$('#bigSay'));return}$('#big').classList.remove('on');if('speechSynthesis'in window)speechSynthesis.cancel()});
+$('#big').addEventListener('click',e=>{if(e.target.closest('#bigSay,#bigTh')){sayThai($('#bigTh').textContent,$('#bigSay'));return}$('#big').classList.remove('on');if('speechSynthesis'in window)speechSynthesis.cancel();if(sayAudio){sayAudio.pause();sayAudio=null}});
 /* ══ Tilt card ═════════════════════════════════════════════
    Ported to plain DOM from Bencho's "Tilt card" (bencho.dev, MIT —
    bencho.dev/licence). A card that gives under the pointer.
@@ -1906,8 +1906,23 @@ const tilt=(()=>{
 /* ---------- pronunciation: the browser's own Thai voice (Web Speech API) ---------- */
 function sayable(th){return th.replace(/\[[^\]]*\]/g,' ').replace(/([\u0E00-\u0E7F]+)\/[\u0E00-\u0E7F]+/g,'$1').replace(/\s+/g,' ').trim()}
 let sayEl=null,sayU=null;const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+/* khrap mode: recorded male voice (Microsoft th-TH-NiwatNeural, generated once) - Apple devices have no Thai male voice */
+const MALE_AUDIO={"สวัสดีครับ":"01.mp3","ขอบคุณครับ":"02.mp3","ขอโทษครับ":"03.mp3","ฉันชื่อ":"04.mp3","ไม่เป็นไร":"05.mp3","ใช่":"06.mp3","ไม่ใช่":"07.mp3","ไม่เข้าใจ":"08.mp3","พูดภาษาอังกฤษได้ไหม":"09.mp3","พูดช้า ๆ ได้ไหม":"10.mp3","ช่วยหน่อยได้ไหม":"11.mp3","อันนี้คืออะไร":"12.mp3","ไม่เผ็ด":"13.mp3","เผ็ดน้อย":"14.mp3","ไม่ใส่พริก":"15.mp3","ไม่ใส่น้ำตาล":"16.mp3","ไม่ใส่เนื้อสัตว์":"17.mp3","กินมังสวิรัติ":"18.mp3","ไม่กินหมู":"19.mp3","มีอาหารเจไหม":"20.mp3","ขอเมนูได้ไหม":"21.mp3","เช็กบิลด้วยครับ":"22.mp3","ไปที่นี่ได้ไหม":"23.mp3","ไป":"24.mp3","ไกลไหม":"25.mp3","จอดตรงนี้ได้ไหม":"26.mp3","เท่าไหร่":"27.mp3","รอสักครู่ได้ไหม":"28.mp3","ห้องน้ำอยู่ที่ไหน":"29.mp3","อันนี้ราคาเท่าไหร่":"30.mp3","มีขนาดอื่นไหม":"31.mp3","มีสีอื่นไหม":"32.mp3","ซื้อที่ไหนได้บ้าง":"33.mp3","มีอีกไหม":"34.mp3","ขอถ่ายรูปได้ไหม":"35.mp3","ขอเข้าไปได้ไหม":"36.mp3","ถ่ายวิดีโอได้ไหม":"37.mp3","ขอสัมภาษณ์ได้ไหม":"38.mp3","ขอถามได้ไหม":"39.mp3","ฉันเป็นศิลปิน":"40.mp3","ฉันกำลังทำวิจัย":"41.mp3","ฉันมาจาก":"42.mp3","ขอบคุณที่ให้เข้าชม":"43.mp3","ห้องน้ำ":"44.mp3","ทางเข้า":"45.mp3","ทางออก":"46.mp3","ระวัง":"47.mp3","ห้ามเข้า":"48.mp3","เปิด":"49.mp3","ปิด":"50.mp3","วันนี้":"51.mp3","พรุ่งนี้":"52.mp3","น้ำ":"53.mp3","อยู่ที่ไหน":"54.mp3"};
+let sayAudio=null;
 function sayThai(th,el){
  const ss=window.speechSynthesis;
+ if(sayAudio){sayAudio.pause();sayAudio=null}
+ const mf=phState.pol==='khrap'&&MALE_AUDIO[sayable(th)];
+ if(mf){
+  if(ss&&(ss.speaking||ss.pending))ss.cancel();
+  sayEl&&sayEl.classList.remove('speaking');
+  const a=new Audio('audio/male/'+mf);sayAudio=a;
+  sayEl=el||null;sayEl&&sayEl.classList.add('speaking');
+  const done=()=>{if(sayAudio===a)sayAudio=null;el&&el.classList.remove('speaking')};
+  a.onended=done;a.onerror=()=>{done();toast('Couldn’t play audio')};
+  a.play().catch(e=>{done();if(e.name!=='AbortError')toast('Couldn’t play audio')});
+  return}
+
  if(!ss||!window.SpeechSynthesisUtterance){toast('Audio isn’t supported in this browser');return}
  /* cancel only when something is playing: cancel() followed at once by speak() is dropped silently by some Chrome builds */
  if(ss.speaking||ss.pending)ss.cancel();
@@ -1919,8 +1934,6 @@ function sayThai(th,el){
  if(!ths.length&&ss.getVoices().length){toast('This browser has no Thai voice — try Safari, or a phone');return}
  const mv=ths.find(x=>MALE.test(x.name)&&!/female/i.test(x.name)),fv=ths.find(x=>!MALE.test(x.name)||/female/i.test(x.name));
  const v=male?(mv||fv||ths[0]):(fv||ths[0]);
- /* no male Thai voice on this device (e.g. Apple's only Thai voice is Kanya): lower the female voice's pitch instead */
- if(male&&!(mv&&!IOS))u.pitch=.55;
  /* iOS lists Thai voices that may not be downloaded; naming one plays silence, so let iOS pick its own Thai voice from the language */
  if(v&&!IOS)u.voice=v;
  /* Safari 17+: play as media so the ring/silent switch doesn't mute it */

@@ -93,6 +93,7 @@ h1,h2,h3,h4{font-family:var(--head);font-weight:600;letter-spacing:-.02em;margin
 .top-photo.natural img{aspect-ratio:auto;height:auto}
 .top-photo::after{content:"";position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.45) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7'/%3E%3C/svg%3E") center/14px no-repeat;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:transform .2s}
 .top-photo:hover::after{transform:scale(1.1)}
+.card .wp,.card .place,.card .ed,.card .em a{border-radius:var(--r-md)}
 .tp-note:last-child{margin-bottom:0!important}
 .top-photo.illus img{object-fit:contain;background:#fff;padding:14px}
 .top-photo{display:block;position:relative;width:calc(100% + 52px);margin:-26px -26px 22px;padding:0;border:0;background:var(--surface-2);cursor:zoom-in;font:inherit}
@@ -100,7 +101,7 @@ h1,h2,h3,h4{font-family:var(--head);font-weight:600;letter-spacing:-.02em;margin
 .tp-note{margin:-12px 0 20px!important;font-size:12px;line-height:1.5;color:var(--muted)}
 .tp-cap{position:absolute;left:16px;bottom:14px;padding:4px 10px;border-radius:999px;font-size:12px;color:#fff;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 @media (max-width:620px){.top-photo{width:calc(100% + 40px);margin:-20px -20px 18px}}
-.visit{background:var(--surface-2);border-radius:14px;padding:14px 16px 4px}
+.visit{background:var(--surface-2);border-radius:var(--r-md);padding:14px 16px 4px}
 .visit .label{display:block;margin-bottom:8px}
 .visit p{font-size:14.5px}
 .zoom-view{position:fixed;inset:0;z-index:90;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);display:flex;flex-direction:column}
@@ -143,7 +144,7 @@ html,body{overflow-x:clip}
 @media (max-width:860px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:620px){.g2,.g3{grid-template-columns:1fr}}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px;position:relative;overflow:hidden}
-.card.tight{padding:20px;border-radius:var(--r-md)}
+.card.tight{padding:20px}
 .card h3{font-size:19px;margin-bottom:8px}
 .card p{color:var(--muted);margin:0 0 10px}
 .card p:last-child{margin-bottom:0}
@@ -212,7 +213,7 @@ html,body{overflow-x:clip}
 .stack>*+*{margin-top:14px}
 
 /* accordion */
-.acc-item{border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);overflow:hidden}
+.acc-item{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);overflow:hidden}
 .acc-item+.acc-item{margin-top:8px}
 .acc-btn{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:16px;row-gap:3px;padding:16px 20px;background:none;border:0;text-align:left;font-family:var(--head);font-size:16px;font-weight:600;letter-spacing:-.01em}
 /* subtitle sits on its own line under the title, left-aligned; place names get a small pin */
@@ -256,7 +257,7 @@ html,body{overflow-x:clip}
 /* editions */
 .editions{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 @media (max-width:860px){.editions{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.ed{position:relative;display:block;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:18px;text-decoration:none;transition:border-color .2s,transform .2s}
+.ed{position:relative;display:block;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px;text-decoration:none;transition:border-color .2s,transform .2s}
 a.ed:hover{border-color:var(--line-2);transform:translateY(-2px)}
 .ed .arrow{position:absolute;top:16px;right:16px;width:30px;height:30px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;transition:background .2s,color .2s}
 a.ed:hover .arrow{background:var(--pill-bg);color:var(--pill-fg)}
@@ -327,7 +328,7 @@ a.ed:hover .arrow{background:var(--pill-bg);color:var(--pill-fg)}
 .split-bar div{display:grid;place-items:center;color:#000}
 .who-pays{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 @media (max-width:860px){.who-pays{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.wp{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:18px}
+.wp{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px}
 .wp .k{font-family:var(--head);font-weight:600;font-size:15.5px}
 .wp .v{font-size:13px;margin-top:10px}
 .toggle{display:inline-flex;background:var(--surface-2);border-radius:999px;padding:4px;gap:2px;max-width:100%;overflow-x:auto;scrollbar-width:none}
@@ -355,7 +356,7 @@ ul.ticks li::before{content:"";position:absolute;left:2px;top:15px;width:10px;he
 /* emergency */
 .em{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 @media (max-width:860px){.em{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.em a{display:flex;flex-direction:column;justify-content:space-between;min-height:130px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:16px;text-decoration:none;transition:border-color .2s,background .2s}
+.em a{display:flex;flex-direction:column;justify-content:space-between;min-height:130px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px;text-decoration:none;transition:border-color .2s,background .2s}
 .em a:hover{border-color:var(--line-2);background:var(--surface-2)}
 .em .num{font-family:var(--head);font-size:34px;font-weight:600;letter-spacing:-.02em}
 .em .lbl{font-size:13px;color:var(--muted)}
@@ -388,7 +389,7 @@ dl.kv dd{margin:0;color:var(--ink-2)}
 .dir{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 @media (max-width:860px){.dir{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.dir{grid-template-columns:1fr}}
-.place{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:16px;display:flex;flex-direction:column;gap:8px}
+.place{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px;display:flex;flex-direction:column;gap:8px}
 .place .n{font-weight:600;line-height:1.35}
 .place .d{font-size:13.5px;color:var(--muted)}
 .place .foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:4px}
@@ -580,7 +581,8 @@ footer{border-top:1px solid var(--line);margin-top:40px}
   .logo span{display:none}
   .search-btn kbd,.search-btn .st{display:none}
   .hero{padding:64px 0 48px}
-  .card{padding:20px;border-radius:22px}
+  :root{--r-lg:22px;--r-md:14px}
+  .card{padding:20px}
   .d-photo{margin:20px -20px -20px}
   .sec-head{padding-top:44px}
   .g-row,.g-head{grid-template-columns:130px 1fr}
@@ -932,7 +934,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
         <div class="card tight">
           <span class="label">Rayong Tongue</span>
           <p>The Rayong dialect has its own accent, vocabulary and expressions, spoken mostly in rural areas — particularly <b style="color:var(--text)">Ban Khai</b> and <b style="color:var(--text)">Klaeng</b>, and parts of Mueang Rayong. Central Thai is widely spoken; some residents retain Chong and Chinese languages.</p>
-          <div style="display:flex;align-items:center;gap:14px;margin-top:12px;background:var(--surface-2);border-radius:14px;padding:14px">
+          <div style="display:flex;align-items:center;gap:14px;margin-top:12px;background:var(--surface-2);border-radius:var(--r-md);padding:14px">
             <div style="font-family:'Noto Sans Thai';font-size:34px;font-weight:600;line-height:1">ฮิ</div>
             <div style="font-size:13.5px;color:var(--muted)"><b style="color:var(--text)">“Hi”</b> — a Chong polite particle at the end of sentences, like <i>ka</i> (ค่ะ) or <i>krub</i> (ครับ) in Thai.</div>
           </div>

@@ -149,6 +149,8 @@ html,body{overflow-x:clip}
 .card p{color:var(--muted);margin:0 0 10px}
 .card p:last-child{margin-bottom:0}
 .card-link{text-align:left;width:100%;min-height:210px;display:flex;flex-direction:column;justify-content:flex-start;transition:border-color .2s,transform .2s}
+/* cards side by side share row tracks, so their titles line up and so do their descriptions */
+@supports (grid-template-rows:subgrid){.card-link{display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:0;align-content:start;min-height:0}.card-link>span:not(.arrow):not(.num){display:contents}.card-link h3{align-self:start}}
 .card-link:hover{border-color:var(--line-2);transform:translateY(-2px)}
 .card-link .num{font-family:var(--head);font-size:13px;color:var(--faint)}
 .card-link h3{font-size:22px;margin-top:56px}

@@ -139,11 +139,16 @@ html,body{overflow-x:clip}
 .sec-head h2{font-size:clamp(28px,4.4vw,42px);line-height:1.1;margin-top:6px}
 .sec-head p{color:var(--muted);max-width:520px;margin:10px 0 0}
 /* phrases: the kicker lines up with the first line of the intro */
-#p-phrases .sec-head{align-items:flex-start}
-#p-phrases .sec-head p{margin-top:0}
-#p-phrases .sec-head .kicker{margin-top:2px} /* centres the 13px kicker on the 15px line */
-/* page headers: kicker sits level with the intro's first line on desktop */
-@media (min-width:721px){.page>.sec-head{align-items:flex-start}.page>.sec-head p{margin-top:0}.page>.sec-head .kicker{margin-top:2px}.page>.sec-head>div{flex:1 1 380px;min-width:0}.page>.sec-head>p{flex:0 1 520px}}
+@media (max-width:720px){#p-phrases .sec-head{align-items:flex-start}#p-phrases .sec-head p{margin-top:0}}
+/* page headers on desktop: the title's first line sits level with the intro's
+   first line (cap tops), and the kicker hangs above the title, outside the row */
+@media (min-width:721px){
+  .page>.sec-head{align-items:flex-start;padding-top:calc(64px + 27px)}
+  .page>.sec-head>div{position:relative;flex:1 1 380px;min-width:0}
+  .page>.sec-head .kicker{position:absolute;left:0;bottom:100%;margin:0 0 6px;white-space:nowrap}
+  .page>.sec-head h2{margin-top:0}
+  .page>.sec-head>p{flex:0 1 520px;margin-top:2px}
+}
 
 /* segmented sub-tabs */
 .seg-wrap{position:sticky;top:64px;z-index:30;background:linear-gradient(var(--bg) 70%,transparent);padding:10px 0 18px;margin-bottom:4px}

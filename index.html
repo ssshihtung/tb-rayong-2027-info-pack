@@ -90,6 +90,10 @@ h1,h2,h3,h4{font-family:var(--head);font-weight:600;letter-spacing:-.02em;margin
 .hero p.lead b{color:var(--text);font-weight:500}
 [hidden]{display:none!important} /* the hidden attribute must beat any display rule (e.g. .split{display:grid}) */
 [data-hide]{display:none!important}
+.top-photo{display:block;position:relative;width:calc(100% + 52px);margin:-26px -26px 22px;padding:0;border:0;background:var(--surface-2);cursor:zoom-in;font:inherit}
+.top-photo img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.tp-cap{position:absolute;left:16px;bottom:14px;padding:4px 10px;border-radius:999px;font-size:12px;color:#fff;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+@media (max-width:620px){.top-photo{width:calc(100% + 40px);margin:-20px -20px 18px}}
 .her{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:28px;align-items:start}
 .her-text>p:last-of-type{margin-bottom:16px}
 .visit{background:var(--surface-2);border-radius:14px;padding:14px 16px 4px}
@@ -1110,12 +1114,20 @@ footer{border-top:1px solid var(--line);margin-top:40px}
   <div class="sub" id="r-sites">
     <div class="grid g2">
       <div class="card prose">
+        <button class="top-photo" type="button" data-zoom="images/yomjinda-old-market.webp" data-cap="Old market in Yomjinda Road" aria-label="Enlarge photo">
+          <img src="images/yomjinda-old-market.webp" alt="Empty covered market hall with a high steel-truss roof and rows of stall counters" loading="lazy" style="object-position:center 55%">
+          <span class="tp-cap">Old market in Yomjinda Road</span>
+        </button>
         <span class="label">Mueang Rayong</span>
         <h3>Yomjinda Road</h3>
         <p>One of Rayong’s oldest roads and the town’s first transportation route, named after Rayong’s last governor, Phra Si Samut Phok (Im Yomjinda). It became the heart of the town, lined with wooden houses, shops, fresh markets, cinemas and banks, stretching alongside the Rayong River.</p>
         <p>The neighbourhood includes the <b>Rayong Museum</b>, with local artefacts, antiques and black-and-white photographs. It is associated with three groups of Chinese migrants and three important Chinese shrines, and features select Sino-Portuguese elements brought by a prominent Hainanese trader from Phuket.</p>
       </div>
       <div class="card prose">
+        <button class="top-photo" type="button" data-zoom="images/htms-prasae.webp" data-cap="The decommissioned warship from outside" aria-label="Enlarge photo">
+          <img src="images/htms-prasae.webp" alt="Grey navy warship numbered 412 displayed on a paved plaza, decorated with Thai flags" loading="lazy" style="object-position:center 45%">
+          <span class="tp-cap">The decommissioned warship from outside</span>
+        </button>
         <span class="label">Klaeng</span>
         <h3>HTMS Prasae Memorial Park</h3>
         <p>Preserves a decommissioned Royal Thai Navy warship that served in the Korean War — escorting oil tankers and minesweepers and conducting coastal bombardment. Decommissioned 22 June 2000; installed as a memorial on 25 December 2003.</p>

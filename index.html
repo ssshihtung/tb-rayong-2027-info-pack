@@ -1868,8 +1868,14 @@ function sayThai(th,el){
  if(ss.speaking||ss.pending)ss.cancel();
  sayEl&&sayEl.classList.remove('speaking');
  const u=new SpeechSynthesisUtterance(sayable(th));u.lang='th-TH';u.rate=.8;u.volume=1;
- const vs=ss.getVoices(),v=vs.find(x=>/^th/i.test(x.lang.replace('_','-')));
- if(!v&&vs.length){toast('This browser has no Thai voice — try Safari, or a phone');return}
+ /* khrap mode speaks with a male voice, kha / khrap-kha with a female one */
+ const male=phState.pol==='khrap',MALE=/niwat|pattara|\bmale\b|ชาย/i;
+ const ths=ss.getVoices().filter(x=>/^th/i.test(x.lang.replace('_','-')));
+ if(!ths.length&&ss.getVoices().length){toast('This browser has no Thai voice — try Safari, or a phone');return}
+ const mv=ths.find(x=>MALE.test(x.name)&&!/female/i.test(x.name)),fv=ths.find(x=>!MALE.test(x.name)||/female/i.test(x.name));
+ const v=male?(mv||fv||ths[0]):(fv||ths[0]);
+ /* no male Thai voice on this device (e.g. Apple's only Thai voice is Kanya): lower the female voice's pitch instead */
+ if(male&&!(mv&&!IOS))u.pitch=.55;
  /* iOS lists Thai voices that may not be downloaded; naming one plays silence, so let iOS pick its own Thai voice from the language */
  if(v&&!IOS)u.voice=v;
  /* Safari 17+: play as media so the ring/silent switch doesn't mute it */

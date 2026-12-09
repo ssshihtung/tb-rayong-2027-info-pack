@@ -88,6 +88,7 @@ h1,h2,h3,h4{font-family:var(--head);font-weight:600;letter-spacing:-.02em;margin
 .hero .thai{font-family:"Noto Sans Thai",var(--head);font-size:clamp(18px,2.4vw,22px);color:var(--muted);margin-bottom:18px}
 .hero p.lead{max-width:600px;margin:0 auto;color:var(--muted);font-size:16.5px}
 .hero p.lead b{color:var(--text);font-weight:500}
+[data-hide]{display:none!important}
 .emblem-row{display:flex;gap:18px;align-items:flex-start}
 .emblem-row p{margin:0}
 .emblem{flex:none;width:112px;height:112px;margin-top:2px}
@@ -564,7 +565,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
       <button class="tab" role="tab" data-go="home">Home</button>
       <button class="tab" role="tab" data-go="biennale">Biennale</button>
       <button class="tab" role="tab" data-go="rayong">Rayong</button>
-      <button class="tab" role="tab" data-go="guidelines">Guidelines</button>
+      <button class="tab" role="tab" data-go="guidelines" data-hide>Guidelines</button>
       <button class="tab" role="tab" data-go="arriving">Arriving</button>
       <button class="tab" role="tab" data-go="phrases">Thai Phrases</button>
     </nav>
@@ -585,8 +586,8 @@ footer{border-top:1px solid var(--line);margin-top:40px}
     <div class="thai">สิน-สมุทร กระแส</div>
     <p class="lead">An info pack for artists invited to <b>Thailand Biennale Rayong 2027</b>: the curatorial frame, the province, the participation guidelines and everything you need when you <b>arrive in Rayong</b>.</p>
     <div class="cta-row">
-      <button class="btn btn-primary" data-go="guidelines">Artist guidelines</button>
-      <button class="btn btn-ghost" data-go="biennale">Read the concept</button>
+      <button class="btn btn-primary" data-go="guidelines" data-hide>Artist guidelines</button>
+      <button class="btn btn-primary" data-go="biennale">Read the concept</button>
     </div>
     </div>
     <div class="stats">
@@ -597,7 +598,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
     </div>
   </div>
 
-  <div class="grid g2">
+  <div class="grid g3">
     <button class="card card-link" data-go="biennale">
       <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
       <span class="num">01</span>
@@ -608,14 +609,14 @@ footer{border-top:1px solid var(--line);margin-top:40px}
       <span class="num">02</span>
       <span><h3>What you need to know about Rayong</h3><p>Districts, history, Phra Aphai Mani, heritage, ecology and local events.</p></span>
     </button>
-    <button class="card card-link" data-go="guidelines">
+    <button class="card card-link" data-go="guidelines" data-hide>
       <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
       <span class="num">03</span>
       <span><h3>Artist guidelines</h3><p>Participation models, project timeline, budget and how funds are released.</p></span>
     </button>
     <button class="card card-link" data-go="arriving">
       <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-      <span class="num">04</span>
+      <span class="num">03</span>
       <span><h3>Arriving in Rayong</h3><p>Packing, emergency contacts, transport, where to eat and the Biennale facilities.</p></span>
     </button>
   </div>
@@ -626,7 +627,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
       <h3 id="nowTitle" style="margin:0">Artist site visits in Rayong</h3>
       <p id="nowSub" style="margin:4px 0 0">New commission &amp; AIR artists · Dec 2026 – Feb 2027</p>
     </div>
-    <button class="btn btn-ghost" data-go="guidelines" data-sub="g-time">See full timeline</button>
+    <button class="btn btn-ghost" data-go="guidelines" data-sub="g-time" data-hide>See full timeline</button>
   </div>
 </section>
 
@@ -1378,7 +1379,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
       <p>Sin-Samudr, Turning Currents · สิน-สมุทร กระแส<br>Organised by OCAC, Ministry of Culture Thailand.</p>
     </div>
     <div><h5>Biennale</h5><button class="fl" data-go="biennale" data-sub="b-concept">Rayong 2027</button><button class="fl" data-go="biennale" data-sub="b-ocac">About OCAC</button><button class="fl" data-go="biennale" data-sub="b-who">Meet the Team</button></div>
-    <div><h5>For artists</h5><button class="fl" data-go="guidelines" data-sub="g-part">Participation</button><button class="fl" data-go="guidelines" data-sub="g-time">Timeline</button><button class="fl" data-go="guidelines" data-sub="g-budget">Budget</button></div>
+    <div data-hide><h5>For artists</h5><button class="fl" data-go="guidelines" data-sub="g-part">Participation</button><button class="fl" data-go="guidelines" data-sub="g-time">Timeline</button><button class="fl" data-go="guidelines" data-sub="g-budget">Budget</button></div>
     <div><h5>On the ground</h5><button class="fl" data-go="arriving" data-sub="a-help">Emergency</button><button class="fl" data-go="arriving" data-sub="a-trans">Getting here</button><button class="fl" data-go="phrases">Thai phrases</button></div>
   </div>
 </footer>
@@ -1406,7 +1407,8 @@ function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clea
 })();
 
 /* ---------- routing ---------- */
-const PAGES=['home','biennale','rayong','guidelines','arriving','phrases'];
+/* Guidelines is hidden for now: put 'guidelines' back in PAGES and delete the data-hide attributes to restore it */
+const PAGES=['home','biennale','rayong','arriving','phrases'];
 function go(page,sub,push=true){
   if(!PAGES.includes(page))page='home';
   $$('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+page));
@@ -1887,7 +1889,7 @@ bindToggle('phView',setPhView);
 let INDEX=[];
 function buildIndex(){
  INDEX=[];
- $$('.page').forEach(pg=>{const page=pg.id.slice(2);if(page==='home')return;
+ $$('.page').forEach(pg=>{const page=pg.id.slice(2);if(page==='home'||!PAGES.includes(page))return;
   const pname=$('.tab[data-go="'+page+'"]').textContent;
   const subs=$$('.sub',pg);
   (subs.length?subs:[pg]).forEach(s=>{

@@ -89,6 +89,19 @@ h1,h2,h3,h4{font-family:var(--head);font-weight:600;letter-spacing:-.02em;margin
 .hero p.lead{max-width:600px;margin:0 auto;color:var(--muted);font-size:16.5px}
 .hero p.lead b{color:var(--text);font-weight:500}
 [data-hide]{display:none!important}
+.map-card{display:block;width:100%;padding:0;text-align:left;cursor:zoom-in;font:inherit;color:inherit;position:relative}
+.map-card img{display:block;width:100%;height:auto}
+.map-cap{display:block;padding:12px 16px 14px;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.map-zoom{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.5);color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:transform .2s}
+.map-card:hover .map-zoom{transform:scale(1.1)}
+.zoom-view{position:fixed;inset:0;z-index:90;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);display:flex;flex-direction:column}
+.zoom-view[hidden]{display:none}
+.zoom-scroll{flex:1;min-height:0;overflow:auto;display:grid;place-items:center;padding:60px 16px 8px}
+.zoom-scroll img{max-width:100%;max-height:calc(100vh - 150px);border-radius:8px;box-shadow:0 20px 60px -20px rgba(0,0,0,.5);cursor:zoom-in}
+.zoom-view.zoomed .zoom-scroll{place-items:start}
+.zoom-view.zoomed .zoom-scroll img{max-width:none;max-height:none;cursor:zoom-out}
+.zoom-cap{padding:10px 16px 18px;text-align:center;font-size:13px;color:var(--muted)}
+.zoom-close{position:absolute;top:12px;right:12px;z-index:1;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:16px;cursor:pointer}
 .emblem-row{display:flex;gap:18px;align-items:flex-start}
 .emblem-row p{margin:0}
 .emblem{flex:none;width:112px;height:112px;margin-top:2px}
@@ -839,6 +852,12 @@ footer{border-top:1px solid var(--line);margin-top:40px}
         <p>The growth of maritime trade also brought challenges to coastal security. Laem Samae San, also known as Cape Liant, was once known as a hiding place for pirates. Although the area was part of a prosperous trading network, its secluded location provided places for concealment. A military training facility was established in the area, where men and young men received training under military officers in preparation for duty and patrols to suppress and control piracy.</p>
         <p>To maintain security in the waters of the Gulf of Siam, patrol vessels were organised alongside the development of Bangkok Port as an important commercial harbour. Efforts to address piracy had been undertaken since the early Rattanakosin period, including the establishment of military barracks near the mouth of the Prasae River and in Rayong town. During the reign of King Rama VI, a map of the Gulf of Thailand was produced to facilitate maritime navigation and assist merchants whose company vessels needed to enter the Prasae River to collect local goods.</p>
       </div>
+      <div class="stack">
+      <button class="card map-card" type="button" data-zoom="images/pavie-map-rayong.webp" data-cap="Itineraries of Mr. A. Pavie in Southwestern Eastern Indochina (Cambodia and Siam) (1880–1884)." aria-label="Enlarge map">
+        <img src="images/pavie-map-rayong.webp" width="1982" height="1426" alt="Historic French map of the Rayong coast, marking Rayong, Pase (Prasae), Ban Phe and Koh Samet (I. Samit)" loading="lazy">
+        <span class="map-cap">Itineraries of Mr. A. Pavie in Southwestern Eastern Indochina (Cambodia and Siam) (1880–1884).</span>
+        <span class="map-zoom" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+      </button>
       <div class="card tight">
         <span class="label">Timeline</span>
         <div class="tl">
@@ -848,6 +867,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
           <div class="tl-item past"><div class="when">Rama VI</div><div class="what">Map of the Gulf of Thailand</div><div class="who">Navigation into the Prasae River</div></div>
           <div class="tl-item"><div class="when">1932 →</div><div class="what">Industrial economy begins</div><div class="who">Switch to “The City of Transformation”</div></div>
         </div>
+      </div>
       </div>
     </div>
     <div id="era-future" class="split" hidden>
@@ -1392,6 +1412,11 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 </footer>
 
 <div class="pal" id="pal" role="dialog" aria-label="Search"><div class="pal-box"><input id="palQ" placeholder="Search the info pack…" autocomplete="off"><div class="pal-res" id="palRes"></div></div></div>
+<div class="zoom-view" id="zoomView" role="dialog" aria-modal="true" aria-label="Enlarged image" hidden>
+  <button class="zoom-close" type="button" aria-label="Close">✕</button>
+  <div class="zoom-scroll"><img id="zoomImg" alt=""></div>
+  <div class="zoom-cap" id="zoomCap"></div>
+</div>
 <div class="big-phrase" id="big" role="dialog"><div><div class="en" id="bigEn"></div><div class="th" id="bigTh" title="Listen"></div><div class="ro" id="bigRo"></div><button class="say" id="bigSay" type="button"><svg class="spk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg> Listen</button><div class="hint">Tap anywhere else to close</div></div></div>
 <div class="toast" id="toast"></div>
 
@@ -1765,6 +1790,13 @@ function sayThai(th,el){
  if(IOS&&!sayThai.hinted){sayThai.hinted=1;toast('Can’t hear it? Turn off Silent mode and turn up the volume')}
  /* if nothing starts, tell the user rather than failing silently */
  setTimeout(()=>{if(sayU===u&&!ss.speaking&&!ss.pending&&sayEl&&sayEl.classList.contains('speaking')){done();toast('No sound? Check the volume — on iPhone, also turn off Silent mode')}},2500)}
+/* ---------- click-to-enlarge images (tap the enlarged image again for full size) ---------- */
+(()=>{const v=$('#zoomView'),img=$('#zoomImg'),cap=$('#zoomCap');let last=null;
+ const close=()=>{v.hidden=true;v.classList.remove('zoomed');document.body.style.overflow='';last&&last.focus()};
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-zoom]');if(!b)return;last=b;img.src=b.dataset.zoom;img.alt=b.querySelector('img')?.alt||'';cap.textContent=b.dataset.cap||'';v.hidden=false;document.body.style.overflow='hidden';v.querySelector('.zoom-close').focus()});
+ v.addEventListener('click',e=>{if(e.target.closest('.zoom-close'))return close();if(e.target===img){v.classList.toggle('zoomed');return}if(!e.target.closest('.zoom-cap'))close()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!v.hidden)close()});
+})();
 document.addEventListener('click',e=>{const j=e.target.closest('[data-jump]');if(!j)return;e.preventDefault();const t=document.getElementById(j.dataset.jump);t&&t.scrollIntoView({behavior:'smooth',block:'start'})});
 if('speechSynthesis'in window){speechSynthesis.getVoices();speechSynthesis.addEventListener?.('voiceschanged',()=>speechSynthesis.getVoices())}
 function showBig(th,ro,en){$('#bigTh').textContent=th;$('#bigRo').textContent=ro;$('#bigEn').textContent=en;$('#big').classList.add('on')}

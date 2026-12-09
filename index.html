@@ -1774,7 +1774,8 @@ const PHTINT={greet:['#8fe8b4','#0b7a55'],food:['#ffe066','#a65c00'],go:['#8ccff
 const tintCss=k=>`--tint:${PHTINT[k][0]};--tint-2:${PHTINT[k][1]}`;
 let deck=null; /* the flashcard deck, built further down */
 const phState={cat:'all',q:'',pol:store.get('tbr-pol')||'both',view:store.get('tbr-phview')==='cards'?'cards':'grid'};
-function pol(th,ro){if(phState.pol==='khrap')return[th.replace('ครับ/ค่ะ','ครับ'),ro.replace('khrap/kha','khrap')];if(phState.pol==='kha')return[th.replace('ครับ/ค่ะ','ค่ะ'),ro.replace('khrap/kha','kha')];return[th,ro]}
+/* khrap mode also switches the pronoun: men say ผม (phom) where women say ฉัน (chan) */
+function pol(th,ro){if(phState.pol==='khrap')return[th.replace('ครับ/ค่ะ','ครับ').replace(/^ฉัน/,'ผม'),ro.replace('khrap/kha','khrap').replace(/^chan /,'phom ')];if(phState.pol==='kha')return[th.replace('ครับ/ค่ะ','ค่ะ'),ro.replace('khrap/kha','kha')];return[th,ro]}
 function renderPh(){
  $('#phCat').innerHTML=`<button data-v="all" aria-selected="${phState.cat==='all'}">All</button>`+Object.entries(PH).map(([k,v])=>`<button data-v="${k}" aria-selected="${phState.cat===k}">${v[0]}</button>`).join('');
  const q=phState.q.toLowerCase();let out=[];
@@ -1907,7 +1908,7 @@ const tilt=(()=>{
 function sayable(th){return th.replace(/\[[^\]]*\]/g,' ').replace(/([\u0E00-\u0E7F]+)\/[\u0E00-\u0E7F]+/g,'$1').replace(/\s+/g,' ').trim()}
 let sayEl=null,sayU=null;const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 /* khrap mode: recorded male voice (Microsoft th-TH-NiwatNeural, generated once) - Apple devices have no Thai male voice */
-const MALE_AUDIO={"สวัสดีครับ":"01.mp3","ขอบคุณครับ":"02.mp3","ขอโทษครับ":"03.mp3","ฉันชื่อ":"04.mp3","ไม่เป็นไร":"05.mp3","ใช่":"06.mp3","ไม่ใช่":"07.mp3","ไม่เข้าใจ":"08.mp3","พูดภาษาอังกฤษได้ไหม":"09.mp3","พูดช้า ๆ ได้ไหม":"10.mp3","ช่วยหน่อยได้ไหม":"11.mp3","อันนี้คืออะไร":"12.mp3","ไม่เผ็ด":"13.mp3","เผ็ดน้อย":"14.mp3","ไม่ใส่พริก":"15.mp3","ไม่ใส่น้ำตาล":"16.mp3","ไม่ใส่เนื้อสัตว์":"17.mp3","กินมังสวิรัติ":"18.mp3","ไม่กินหมู":"19.mp3","มีอาหารเจไหม":"20.mp3","ขอเมนูได้ไหม":"21.mp3","เช็กบิลด้วยครับ":"22.mp3","ไปที่นี่ได้ไหม":"23.mp3","ไป":"24.mp3","ไกลไหม":"25.mp3","จอดตรงนี้ได้ไหม":"26.mp3","เท่าไหร่":"27.mp3","รอสักครู่ได้ไหม":"28.mp3","ห้องน้ำอยู่ที่ไหน":"29.mp3","อันนี้ราคาเท่าไหร่":"30.mp3","มีขนาดอื่นไหม":"31.mp3","มีสีอื่นไหม":"32.mp3","ซื้อที่ไหนได้บ้าง":"33.mp3","มีอีกไหม":"34.mp3","ขอถ่ายรูปได้ไหม":"35.mp3","ขอเข้าไปได้ไหม":"36.mp3","ถ่ายวิดีโอได้ไหม":"37.mp3","ขอสัมภาษณ์ได้ไหม":"38.mp3","ขอถามได้ไหม":"39.mp3","ฉันเป็นศิลปิน":"40.mp3","ฉันกำลังทำวิจัย":"41.mp3","ฉันมาจาก":"42.mp3","ขอบคุณที่ให้เข้าชม":"43.mp3","ห้องน้ำ":"44.mp3","ทางเข้า":"45.mp3","ทางออก":"46.mp3","ระวัง":"47.mp3","ห้ามเข้า":"48.mp3","เปิด":"49.mp3","ปิด":"50.mp3","วันนี้":"51.mp3","พรุ่งนี้":"52.mp3","น้ำ":"53.mp3","อยู่ที่ไหน":"54.mp3"};
+const MALE_AUDIO={"สวัสดีครับ":"01.mp3","ขอบคุณครับ":"02.mp3","ขอโทษครับ":"03.mp3","ไม่เป็นไร":"05.mp3","ใช่":"06.mp3","ไม่ใช่":"07.mp3","ไม่เข้าใจ":"08.mp3","พูดภาษาอังกฤษได้ไหม":"09.mp3","พูดช้า ๆ ได้ไหม":"10.mp3","ช่วยหน่อยได้ไหม":"11.mp3","อันนี้คืออะไร":"12.mp3","ไม่เผ็ด":"13.mp3","เผ็ดน้อย":"14.mp3","ไม่ใส่พริก":"15.mp3","ไม่ใส่น้ำตาล":"16.mp3","ไม่ใส่เนื้อสัตว์":"17.mp3","กินมังสวิรัติ":"18.mp3","ไม่กินหมู":"19.mp3","มีอาหารเจไหม":"20.mp3","ขอเมนูได้ไหม":"21.mp3","เช็กบิลด้วยครับ":"22.mp3","ไปที่นี่ได้ไหม":"23.mp3","ไป":"24.mp3","ไกลไหม":"25.mp3","จอดตรงนี้ได้ไหม":"26.mp3","เท่าไหร่":"27.mp3","รอสักครู่ได้ไหม":"28.mp3","ห้องน้ำอยู่ที่ไหน":"29.mp3","อันนี้ราคาเท่าไหร่":"30.mp3","มีขนาดอื่นไหม":"31.mp3","มีสีอื่นไหม":"32.mp3","ซื้อที่ไหนได้บ้าง":"33.mp3","มีอีกไหม":"34.mp3","ขอถ่ายรูปได้ไหม":"35.mp3","ขอเข้าไปได้ไหม":"36.mp3","ถ่ายวิดีโอได้ไหม":"37.mp3","ขอสัมภาษณ์ได้ไหม":"38.mp3","ขอถามได้ไหม":"39.mp3","ขอบคุณที่ให้เข้าชม":"43.mp3","ห้องน้ำ":"44.mp3","ทางเข้า":"45.mp3","ทางออก":"46.mp3","ระวัง":"47.mp3","ห้ามเข้า":"48.mp3","เปิด":"49.mp3","ปิด":"50.mp3","วันนี้":"51.mp3","พรุ่งนี้":"52.mp3","น้ำ":"53.mp3","อยู่ที่ไหน":"54.mp3","ผมชื่อ":"04.mp3","ผมเป็นศิลปิน":"40.mp3","ผมกำลังทำวิจัย":"41.mp3","ผมมาจาก":"42.mp3"};
 let sayAudio=null;
 function sayThai(th,el){
  const ss=window.speechSynthesis;
@@ -1916,7 +1917,7 @@ function sayThai(th,el){
  if(mf){
   if(ss&&(ss.speaking||ss.pending))ss.cancel();
   sayEl&&sayEl.classList.remove('speaking');
-  const a=new Audio('audio/male/'+mf);sayAudio=a;
+  const a=new Audio('audio/male/'+mf+'?v=2');sayAudio=a;
   sayEl=el||null;sayEl&&sayEl.classList.add('speaking');
   const done=()=>{if(sayAudio===a)sayAudio=null;el&&el.classList.remove('speaking')};
   a.onended=done;a.onerror=()=>{done();toast('Couldn’t play audio')};

@@ -101,6 +101,12 @@ h1,h2,h3,h4{font-family:var(--head);font-weight:600;letter-spacing:-.02em;margin
 .tp-note{margin:-12px 0 20px!important;font-size:12px;line-height:1.5;color:var(--muted)}
 .tp-cap{position:absolute;left:16px;bottom:14px;padding:4px 10px;border-radius:999px;font-size:12px;color:#fff;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 @media (max-width:620px){.top-photo{width:calc(100% + 40px);margin:-20px -20px 18px}}
+/* video card: film embed beside its text on desktop, stacked on phones */
+.card.film-card{max-width:none;margin-top:14px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:26px;align-items:start}
+.film-video{position:relative;aspect-ratio:16/9;border-radius:var(--r-md);overflow:hidden;background:#000}
+.film-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.film-text h3{margin-top:0}
+@media (max-width:860px){.card.film-card{grid-template-columns:1fr;gap:20px}}
 .visit{background:var(--surface-2);border-radius:var(--r-md);padding:14px 16px 4px}
 .visit .label{display:block;margin-bottom:8px}
 .visit p{font-size:14.5px}
@@ -996,6 +1002,19 @@ footer{border-top:1px solid var(--line);margin-top:40px}
       <div class="card prose"><h3>An anti-colonialist allegory</h3><p>Sunthorn Phu's awareness of European empires began in childhood. At just nine years old, he witnessed Britain colonise Sri Lanka and expand into Malaya, and later, as a royal court scholar, he watched British forces seize neighbouring Burmese territories in 1825. These real-world colonial threats heavily inspired his writing, and instead of showing Western empires as an unstoppable force, the story features highly capable local characters who actively outsmart, trade with, and resist them. As cultural scholar Sujit Wongthes stated, Sunthorn Phu cleverly used a fantasy fairy tale to disguise this sharp political critique of Western expansion. This narrative resistance is best seen in the prince’s decision to solve geopolitical conflicts using the music of his <i>pi</i> (flute), choosing peaceful diplomacy over brute military force.</p></div>
       <div class="card prose"><h3>Koh Kaeo Phitsadan ≈ Koh Samet?</h3><p>The dramatic high point of this epic occurs at Koh Kaeo Phitsadan (The Magic Crystal Island). While popular local tradition links Rayong’s Koh Samet to this legendary setting, scholarly mapping suggests that Sunthorn Phu actually placed his fictional island within the trade routes of the Andaman Sea. Within the story, this space operates as an isolated sanctuary where conventional societal hierarchies, mainland orthodoxies, and colonial boundaries are completely suspended — a multicultural, multilingual laboratory inhabited by a global community of shipwrecked international sailors living in harmony. Nevertheless, Koh Samet is still widely recognised as the real Koh Kaeo Phitsadan, and visitors come to see the epic's iconic statues.</p></div>
       <div class="card prose"><h3>The revival of Mama Mudr</h3><p>From the perspective of local residents, Phra Aphai Mani is a living part of Rayong's daily landscape. Scattered along the coastline are numerous monuments dedicated to Nang Phisuea Samudr (Mama Mudr), the tragic sea ogress. While initially erected as tourist landmarks, these statues have evolved into active spiritual shrines. Driven by her legendary reputation for unwavering devotion, locals worship her for wealth, business prosperity, and romance. Her shrines are frequently draped in vibrant fabrics and surrounded by offerings. In a poetic twist, because she famously died of a broken heart trying to reclaim her lost husband, worshippers seeking her highest blessings often present her with small statues of Phra Aphai Mani.</p></div>
+    </div>
+    <div class="card prose film-card">
+      <div class="film-video"><iframe src="https://www.youtube-nocookie.com/embed/bzlDoAzWbFw?start=3&amp;rel=0" title="The Adventure of Sudsakorn (1979)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      <div class="film-text">
+        <h3>The Adventure of Sudsakorn</h3>
+        <span class="sub-line">Animated feature film · 1979</span>
+        <p>Released in 1979 and written and directed by Payut Ngaokrachang, <i>The Adventure of Sudsakorn</i> is Thailand's only hand-drawn cel-animated feature film. Adapted from the epic poem <i>Phra Aphai Mani</i>, it follows Sudsakorn—the son of a mermaid and a prince—on a magical quest to find his father atop his dragon-horse, brought to life through a famously scrappy, legendary production.</p>
+        <div class="visit">
+          <span class="label">Read more</span>
+          <p><a class="ext" href="https://en.wikipedia.org/wiki/The_Adventure_of_Sudsakorn" target="_blank" rel="noopener">Wikipedia ↗</a></p>
+          <p><a class="ext" href="https://www.awn.com/mag/issue2.1/articles/lent2.1.html" target="_blank" rel="noopener">Animation World Network ↗</a></p>
+        </div>
+      </div>
     </div>
   </div>
 

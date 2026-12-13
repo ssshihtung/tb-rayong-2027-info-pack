@@ -167,6 +167,8 @@ html,body{overflow-x:clip}
 .home-foot{margin-top:14px}
 .tl-only-head{display:none}
 body.tl-only .tl-only-head{display:flex}
+.tl-back{padding-top:36px}
+body.tl-only .tl-back+.sec-head{padding-top:28px}
 body.tl-only .tl-hide{display:none!important}
 .home-foot .upd-card{grid-column:span 2}
 .now-card{display:flex;flex-direction:column;align-items:flex-start}
@@ -1251,6 +1253,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 <!-- ============ GUIDELINES ============ -->
 <section class="page" id="p-guidelines">
   <!-- shown while Guidelines is hidden and only the timeline is open (from "See full timeline" on Home) -->
+  <div class="tl-only-head tl-back"><button class="btn btn-ghost" data-go="home">← Back to Home</button></div>
   <div class="sec-head tl-only-head">
     <div><div class="kicker">Project period</div><h2>Project timeline</h2></div>
     <p>From artist site visits in December 2026 to the opening in December 2027 and the close in April 2028.</p>

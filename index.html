@@ -191,6 +191,13 @@ body.tl-only .tl-hide{display:none!important}
 .now-card .btn{margin-top:auto}
 .now-card #nowSub{margin-bottom:20px!important}
 @media (max-width:860px){.home-foot{grid-template-columns:1fr}.home-foot .upd-card{grid-column:auto}}
+/* tablet: one shared two-column grid, so Right now fills the empty slot beside the third section card */
+@media (min-width:621px) and (max-width:860px){
+ .home-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ .home-cards>.grid{display:contents}
+ .home-cards .now-card{grid-row:span 3}
+ .home-cards .home-foot .upd-card{grid-column:1/-1}
+}
 .upd-list{list-style:none;margin:6px 0 0;padding:0}
 /* expanded: the latest rounds in a scrolling box, so the card never grows too tall */
 .upd-list.open{max-height:420px;overflow-y:auto;overscroll-behavior:contain;padding-right:10px;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent;border-bottom:1px solid var(--line)}
@@ -826,6 +833,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
     </div>
   </div>
 
+  <div class="home-cards">
   <div class="grid g3">
     <button class="card card-link" data-go="biennale">
       <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
@@ -862,6 +870,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
       <ol class="upd-list" id="updList"></ol>
       <button class="upd-more" id="updMore" hidden aria-expanded="false"></button>
     </div>
+  </div>
   </div>
 </section>
 

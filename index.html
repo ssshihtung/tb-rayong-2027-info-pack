@@ -184,14 +184,20 @@ body.tl-only .tl-hide{display:none!important}
 .upd-list{list-style:none;margin:6px 0 0;padding:0}
 /* expanded: the latest rounds in a scrolling box, so the card never grows too tall */
 .upd-list.open{max-height:420px;overflow-y:auto;overscroll-behavior:contain;padding-right:10px;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent;border-bottom:1px solid var(--line)}
-.upd-entry{display:grid;grid-template-columns:96px 1fr;gap:18px;padding:16px 0;border-top:1px solid var(--line)}
+.upd-entry{display:grid;grid-template-columns:96px 1fr auto;gap:18px;padding:16px 0;border-top:1px solid var(--line)}
 .upd-entry:first-child{border-top:0;padding-top:8px}
 .upd-date{font-family:var(--head);font-size:14px;color:var(--text);line-height:1.5}
+.upd-ver{line-height:21px;font-family:var(--body,inherit);font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
 .upd-date small{display:block;font-family:var(--body,inherit);font-size:12px;color:var(--faint)}
 .upd-items{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .upd-items li{font-size:14.5px;line-height:1.55;color:var(--muted);display:flex;gap:10px;align-items:baseline}
 .upd-tag{flex:none;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;padding:2px 0;border-radius:999px;background:color-mix(in srgb,var(--text) 10%,transparent);color:var(--muted);width:68px;text-align:center}
 .upd-tag.new{background:color-mix(in srgb,var(--accent) 24%,transparent);color:var(--text)}
+.upd-tag.update{background:color-mix(in srgb,#7aa2f7 26%,transparent);color:var(--text)}
+.upd-tag.fix{background:color-mix(in srgb,var(--danger) 24%,transparent);color:var(--text)}
+.upd-items li>span:last-child{flex:1;min-width:0}
+/* paragraphs: justified on wider screens; left-aligned on phones, where narrow columns would open wide gaps */
+@media (min-width:721px){main p:not(.lead),.upd-items li>span:last-child{text-align:justify;-webkit-hyphens:manual;hyphens:manual}}
 .upd-items a{color:var(--text);text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px;cursor:pointer}
 .upd-items a:hover{text-decoration-color:currentColor}
 /* people named in the log wear their Meet the Team colour: Baan Noorg yellow, Tyuki green */
@@ -199,7 +205,7 @@ body.tl-only .tl-hide{display:none!important}
 .who.bn{--c:#e9c46a}.who.ti{--c:#9fd36b}
 .upd-more{margin-top:2px;background:none;border:0;padding:6px 0 0;font:inherit;font-size:13.5px;color:var(--muted);cursor:pointer}
 .upd-more:hover{color:var(--text)}
-@media (max-width:620px){.upd-entry{grid-template-columns:1fr;gap:8px}.upd-date small{display:inline;margin-left:8px}}
+@media (max-width:620px){.upd-entry{grid-template-columns:1fr auto;gap:8px}.upd-date{grid-area:1/1}.upd-ver{grid-area:1/2}.upd-items{grid-area:2/1/3/-1}.upd-date small{display:inline;margin-left:8px}}
 .card-link .art{position:absolute;right:-30px;bottom:-30px;opacity:.5;pointer-events:none}
 
 /* section head */
@@ -1607,6 +1613,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
     <div>
       <a class="logo" href="#home" data-go="home" style="display:flex"><span class="logo-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"><path d="M3 9c3-3 6 3 9 0s6 3 9 0"/><path d="M3 15c3-3 6 3 9 0s6 3 9 0" stroke="currentColor"/></svg></span><span style="display:inline">TB Rayong 2027</span></a>
       <p>Sin-Samudr, Turning Currents · สิน-สมุทร กระแส<br>Organised by OCAC, Ministry of Culture Thailand.</p>
+      <p class="foot-ver" id="siteVer"></p>
     </div>
     <div><h5>Biennale</h5><button class="fl" data-go="biennale" data-sub="b-concept">Rayong 2027</button><button class="fl" data-go="biennale" data-sub="b-who">Meet the Team</button><button class="fl" data-go="biennale" data-sub="b-ocac">About OCAC</button></div>
     <div data-hide><h5>For artists</h5><button class="fl" data-go="guidelines" data-sub="g-part">Participation</button><button class="fl" data-go="guidelines" data-sub="g-time">Timeline</button><button class="fl" data-go="guidelines" data-sub="g-budget">Budget</button></div>
@@ -2025,12 +2032,21 @@ function sayThai(th,el){
  /* if nothing starts, tell the user rather than failing silently */
  setTimeout(()=>{if(sayU===u&&!ss.speaking&&!ss.pending&&sayEl&&sayEl.classList.contains('speaking')){done();toast('No sound? Check the volume — on iPhone, also turn off Silent mode')}},2500)}
 /* ---------- site updates log (home) ----------
-   One entry per date, newest first. Written together with the site owner when they ask for an update summary,
+   One entry per date, newest first. v: version MAJOR.MINOR.PATCH - major for a relaunch or a big new section, minor for new content, patch for fixes only.
+   Written together with the site owner when they ask for an update summary,
    not for every small change. tag: new | update | fix. Optional link: go (page) + sub (section).
    People: <span class="who bn">Name</span> for Baan Noorg members (yellow), <span class="who ti">Tyuki</span> (green), as in Meet the Team.
 */
 const UPDATES=[
- {d:'2026-12-10',items:[
+ {d:'2026-12-17',v:'1.1.0',items:[
+  {tag:'new',t:'Rayong › Phra Aphai Mani: <i>The Adventure of Sudsakorn</i> (1979), Thailand’s only hand-drawn animated feature — watch it right on the page',go:'rayong',sub:'r-aphai'},
+  {tag:'new',t:'Where to eat: 34 new recommendations, plus new Seafood, Noodles and Vegetarian filters',go:'arriving',sub:'a-eat'},
+  {tag:'new',t:'What to bring back: local products and crafts worth taking home',go:'arriving',sub:'a-eat'},
+  {tag:'new',t:'Essentials: money exchange, SIM cards, apps to install and places to stay',go:'arriving',sub:'a-info'},
+  {tag:'new',t:'New photos: header images for Practical Info and Thai Phrases, and Nang Yai shadow puppets in Cultural Heritage'},
+  {tag:'update',t:'The “Arriving” section is now “Practical Info”, reorganised into five tabs: Essentials, Transport, Food &amp; Souvenirs, Biennale Facilities and Emergency',go:'arriving'},
+  {tag:'fix',t:'The browser’s Back button now returns to the previous page within the site, instead of leaving it'}]},
+ {d:'2026-12-10',v:'1.0.0',items:[
   {tag:'new',t:'Thai Phrases: <i>khrap</i> mode now uses a male voice, <i>kha</i> a female voice',go:'phrases'},
   {tag:'new',t:'Geography: photos added to the district map',go:'rayong',sub:'r-geo'},
   {tag:'new',t:'About Rayong: photos added across the sections — more to come, in collaboration with <span class="who bn">Ploy</span>, <span class="who bn">Neoy</span> and the Rayong team',go:'rayong'},
@@ -2046,9 +2062,10 @@ const UPDATES=[
  /* how much shows before "Show more": whole dates, newest first, up to MAXD dates and MAXI lines; the newest date always shows, cut at MAXI lines */
  /* only the latest KEEP rounds are shown at all; older ones stay in the code but off the page */
  const LOG=UPDATES.slice(0,KEEP);
+ const sv=document.getElementById('siteVer');if(sv&&UPDATES[0].v)sv.textContent='Version '+UPDATES[0].v;
  let budget=MAXI,shownD=0;const vis=LOG.map((u,i)=>{if(i===0){shownD=1;const n=Math.min(u.items.length,MAXI);budget-=n;return n}if(shownD<MAXD&&u.items.length<=budget){shownD++;budget-=u.items.length;return u.items.length}budget=0;return 0});
  const hiddenN=LOG.reduce((a,u,i)=>a+u.items.length-vis[i],0);
- list.innerHTML=LOG.map((u,i)=>`<li class="upd-entry"${vis[i]?'':' hidden'}><div class="upd-date"><time datetime="${u.d}">${fmt(u.d)}</time><small>${rel(u.d)}</small></div><ul class="upd-items">${u.items.map((x,j)=>`<li${j>=vis[i]?' hidden data-more':''}><span class="upd-tag ${x.tag}">${TAG[x.tag]||x.tag}</span><span>${x.go?`<a data-go="${x.go}"${x.sub?` data-sub="${x.sub}"`:''}>${x.t}</a>`:x.t}</span></li>`).join('')}</ul></li>`).join('');
+ list.innerHTML=LOG.map((u,i)=>`<li class="upd-entry"${vis[i]?'':' hidden'}><div class="upd-date"><time datetime="${u.d}">${fmt(u.d)}</time><small>${rel(u.d)}</small></div><ul class="upd-items">${u.items.map((x,j)=>`<li${j>=vis[i]?' hidden data-more':''}><span class="upd-tag ${x.tag}">${TAG[x.tag]||x.tag}</span><span>${x.go?`<a data-go="${x.go}"${x.sub?` data-sub="${x.sub}"`:''}>${x.t}</a>`:x.t}</span></li>`).join('')}</ul>${u.v?`<span class="upd-ver">v${u.v}</span>`:''}</li>`).join('');
  const more=document.getElementById('updMore');
  if(hiddenN>0){more.hidden=false;const lab=o=>more.textContent=o?'Show fewer':'Show all updates';lab(false);
   more.addEventListener('click',()=>{const o=more.getAttribute('aria-expanded')!=='true';more.setAttribute('aria-expanded',o);lab(o);list.classList.toggle('open',o);list.scrollTop=0;

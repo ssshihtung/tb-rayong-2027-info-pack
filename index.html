@@ -1986,7 +1986,7 @@ const PH={
 };
 /* category faces: a bright top fading into a saturated, deeper bottom
    where the white text sits (each end colour holds ≥4.5:1 against white) */
-const PHTINT={greet:['#8fe8b4','#0b7a55'],food:['#ffe066','#a65c00'],go:['#8ccfff','#1d5fc0'],shop:['#ffa8d8','#a32f7c'],research:['#7ee8e0','#0b6f78'],words:['#ffb199','#bf3426']};
+const PHTINT={greet:['#ffb199','#bf3426'],food:['#ffe066','#a65c00'],go:['#8ccfff','#1d5fc0'],shop:['#ffa8d8','#a32f7c'],research:['#7ee8e0','#0b6f78'],words:['#8fe8b4','#0b7a55']};
 const tintCss=k=>`--tint:${PHTINT[k][0]};--tint-2:${PHTINT[k][1]}`;
 let deck=null; /* the flashcard deck, built further down */
 const phState={cat:'all',q:'',pol:store.get('tbr-pol')||'both',view:store.get('tbr-phview')==='cards'?'cards':'grid'};

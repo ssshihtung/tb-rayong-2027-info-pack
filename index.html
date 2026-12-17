@@ -238,6 +238,10 @@ body.tl-only .tl-hide{display:none!important}
 .chip.acc{color:var(--accent);border-color:rgba(127,209,199,.3);background:rgba(127,209,199,.08)}
 .chip.warm{color:var(--accent-2);border-color:rgba(233,196,106,.3);background:rgba(233,196,106,.08)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
+a.chip{text-decoration:none;color:var(--text);font-size:13px;padding:5px 12px;transition:background .15s}
+a.chip:hover{background:var(--line)}
+.app-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.app-links .btn{font-size:13px;padding:7px 14px}
 .ext{display:inline-flex;align-items:center;gap:6px;color:var(--accent);text-decoration:none;font-size:14px}
 #distInfo{display:flex;flex-direction:column}
 .d-photo{position:relative;flex:1;min-height:220px;margin:22px -26px -26px;border-radius:0;overflow:hidden;background:var(--surface-2,rgba(127,127,127,.12))}
@@ -1358,14 +1362,37 @@ footer{border-top:1px solid var(--line);margin-top:40px}
     <p>Welcome to Rayong! Support for artists throughout their time in the province — from site visits and research to residencies, production, installation and exhibition.</p>
   </div>
   <div class="seg-wrap"><div class="seg" role="tablist" data-group="a">
+    <button data-sub="a-info">Useful Information</button>
     <button data-sub="a-pack">Packing &amp; Food</button>
     <button data-sub="a-help">Emergency &amp; Contacts</button>
     <button data-sub="a-trans">Getting here</button>
     <button data-sub="a-around">Getting around</button>
-    <button data-sub="a-info">Useful Information</button>
     <button data-sub="a-eat">Eat · Drink · Shop</button>
     <button data-sub="a-fac">Biennale Facilities</button>
   </div></div>
+
+  <div class="sub" id="a-info">
+    <div class="grid g2">
+      <div class="card">
+        <span class="label">Currency / Money exchange</span>
+        <h3>Thai Baht (THB)</h3>
+        <p>The official currency of Thailand is the Thai Baht (THB). Foreign currency can be exchanged at banks and authorised exchange counters at major international airports, and at shopping malls in Rayong.</p>
+        <p>ATMs are widely available throughout Thailand. International debit and credit cards, including Visa and Mastercard, can generally be used to withdraw Thai Baht. Fees may apply.</p>
+      </div>
+      <div class="card">
+        <span class="label">Telecom</span>
+        <h3>SIM cards &amp; eSIMs</h3>
+        <p>Thailand's main mobile network operators are AIS and True Corporation (including dtac). Visitors can purchase physical SIM cards or eSIMs at Suvarnabhumi Airport, official operator shops, and selected convenience stores.</p>
+        <div class="chips"><span class="chip">AIS</span><span class="chip">True</span><span class="chip">dtac</span></div>
+      </div>
+    </div>
+    <h3 style="font-size:20px;margin:34px 0 14px">Lifestyle apps</h3>
+    <div class="grid g2">
+      <div class="card tight"><h3>Grab</h3><p>Southeast Asia's everyday super-app. Book a car or motorbike taxi, order food and groceries, or send a parcel — all in one place, with the fare shown upfront and payment by card or cash. Widely used in Rayong and the easiest way to get around without speaking Thai.</p><div class="chips"><span class="chip">GrabCar</span><span class="chip">GrabBike</span><span class="chip">GrabFood</span><span class="chip">GrabMart</span><span class="chip">GrabExpress</span></div><div class="app-links"><a class="btn btn-ghost" href="https://apps.apple.com/th/app/grab-food-delivery-taxi-ride/id647268330" target="_blank" rel="noopener">App Store ↗</a><a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.grabtaxi.passenger" target="_blank" rel="noopener">Google Play ↗</a></div></div>
+      <div class="card tight"><h3>Bolt</h3><p>Ride-hailing across Thailand, including Rayong. Choose a car or motorbike in several price tiers, see the fare before you ride, and pay by card or cash. Worth installing alongside Grab to compare prices, or as a backup when rides are scarce.</p><div class="app-links"><a class="btn btn-ghost" href="https://apps.apple.com/th/app/bolt-request-a-ride/id675033630" target="_blank" rel="noopener">App Store ↗</a><a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=ee.mtakso.client" target="_blank" rel="noopener">Google Play ↗</a></div></div>
+      <div class="card tight" style="grid-column:1/-1"><h3>Accommodation &amp; travel</h3><p>Opens each site with stays in Rayong.</p><div class="chips"><a class="chip" href="https://www.agoda.com/city/rayong-th.html" target="_blank" rel="noopener">Agoda ↗</a><a class="chip" href="https://www.trip.com/global-search/searchlist/search?keyword=Rayong" target="_blank" rel="noopener">Trip.com ↗</a><a class="chip" href="https://www.traveloka.com/en-th/hotel/thailand/region/rayong-10000117" target="_blank" rel="noopener">Traveloka ↗</a><a class="chip" href="https://www.booking.com/searchresults.html?ss=Rayong" target="_blank" rel="noopener">Booking.com ↗</a></div></div>
+    </div>
+  </div>
 
   <div class="sub" id="a-pack">
     <div class="grid g2">
@@ -1475,30 +1502,6 @@ footer{border-top:1px solid var(--line);margin-top:40px}
         <ul class="ticks" style="font-size:14px"><li>Ask the local coordinator which taxi or ride-hailing services are reliable in your area.</li><li>Confirm the destination and fare before departing in an unmetered taxi.</li><li>Save your destination in Thai and share journey details with your host.</li></ul>
         <div class="rows" style="margin-top:8px"><div class="r"><span class="n">Rayong Taxi Service</span><a href="tel:+66629292896">+66 62 929 2896</a></div><div class="r"><span class="n">Taxi Rayong</span><a href="tel:+66945542221">+66 94 554 2221</a></div></div>
       </div>
-    </div>
-  </div>
-
-  <div class="sub" id="a-info">
-    <div class="grid g2">
-      <div class="card">
-        <span class="label">Currency / Money exchange</span>
-        <h3>Thai Baht (THB)</h3>
-        <p>The official currency of Thailand is the Thai Baht (THB). Foreign currency can be exchanged at banks and authorised exchange counters at major international airports, and at shopping malls in Rayong.</p>
-        <p>ATMs are widely available throughout Thailand. International debit and credit cards, including Visa and Mastercard, can generally be used to withdraw Thai Baht. Fees may apply.</p>
-      </div>
-      <div class="card">
-        <span class="label">Telecom</span>
-        <h3>SIM cards &amp; eSIMs</h3>
-        <p>Thailand's main mobile network operators are AIS and True Corporation (including dtac). Visitors can purchase physical SIM cards or eSIMs at Suvarnabhumi Airport, official operator shops, and selected convenience stores.</p>
-        <div class="chips"><span class="chip">AIS</span><span class="chip">True</span><span class="chip">dtac</span></div>
-      </div>
-    </div>
-    <h3 style="font-size:20px;margin:34px 0 14px">Lifestyle apps</h3>
-    <div class="grid g3">
-      <div class="card tight"><h3>Grab</h3><p>All-in-one for transport, delivery and more.</p><div class="chips"><span class="chip">GrabCar</span><span class="chip">GrabBike</span><span class="chip">GrabFood</span><span class="chip">GrabMart</span><span class="chip">GrabExpress</span></div></div>
-      <div class="card tight"><h3>Bolt</h3><p>Ride-hailing across Thailand, including Rayong, with diverse vehicle options.</p></div>
-      <div class="card tight"><h3>Google Maps</h3><p>Search your destination and tap Directions for routes and real-time estimates.</p></div>
-      <div class="card tight" style="grid-column:1/-1"><h3>Accommodation &amp; travel</h3><div class="chips"><span class="chip">Agoda</span><span class="chip">Trip.com</span><span class="chip">Traveloka</span><span class="chip">Booking.com</span></div></div>
     </div>
   </div>
 

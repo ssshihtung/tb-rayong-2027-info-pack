@@ -673,9 +673,9 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 */
 .cnt,.now-w,.dsw{display:none}
 [data-design="currents"]{--serif:"Newsreader","Noto Serif Thai",Georgia,serif;--on-sec:#0b0d0d}
-/* PALETTE "COAST" (data-palette="coast") - 3 surfaces: a faint sea tint in dark mode, warm paper in light mode */
+/* PALETTE "COAST" (data-palette="coast") - 3 surfaces: a faint sea tint in dark mode; light mode keeps the original white */
 :root[data-design="currents"][data-palette="coast"]:not([data-mode="light"]){--bg:#0b0d0d;--surface:#121615;--surface-2:#1a1f1e;--surface-3:#232928;--nav-bg:rgba(11,13,13,.8)}
-:root[data-design="currents"][data-palette="coast"][data-mode="light"]{--bg:#f4efe6;--surface:#fffcf6;--surface-2:#efe8dc;--surface-3:#e4dbcc;--banner-bg:#ebe3d5;--nav-bg:rgba(244,239,230,.82);--line:rgba(60,40,10,.1);--line-2:rgba(60,40,10,.17);--on-sec:#fff}
+:root[data-design="currents"][data-palette="coast"][data-mode="light"]{--on-sec:#fff}
 /* 2 section hues: mangrove green, laterite ochre, sea blue, sunset coral */
 [data-design="currents"] #p-home{--sec:var(--accent)}
 [data-design="currents"][data-palette="coast"] #p-biennale,[data-design="currents"][data-palette="coast"] .card-link[data-go="biennale"]{--sec:#9fd08a}

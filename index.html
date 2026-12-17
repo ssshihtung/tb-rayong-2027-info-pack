@@ -678,15 +678,15 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 :root[data-design="currents"][data-palette="coast"][data-mode="light"]{--on-sec:#fff}
 /* 2 section hues: mangrove green, laterite ochre, sea blue, sunset coral */
 [data-design="currents"] #p-home{--sec:var(--accent)}
-[data-design="currents"][data-palette="coast"] #p-biennale,[data-design="currents"][data-palette="coast"] .card-link[data-go="biennale"]{--sec:#9fd08a}
-[data-design="currents"][data-palette="coast"] #p-rayong,[data-design="currents"][data-palette="coast"] .card-link[data-go="rayong"]{--sec:#e8b469}
-[data-design="currents"][data-palette="coast"] #p-arriving,[data-design="currents"][data-palette="coast"] .card-link[data-go="arriving"]{--sec:#86b9ec}
-[data-design="currents"][data-palette="coast"] #p-phrases,[data-design="currents"][data-palette="coast"] .card-link[data-go="phrases"]{--sec:#f2a08c}
+[data-design="currents"][data-palette="coast"] #p-biennale,[data-design="currents"][data-palette="coast"] .card-link[data-go="biennale"]{--sec:#f2a08c}
+[data-design="currents"][data-palette="coast"] #p-rayong,[data-design="currents"][data-palette="coast"] .card-link[data-go="rayong"]{--sec:#86b9ec}
+[data-design="currents"][data-palette="coast"] #p-arriving,[data-design="currents"][data-palette="coast"] .card-link[data-go="arriving"]{--sec:#e8b469}
+[data-design="currents"][data-palette="coast"] #p-phrases,[data-design="currents"][data-palette="coast"] .card-link[data-go="phrases"]{--sec:#9fd08a}
 [data-design="currents"][data-palette="coast"] #p-guidelines,[data-design="currents"][data-palette="coast"] .card-link[data-go="guidelines"]{--sec:#c3a8f0}
-:root[data-design="currents"][data-palette="coast"][data-mode="light"] #p-biennale,:root[data-design="currents"][data-palette="coast"][data-mode="light"] .card-link[data-go="biennale"]{--sec:#3d7a35}
-:root[data-design="currents"][data-palette="coast"][data-mode="light"] #p-rayong,:root[data-design="currents"][data-palette="coast"][data-mode="light"] .card-link[data-go="rayong"]{--sec:#985f10}
-:root[data-design="currents"][data-palette="coast"][data-mode="light"] #p-arriving,:root[data-design="currents"][data-palette="coast"][data-mode="light"] .card-link[data-go="arriving"]{--sec:#2a68a8}
-:root[data-design="currents"][data-palette="coast"][data-mode="light"] #p-phrases,:root[data-design="currents"][data-palette="coast"][data-mode="light"] .card-link[data-go="phrases"]{--sec:#b24f37}
+:root[data-design="currents"][data-palette="coast"][data-mode="light"] #p-biennale,:root[data-design="currents"][data-palette="coast"][data-mode="light"] .card-link[data-go="biennale"]{--sec:#b24f37}
+:root[data-design="currents"][data-palette="coast"][data-mode="light"] #p-rayong,:root[data-design="currents"][data-palette="coast"][data-mode="light"] .card-link[data-go="rayong"]{--sec:#2a68a8}
+:root[data-design="currents"][data-palette="coast"][data-mode="light"] #p-arriving,:root[data-design="currents"][data-palette="coast"][data-mode="light"] .card-link[data-go="arriving"]{--sec:#985f10}
+:root[data-design="currents"][data-palette="coast"][data-mode="light"] #p-phrases,:root[data-design="currents"][data-palette="coast"][data-mode="light"] .card-link[data-go="phrases"]{--sec:#3d7a35}
 :root[data-design="currents"][data-palette="coast"][data-mode="light"] #p-guidelines,:root[data-design="currents"][data-palette="coast"][data-mode="light"] .card-link[data-go="guidelines"]{--sec:#6a4fb5}
 [data-design="currents"] .page .sec-head .kicker,[data-design="currents"] .page>.sec-head.has-bg .kicker{color:var(--sec);font-weight:600;letter-spacing:.02em}
 [data-design="currents"] .page .seg button[aria-selected=true]{background:var(--sec);color:var(--on-sec)}
@@ -742,6 +742,35 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 [data-design="currents"] .em a{min-height:150px}
 [data-design="currents"] .em a .num{font-family:var(--serif);font-size:44px;font-weight:500;line-height:1;letter-spacing:-.02em}
 [data-design="currents"] .em a.red{background:color-mix(in srgb,var(--danger) 16%,var(--surface));border-color:color-mix(in srgb,var(--danger) 35%,transparent)}
+/* links and coloured text inside a page follow that page's colour: --accent is re-pointed to --sec
+   (home keeps the site accent; the site banner, logo and selection colour stay as they are) */
+[data-design="currents"] .page:not(#p-home){--accent:var(--sec)}
+[data-design="currents"] .page .chip.acc{color:var(--sec);border-color:color-mix(in srgb,var(--sec) 35%,transparent);background:color-mix(in srgb,var(--sec) 10%,transparent)}
+[data-design="currents"] .page .tl-item.now::before{box-shadow:0 0 0 5px color-mix(in srgb,var(--sec) 22%,transparent)}
+[data-design="currents"] .page:not(#p-home) .note{border-left-color:var(--sec)}
+[data-design="currents"] .page .ed.now{border-color:color-mix(in srgb,var(--sec) 45%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--sec) 12%,transparent),var(--surface) 60%)}
+/* checklists and progress bars take the section colour */
+[data-design="currents"] .page .check.done .box{background:var(--sec);border-color:var(--sec)}
+[data-design="currents"] .page .check.done .box::after{border-color:var(--on-sec)}
+[data-design="currents"] .page .check:hover .box{border-color:var(--sec)}
+[data-design="currents"] .page .progress i{background:var(--sec)}
+/* Thai phrase cards: full colour per category (tint = category colour, tint-2 = its deep shade) */
+[data-design="currents"] .ph,[data-design="currents"] .csw-card{--ph-bg:color-mix(in srgb,var(--tint) 78%,#fff);--ph-ink:#14171a;--ph-ink-2:rgba(20,23,26,.8);--ph-glow:var(--tint-2);--ph-ring:rgba(0,0,0,.06);--ph-btn:rgba(0,0,0,.08);--ph-btn-h:rgba(0,0,0,.15);--ph-btn-ink:rgba(0,0,0,.62)}
+[data-design="currents"][data-mode="light"] .ph,[data-design="currents"][data-mode="light"] .csw-card{--ph-bg:color-mix(in srgb,var(--tint) 58%,#fff)}
+/* card material (new design): a lacquered print. At rest: a soft top light, a hairline highlight on the top edge and a fine paper grain.
+   Under the pointer: a specular hotspot that follows it, and a broad glare band that slides across as the card tilts. */
+[data-design="currents"] .ph .tlt-sheen,[data-design="currents"] .csw-card .tlt-sheen{
+ --l:0;--px:50%;--py:0%;--sx:0;--sy:0;
+ background-image:
+  radial-gradient(55% 45% at var(--px) var(--py),rgba(255,255,255,calc(.5*var(--l))) 0%,rgba(255,255,255,calc(.18*var(--l))) 35%,rgba(255,255,255,0) 70%),
+  linear-gradient(115deg,rgba(255,255,255,0) 38%,rgba(255,255,255,calc(.07 + .2*var(--l))) 50%,rgba(255,255,255,0) 62%),
+  linear-gradient(180deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 38%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+ background-size:100% 100%,300% 300%,100% 100%,140px 140px;
+ background-position:0 0,calc(50% - var(--sx)*35%) calc(50% - var(--sy)*35%),0 0,0 0;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.06);
+ opacity:.9}
+[data-design="currents"] .ph .tc{box-shadow:0 14px 30px -12px color-mix(in srgb,var(--tint-2) 55%,transparent)}
 /* design picker: shown only after opening the site with ?design=... */
 .dsw{position:fixed;left:14px;bottom:14px;z-index:60;gap:2px;padding:4px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line-2);box-shadow:0 6px 24px rgba(0,0,0,.25);font-size:12.5px}
 .dsw.show{display:flex}
@@ -2019,10 +2048,12 @@ const tilt=(()=>{
     t.card.style.transform=(l<.001&&Math.abs(x)<.001&&Math.abs(y)<.001)?'':`translateZ(${-SINK*l}px) rotateX(${rx}deg) rotateY(${ry}deg)`;
     /* the shadow TIGHTENS: a thing pressed into a surface has less air
        under it. Growing it on hover is what a card that LIFTS would do. */
-    if(o.shadow)t.card.style.boxShadow=`0 ${mix(20,9,l)}px ${mix(44,24,l)}px -8px rgba(15,23,42,${mix(.22,.15,l)})`;
+    const cur=document.documentElement.dataset.design==='currents';
+    if(o.shadow)t.card.style.boxShadow=cur?`0 ${mix(16,8,l)}px ${mix(34,20,l)}px -12px color-mix(in srgb,var(--tint-2) ${mix(50,40,l).toFixed(0)}%,transparent)`:`0 ${mix(20,9,l)}px ${mix(44,24,l)}px -8px rgba(15,23,42,${mix(.22,.15,l)})`;
     /* the pointer as a PERCENTAGE, so the gradient lands in the same
        place whatever size the card is drawn at */
     const px=(x+1)/2*100, py=(y+1)/2*100, dark=SHADE/100*.55*l*(document.documentElement.dataset.mode==='light'?.4:1), rim=SHADE/100*.34*l;
+    if(cur){const st=t.sheen.style;st.backgroundImage='';st.setProperty('--px',px.toFixed(1)+'%');st.setProperty('--py',py.toFixed(1)+'%');st.setProperty('--l',l.toFixed(3));st.setProperty('--sx',x.toFixed(3));st.setProperty('--sy',y.toFixed(3));return}
     t.sheen.style.backgroundImage=l<.001?'':`radial-gradient(42% 34% at ${px}% ${py}%,rgba(9,14,28,${dark}) 0%,rgba(9,14,28,0) 100%),radial-gradient(52% 42% at ${100-px}% ${100-py}%,color-mix(in srgb,var(--ph-glow) ${(rim/.204*22).toFixed(1)}%,transparent) 0%,transparent 100%)`}
   /* Frames, not milliseconds: damping is RAISED to dt rather than
      multiplied by it, so a dropped frame decays the same energy as the

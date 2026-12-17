@@ -11,6 +11,16 @@
 <script>
 (function(){var t=null;try{t=localStorage.getItem('tbr-theme')}catch(e){}
 if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)})();
+/* DESIGN SWITCH - 'currents' = new design, 'classic' = previous design.
+   Change DESIGN_DEFAULT to switch the whole site. Preview either one with ?design=classic or ?design=currents (kept for that tab). */
+var DESIGN_DEFAULT='currents';
+/* PALETTE (colours of the 'currents' design): 'coast' or 'indigo'. Preview with ?palette=indigo */
+var PALETTE_DEFAULT='coast';
+(function(){var d=null;try{var m=location.search.match(/[?&]design=([a-z]+)/);if(m){d=m[1];sessionStorage.setItem('tbr-design',d)}else d=sessionStorage.getItem('tbr-design')}catch(e){}
+if(d!=='classic'&&d!=='currents')d=DESIGN_DEFAULT;
+var pl=null;try{var mp=location.search.match(/[?&]palette=([a-z]+)/);if(mp){pl=mp[1];sessionStorage.setItem('tbr-palette',pl)}else pl=sessionStorage.getItem('tbr-palette')}catch(e){}
+if(pl!=='coast'&&pl!=='indigo')pl=PALETTE_DEFAULT;document.documentElement.setAttribute('data-palette',pl);window.setDesign=function(x){document.documentElement.setAttribute('data-design',x);
+if(x==='currents'&&!document.getElementById('font-currents')){var l=document.createElement('link');l.id='font-currents';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Noto+Serif+Thai:wght@400;500;600&display=swap';document.head.appendChild(l)}};setDesign(d)})();
 </script>
 <style>
 :root{
@@ -197,7 +207,7 @@ body.tl-only .tl-hide{display:none!important}
 .upd-tag.fix{background:color-mix(in srgb,var(--danger) 24%,transparent);color:var(--text)}
 .upd-items li>span:last-child{flex:1;min-width:0}
 /* paragraphs: justified on wider screens; left-aligned on phones, where narrow columns would open wide gaps */
-@media (min-width:721px){main p:not(.lead),.upd-items li>span:last-child{text-align:justify;-webkit-hyphens:manual;hyphens:manual}}
+@media (min-width:721px){main p:not(.lead),.upd-items li>span:last-child{text-align:justify;-webkit-hyphens:manual;hyphens:manual}main .card-link p{text-align:left}}
 .upd-items a{color:var(--text);text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px;cursor:pointer}
 .upd-items a:hover{text-decoration-color:currentColor}
 /* people named in the log wear their Meet the Team colour: Baan Noorg yellow, Tyuki green */
@@ -654,6 +664,90 @@ footer{border-top:1px solid var(--line);margin-top:40px}
   .g-row,.g-head{grid-template-columns:130px 1fr}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ================= DESIGN "CURRENTS" =================
+   Everything in this block applies only when <html data-design="currents">.
+   With data-design="classic" the site looks exactly as before.
+   1 type: serif for display headings   2 colour: one coastal hue per section
+   3 warm paper in light mode           4 widget details (counts, countdown, progress dots)
+*/
+.cnt,.now-w,.dsw{display:none}
+[data-design="currents"]{--serif:"Newsreader","Noto Serif Thai",Georgia,serif;--on-sec:#0b0d0d}
+/* PALETTE "COAST" (data-palette="coast") - 3 surfaces: a faint sea tint in dark mode, warm paper in light mode */
+:root[data-design="currents"][data-palette="coast"]:not([data-mode="light"]){--bg:#0b0d0d;--surface:#121615;--surface-2:#1a1f1e;--surface-3:#232928;--nav-bg:rgba(11,13,13,.8)}
+:root[data-design="currents"][data-palette="coast"][data-mode="light"]{--bg:#f4efe6;--surface:#fffcf6;--surface-2:#efe8dc;--surface-3:#e4dbcc;--banner-bg:#ebe3d5;--nav-bg:rgba(244,239,230,.82);--line:rgba(60,40,10,.1);--line-2:rgba(60,40,10,.17);--on-sec:#fff}
+/* 2 section hues: mangrove green, laterite ochre, sea blue, sunset coral */
+[data-design="currents"] #p-home{--sec:var(--accent)}
+[data-design="currents"][data-palette="coast"] #p-biennale,[data-design="currents"][data-palette="coast"] .card-link[data-go="biennale"]{--sec:#9fd08a}
+[data-design="currents"][data-palette="coast"] #p-rayong,[data-design="currents"][data-palette="coast"] .card-link[data-go="rayong"]{--sec:#e8b469}
+[data-design="currents"][data-palette="coast"] #p-arriving,[data-design="currents"][data-palette="coast"] .card-link[data-go="arriving"]{--sec:#86b9ec}
+[data-design="currents"][data-palette="coast"] #p-phrases,[data-design="currents"][data-palette="coast"] .card-link[data-go="phrases"]{--sec:#f2a08c}
+[data-design="currents"][data-palette="coast"] #p-guidelines,[data-design="currents"][data-palette="coast"] .card-link[data-go="guidelines"]{--sec:#c3a8f0}
+:root[data-design="currents"][data-palette="coast"][data-mode="light"] #p-biennale,:root[data-design="currents"][data-palette="coast"][data-mode="light"] .card-link[data-go="biennale"]{--sec:#3d7a35}
+:root[data-design="currents"][data-palette="coast"][data-mode="light"] #p-rayong,:root[data-design="currents"][data-palette="coast"][data-mode="light"] .card-link[data-go="rayong"]{--sec:#985f10}
+:root[data-design="currents"][data-palette="coast"][data-mode="light"] #p-arriving,:root[data-design="currents"][data-palette="coast"][data-mode="light"] .card-link[data-go="arriving"]{--sec:#2a68a8}
+:root[data-design="currents"][data-palette="coast"][data-mode="light"] #p-phrases,:root[data-design="currents"][data-palette="coast"][data-mode="light"] .card-link[data-go="phrases"]{--sec:#b24f37}
+:root[data-design="currents"][data-palette="coast"][data-mode="light"] #p-guidelines,:root[data-design="currents"][data-palette="coast"][data-mode="light"] .card-link[data-go="guidelines"]{--sec:#6a4fb5}
+[data-design="currents"] .page .sec-head .kicker,[data-design="currents"] .page>.sec-head.has-bg .kicker{color:var(--sec);font-weight:600;letter-spacing:.02em}
+[data-design="currents"] .page .seg button[aria-selected=true]{background:var(--sec);color:var(--on-sec)}
+[data-design="currents"] .page .card>.label,[data-design="currents"] .page .card .label{color:color-mix(in srgb,var(--sec) 78%,var(--muted))}
+/* PALETTE "INDIGO" (data-palette="indigo") - Thai indigo dye, turmeric, hibiscus, mint; ink on paper in light mode.
+   Night-indigo surfaces instead of black; section cards on the home page become solid colour blocks. */
+:root[data-design="currents"][data-palette="indigo"]:not([data-mode="light"]){--bg:#0d1020;--surface:#151a30;--surface-2:#1c2240;--surface-3:#28305a;--line:rgba(180,190,255,.1);--line-2:rgba(180,190,255,.18);--line-3:rgba(180,190,255,.4);--text:#f4f1e8;--ink-2:rgba(244,241,232,.78);--muted:rgba(244,241,232,.66);--faint:rgba(244,241,232,.42);--accent:#f2c14e;--accent-2:#ff9bb3;--danger:#ff6b6b;--pill-bg:#f4f1e8;--pill-fg:#0d1020;--pill-hover:#ddd8cb;--banner-bg:#0a0c19;--nav-bg:rgba(13,16,32,.82);--dot:rgba(180,190,255,.1);--on-sec:#121530}
+:root[data-design="currents"][data-palette="indigo"][data-mode="light"]{--bg:#f6f1e7;--surface:#fffdf8;--surface-2:#efe7d8;--surface-3:#e2d7c2;--line:rgba(27,31,59,.1);--line-2:rgba(27,31,59,.18);--line-3:rgba(27,31,59,.4);--text:#1b1f3b;--ink-2:rgba(27,31,59,.78);--muted:rgba(27,31,59,.66);--faint:rgba(27,31,59,.46);--accent:#a8700a;--accent-2:#c2185b;--danger:#c62828;--pill-bg:#1b1f3b;--pill-fg:#fff;--pill-hover:#33395f;--banner-bg:#ece3d2;--nav-bg:rgba(246,241,231,.86);--dot:rgba(27,31,59,.1);--on-sec:#fff}
+[data-design="currents"][data-palette="indigo"] #p-biennale,[data-design="currents"][data-palette="indigo"] .card-link[data-go="biennale"]{--sec:#7ee0c3}
+[data-design="currents"][data-palette="indigo"] #p-rayong,[data-design="currents"][data-palette="indigo"] .card-link[data-go="rayong"]{--sec:#f2c14e}
+[data-design="currents"][data-palette="indigo"] #p-arriving,[data-design="currents"][data-palette="indigo"] .card-link[data-go="arriving"]{--sec:#9db7ff}
+[data-design="currents"][data-palette="indigo"] #p-phrases,[data-design="currents"][data-palette="indigo"] .card-link[data-go="phrases"]{--sec:#ff9bb3}
+[data-design="currents"][data-palette="indigo"] #p-guidelines,[data-design="currents"][data-palette="indigo"] .card-link[data-go="guidelines"]{--sec:#cdb0ff}
+:root[data-design="currents"][data-palette="indigo"][data-mode="light"] #p-biennale,:root[data-design="currents"][data-palette="indigo"][data-mode="light"] .card-link[data-go="biennale"]{--sec:#0f7a62}
+:root[data-design="currents"][data-palette="indigo"][data-mode="light"] #p-rayong,:root[data-design="currents"][data-palette="indigo"][data-mode="light"] .card-link[data-go="rayong"]{--sec:#a8700a}
+:root[data-design="currents"][data-palette="indigo"][data-mode="light"] #p-arriving,:root[data-design="currents"][data-palette="indigo"][data-mode="light"] .card-link[data-go="arriving"]{--sec:#2f4fc0}
+:root[data-design="currents"][data-palette="indigo"][data-mode="light"] #p-phrases,:root[data-design="currents"][data-palette="indigo"][data-mode="light"] .card-link[data-go="phrases"]{--sec:#c2185b}
+:root[data-design="currents"][data-palette="indigo"][data-mode="light"] #p-guidelines,:root[data-design="currents"][data-palette="indigo"][data-mode="light"] .card-link[data-go="guidelines"]{--sec:#6a3fc0}
+[data-design="currents"][data-palette="indigo"] ::selection{background:var(--accent);color:var(--on-sec)}
+/* 1 serif display type */
+[data-design="currents"] .hero h1,[data-design="currents"] .sec-head h2{font-family:var(--serif);font-weight:500;letter-spacing:-.015em}
+[data-design="currents"] .hero h1{font-size:clamp(40px,7vw,68px);line-height:1.02}
+[data-design="currents"] .sec-head h2{font-size:clamp(32px,5vw,50px);line-height:1.04}
+[data-design="currents"] .card h3,[data-design="currents"] .page h3{font-family:var(--serif);font-weight:500;letter-spacing:-.005em}
+[data-design="currents"] .card h3{font-size:21px}
+[data-design="currents"] .hero .thai{font-family:"Noto Serif Thai",var(--serif)}
+[data-design="currents"] .stat .n{font-family:var(--serif);font-weight:500;font-size:clamp(30px,4vw,40px)}
+/* home: section cards become colour blocks */
+[data-design="currents"] .card-link{background:color-mix(in srgb,var(--sec) 13%,var(--surface));border-color:color-mix(in srgb,var(--sec) 28%,transparent)}
+[data-design="currents"] .card-link:hover{border-color:var(--sec)}
+[data-design="currents"] .card-link .num{font-family:var(--serif);font-size:34px;line-height:1;color:var(--sec)}
+[data-design="currents"] .card-link h3{font-size:26px;margin-top:40px}
+[data-design="currents"] .card-link .arrow{background:var(--sec);color:var(--on-sec)}
+[data-design="currents"][data-palette="indigo"] .card-link{background:var(--sec);border-color:transparent;color:var(--on-sec)}
+[data-design="currents"][data-palette="indigo"] .card-link:hover{border-color:transparent;transform:translateY(-2px)}
+[data-design="currents"][data-palette="indigo"] .card-link .num,[data-design="currents"][data-palette="indigo"] .card-link h3{color:var(--on-sec)}
+[data-design="currents"][data-palette="indigo"] .card-link p{color:color-mix(in srgb,var(--on-sec) 76%,transparent)}
+[data-design="currents"][data-palette="indigo"] .card-link .arrow{background:var(--on-sec);color:var(--sec)}
+/* 4 widget details */
+[data-design="currents"] .toggle .cnt{display:inline-block;margin-left:6px;min-width:20px;padding:0 6px;border-radius:999px;font-size:11px;line-height:18px;text-align:center;background:color-mix(in srgb,currentColor 14%,transparent);font-variant-numeric:tabular-nums}
+[data-design="currents"] .now-w{display:block;margin:18px 0 22px}
+.now-w .big{font-family:var(--serif);font-size:48px;line-height:1;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.now-w .big small{font-family:var(--body);font-size:14px;color:var(--muted);letter-spacing:0;margin-left:6px}
+.now-w .what{font-size:13.5px;color:var(--muted);margin-top:6px}
+.now-w .dots{display:grid;grid-template-columns:repeat(17,1fr);gap:4px;margin-top:16px}
+.now-w .dots i{aspect-ratio:1;border-radius:50%;background:var(--surface-3)}
+.now-w .dots i.on{background:color-mix(in srgb,var(--accent) 55%,var(--surface-3))}
+.now-w .dots i.cur{background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent)}
+.now-w .dots i.open{outline:1.5px solid var(--accent-2);outline-offset:1px}
+.now-w .ends{display:flex;justify-content:space-between;font-size:11.5px;color:var(--faint);margin-top:6px}
+.now-w .legend{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);margin-top:4px}.now-w .legend i{width:8px;height:8px;border-radius:50%;outline:1.5px solid var(--accent-2);outline-offset:1px}
+[data-design="currents"] .now-card #nowSub{margin-bottom:0!important}
+[data-design="currents"] .em a{min-height:150px}
+[data-design="currents"] .em a .num{font-family:var(--serif);font-size:44px;font-weight:500;line-height:1;letter-spacing:-.02em}
+[data-design="currents"] .em a.red{background:color-mix(in srgb,var(--danger) 16%,var(--surface));border-color:color-mix(in srgb,var(--danger) 35%,transparent)}
+/* design picker: shown only after opening the site with ?design=... */
+.dsw{position:fixed;left:14px;bottom:14px;z-index:60;gap:2px;padding:4px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line-2);box-shadow:0 6px 24px rgba(0,0,0,.25);font-size:12.5px}
+.dsw.show{display:flex}
+.dsw button{border:0;background:none;border-radius:999px;padding:6px 12px;color:var(--muted)}
+.dsw button[aria-pressed=true]{background:var(--pill-bg);color:var(--pill-fg)}
+/* ================= end DESIGN "CURRENTS" ================= */
 </style>
 </head>
 <body>
@@ -731,6 +825,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
       <span class="label">Right now</span>
       <h3 id="nowTitle" style="margin:0">Artist site visits in Rayong</h3>
       <p id="nowSub" style="margin:4px 0 0">New commission &amp; AIR artists · Dec 2026 – Feb 2027</p>
+      <div class="now-w" id="nowW"></div>
       <button class="btn btn-ghost" data-go="guidelines" data-sub="g-time">See full timeline</button>
     </div>
     <div class="card upd-card">
@@ -1834,7 +1929,7 @@ const EAT=[
 ];
 const CATN={all:'All',cafe:'Cafés',food:'Restaurants',sea:'Seafood',noodle:'Noodles',veg:'Vegetarian',halal:'Halal',bar:'Bars'};
 const eat={cat:'all',dist:'all',q:''};
-$('#eatCat').innerHTML=Object.entries(CATN).map(([k,v])=>`<button data-v="${k}" aria-selected="${k==='all'}">${v}</button>`).join('');
+$('#eatCat').innerHTML=Object.entries(CATN).map(([k,v])=>`<button data-v="${k}" aria-selected="${k==='all'}">${v}<span class="cnt">${k==='all'?EAT.length:EAT.filter(e=>e[0].split(' ').includes(k)).length}</span></button>`).join('');
 $('#eatDist').innerHTML=['all','Mueang','Ban Chang','Klaeng'].map(k=>`<button data-v="${k}" aria-selected="${k==='all'}">${k==='all'?'All areas':k}</button>`).join('');
 function renderEat(){const q=eat.q.toLowerCase();
  const L=EAT.filter(e=>(eat.cat==='all'||e[0].split(' ').includes(eat.cat))&&(eat.dist==='all'||e[2]===eat.dist)&&(!q||(e[1]+' '+e[3]).toLowerCase().includes(q)));
@@ -2244,6 +2339,23 @@ document.addEventListener('keydown',e=>{
  if(e.key===' '||e.key==='Enter'){const c=document.activeElement;if(c&&c.classList.contains('check')){e.preventDefault();c.click()}}
 });
 
+/* ---------- design "currents": Right now widget + design picker ---------- */
+(function(){
+  const W=$('#nowW');if(W){
+    const ms=[['Final proposal due','2027-04-30'],['Opening','2027-12-01'],['Exhibition closes','2028-04-30']];
+    const nx=ms.find(m=>new Date(m[1]+'T23:59:59+07:00')>=TODAY);
+    const days=nx?Math.ceil((new Date(nx[1]+'T00:00:00+07:00')-TODAY)/864e5):0;
+    const cur=(TODAY.getFullYear()-2026)*12+TODAY.getMonth()-11;
+    const dots=Array.from({length:17},(_,i)=>`<i class="${i<cur?'on':i===cur?'cur':''}${i===12?' open':''}" title="${new Date(2026,11+i,1).toLocaleString('en',{month:'short',year:'numeric'})}"></i>`).join('');
+    W.innerHTML=nx?`<div class="big">${days}<small>days</small></div><div class="what">until ${nx[0].toLowerCase()} · ${new Date(nx[1]).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</div><div class="dots" aria-hidden="true">${dots}</div><div class="ends"><span>Dec 2026</span><span>Apr 2028</span></div><div class="legend"><i></i>Opening · Dec 2027</div>`:'';
+  }
+  let picked=null;try{picked=sessionStorage.getItem('tbr-design')}catch(e){}
+  if(picked){const b=document.createElement('div');b.className='dsw show';b.setAttribute('aria-label','Design');
+    const opts=[['classic','','Classic'],['currents','coast','Coast'],['currents','indigo','Indigo']];
+    const draw=()=>{const r=document.documentElement.dataset;b.innerHTML=opts.map(([d,p,n],i)=>`<button data-i="${i}" aria-pressed="${r.design===d&&(d==='classic'||r.palette===p)}">${n}</button>`).join('')};
+    b.addEventListener('click',e=>{const x=e.target.closest('[data-i]');if(!x)return;const [d,p]=opts[+x.dataset.i];setDesign(d);if(p)document.documentElement.dataset.palette=p;try{sessionStorage.setItem('tbr-design',d);if(p)sessionStorage.setItem('tbr-palette',p)}catch(e){}draw()});
+    draw();document.body.appendChild(b)}
+})();
 /* init */
 renderEat();renderPh();
 const [p0,s0]=location.hash.slice(1).split('/');go(p0||'home',s0,false);

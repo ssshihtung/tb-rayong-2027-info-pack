@@ -285,7 +285,7 @@ a.chip:hover{background:var(--line)}
 
 /* people */
 .person{display:flex;flex-direction:column;gap:12px}
-.avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-family:var(--head);font-weight:600;font-size:16px;color:#000}
+.avatar{width:48px;height:48px;flex:none;border-radius:50%;display:grid;place-items:center;font-family:var(--head);font-weight:600;font-size:16px;color:#000}
 .person .role{font-size:12.5px;color:var(--faint)}
 .more{background:none;border:0;padding:0;color:var(--accent);font-size:14px}
 .clamp{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
@@ -382,6 +382,13 @@ a.ed:hover .arrow{background:var(--pill-bg);color:var(--pill-fg)}
 .toggle::-webkit-scrollbar{display:none}
 .toggle button{white-space:nowrap;flex:none;border:0;background:none;padding:6px 14px;border-radius:999px;font-size:13.5px;color:var(--muted)}
 .toggle button[aria-selected=true]{background:var(--pill-bg);color:var(--pill-fg)}
+.sub-h{font-size:20px;margin:34px 0 14px}
+.sub-h.first{margin-top:0}
+.pack-card #packList{columns:2;column-gap:10px}
+.pack-card .check{break-inside:avoid;margin:0 0 6px!important}
+@media (max-width:720px){.pack-card #packList{columns:1}}
+.food-tabs{margin-bottom:18px}
+.diet .acc{align-self:start}
 ul.ticks{list-style:none;padding:0;margin:0}
 ul.ticks li{position:relative;padding:8px 0 8px 26px;border-top:1px solid var(--line);color:var(--ink-2)}
 ul.ticks li:first-child{border-top:0}
@@ -415,7 +422,7 @@ ul.ticks li::before{content:"";position:absolute;left:2px;top:15px;width:10px;he
 .rows .r a{color:var(--accent);text-decoration:none;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px}
 .rows .r .t{font-variant-numeric:tabular-nums;color:var(--muted);font-size:13.5px;white-space:nowrap}
 .contact{display:flex;gap:14px;align-items:center}
-.contact .avatar{width:54px;height:54px;font-size:18px}
+.contact .avatar{width:54px;height:54px;font-size:18px;flex:none}
 .contact .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .contact .acts a{font-size:13px;padding:6px 12px}
 
@@ -1365,13 +1372,11 @@ footer{border-top:1px solid var(--line);margin-top:40px}
     <p>Welcome to Rayong! Support for artists throughout their time in the province — from site visits and research to residencies, production, installation and exhibition.</p>
   </div>
   <div class="seg-wrap"><div class="seg" role="tablist" data-group="a">
-    <button data-sub="a-info">Useful Information</button>
-    <button data-sub="a-pack">Packing &amp; Food</button>
-    <button data-sub="a-trans">Getting here</button>
-    <button data-sub="a-around">Getting around</button>
-    <button data-sub="a-eat">Eat · Drink · Shop</button>
+    <button data-sub="a-info">Essentials</button>
+    <button data-sub="a-trans">Transport</button>
+    <button data-sub="a-eat">Food &amp; Souvenirs</button>
     <button data-sub="a-fac">Biennale Facilities</button>
-    <button data-sub="a-help">Emergency &amp; Contacts</button>
+    <button data-sub="a-help">Emergency</button>
   </div></div>
 
   <div class="sub" id="a-info">
@@ -1388,24 +1393,82 @@ footer{border-top:1px solid var(--line);margin-top:40px}
         <p>Thailand's main mobile network operators are AIS and True Corporation (including dtac). Visitors can purchase physical SIM cards or eSIMs at Suvarnabhumi Airport, official operator shops, and selected convenience stores.</p>
       </div>
     </div>
-    <h3 style="font-size:20px;margin:34px 0 14px">Lifestyle apps</h3>
+    <h3 class="sub-h">Apps to install</h3>
     <div class="grid g2">
       <div class="card tight"><h3>Grab</h3><p>Southeast Asia's everyday super-app. Book a car or motorbike taxi, order food and groceries, or send a parcel — all in one place, with the fare shown upfront and payment by card or cash. Widely used in Rayong and the easiest way to get around without speaking Thai.</p><div class="chips"><span class="chip">GrabCar</span><span class="chip">GrabBike</span><span class="chip">GrabFood</span><span class="chip">GrabMart</span><span class="chip">GrabExpress</span></div><div class="app-links"><a class="btn btn-ghost" href="https://apps.apple.com/th/app/grab-food-delivery-taxi-ride/id647268330" target="_blank" rel="noopener">App Store ↗</a><a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.grabtaxi.passenger" target="_blank" rel="noopener">Google Play ↗</a></div></div>
       <div class="card tight"><h3>Bolt</h3><p>Ride-hailing across Thailand, including Rayong. Choose a car or motorbike in several price tiers, see the fare before you ride, and pay by card or cash. Worth installing alongside Grab to compare prices, or as a backup when rides are scarce.</p><div class="app-links"><a class="btn btn-ghost" href="https://apps.apple.com/th/app/bolt-request-a-ride/id675033630" target="_blank" rel="noopener">App Store ↗</a><a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=ee.mtakso.client" target="_blank" rel="noopener">Google Play ↗</a></div></div>
       <div class="card tight" style="grid-column:1/-1"><h3>Accommodation &amp; travel</h3><p>Opens each site with stays in Rayong.</p><div class="chips"><a class="chip" href="https://www.agoda.com/city/rayong-th.html" target="_blank" rel="noopener">Agoda ↗</a><a class="chip" href="https://www.trip.com/global-search/searchlist/search?keyword=Rayong" target="_blank" rel="noopener">Trip.com ↗</a><a class="chip" href="https://www.traveloka.com/en-th/hotel/thailand/region/rayong-10000117" target="_blank" rel="noopener">Traveloka ↗</a><a class="chip" href="https://www.booking.com/searchresults.html?ss=Rayong" target="_blank" rel="noopener">Booking.com ↗</a></div></div>
     </div>
-  </div>
-
-  <div class="sub" id="a-pack">
-    <div class="grid g2">
-      <div class="card">
+    <h3 class="sub-h">Packing</h3>
+    <div class="card pack-card" style="margin-top:14px">
         <span class="label">Packing for Rayong</span>
         <h3>What to bring</h3>
         <p>Rayong is warm and humid throughout the year. Expect plenty of sunshine, occasional rain, air-conditioned indoor spaces and outdoor visits.</p>
         <div class="progress"><i id="packBar"></i></div>
         <div id="packList"></div>
       </div>
-      <div class="stack">
+  </div>
+
+  <div class="sub" id="a-trans">
+    <div class="toggle food-tabs" role="tablist" id="transToggle"><button aria-selected="true" data-v="here">Getting here</button><button aria-selected="false" data-v="around">Getting around</button></div>
+    <div class="food-panel" data-p="here">
+    <div class="grid g2">
+      <div class="card">
+        <span class="label">Bus &amp; Minivan</span>
+        <div class="route"><span>Suvarnabhumi (BKK)</span><span class="line"></span><span>Rayong</span></div>
+        <dl class="kv">
+          <dt>Operator</dt><dd>BH Rayong</dd>
+          <dt>Departs</dt><dd>Suvarnabhumi Airport, 2nd Floor, Gate 5</dd>
+          <dt>Fare</dt><dd>Check the operator's website for current fares</dd>
+        </dl>
+        <a class="btn btn-ghost" style="margin-top:16px;font-size:13px;padding:7px 14px" href="https://www.bh-rayong.com/en-us" target="_blank" rel="noopener">Book with BH Rayong ↗</a>
+      </div>
+      <div class="card">
+        <span class="label">Bus &amp; Minivan · from Bangkok</span>
+        <div class="rows">
+          <div class="r"><div><div class="n">Ekkamai Bus Terminal</div><div class="s">Every 30–60 min</div></div><span class="t">05:00 – 20:30</span></div>
+          <div class="r"><div><div class="n">Mo Chit 2 (Chatuchak)</div><div class="s">Minibuses &amp; vans, about hourly</div></div><span class="t">05:00 – 20:30</span></div>
+          <div class="r"><div><div class="n">Sai Tai Mai (Southern Terminal)</div><div class="s">Minivans</div></div><span class="t">06:00 – 18:00</span></div>
+        </div>
+        <p style="font-size:13.5px;margin-top:12px">Recommended: <b style="color:var(--text)">Rayong Tour</b> — from all three terminals, approx. THB 154–220.</p>
+        <a class="ext" href="https://www.busx.com/en-us/provider/rayongtour" target="_blank" rel="noopener">Rayong Tour on BusX ↗</a>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <span class="label">Train · Bangkok → Ban Phlu Ta Luang (Chonburi), then road to Rayong</span>
+      <div class="toggle train-tabs" role="tablist" id="trainToggle"><button aria-selected="true" data-v="wk">Mon – Fri</button><button aria-selected="false" data-v="we">Sat – Sun</button></div>
+      <div id="trainInfo"></div>
+      <a class="ext" style="margin-top:12px" href="https://www.dticket.railway.co.th" target="_blank" rel="noopener">State Railway of Thailand ↗</a>
+    </div>
+    </div>
+    <div class="food-panel" data-p="around" hidden>
+    <div class="grid g2">
+      <div class="card tight"><span class="label">Local</span><h3>Songthaews</h3><p>Shared pick-up trucks — Rayong's transit backbone, running frequent, colour-coded routes out of Rayong Bus Terminal 1 (Old Bus Terminal).</p></div>
+      <div class="card tight"><span class="label">Short trips</span><h3>Motorbike taxis</h3><p>Orange-vested riders fill short-distance gaps, found at almost every street corner and shopping mall in Mueang District.</p></div>
+      <div class="card tight"><span class="label">Private &amp; on-demand</span><h3>Grab &amp; Bolt, scooters &amp; cars</h3><p>Ride-hailing is reliable at any hour across Mueang District. Scooter and car rentals offer flexibility along the coastline — shops like <a class="ext" href="https://www.facebook.com/CatRiderRayongMotorbikeRental/" target="_blank" rel="noopener">Cat Rider Motorbike Rental</a> are near Terminal 2.</p><button class="btn btn-ghost" style="margin-top:14px;font-size:13px;padding:7px 14px" data-go="arriving" data-sub="a-info">Download links →</button></div>
+      <div class="card tight"><span class="label">Taxi</span><h3>Taxi tips</h3>
+        <ul class="ticks" style="font-size:14px"><li>Ask the local coordinator which taxi or ride-hailing services are reliable in your area.</li><li>Confirm the destination and fare before departing in an unmetered taxi.</li><li>Save your destination in Thai and share journey details with your host.</li></ul>
+        <div class="rows" style="margin-top:8px"><div class="r"><span class="n">Rayong Taxi Service</span><a href="tel:+66629292896">+66 62 929 2896</a></div><div class="r"><span class="n">Taxi Rayong</span><a href="tel:+66945542221">+66 94 554 2221</a></div></div>
+      </div>
+      <div class="card tight"><span class="label">Downtown</span><h3>Rayong Bus Terminal 1 <span style="color:var(--muted);font-weight:500">(Old)</span></h3><p>In the heart of downtown, ideal for short-distance travel and local transit. Songthaews and vans to <b style="color:var(--text)">Ban Phe Pier</b> (ferry to Koh Samet), around 30 THB.</p></div>
+      <div class="card tight"><span class="label">Inter-province · <a href="tel:038034125" style="color:var(--accent);text-decoration:none">038-034125</a></span><h3>Rayong Bus Terminal 2 <span style="color:var(--muted);font-weight:500">(New)</span></h3><p>Main hub for buses and vans to Bangkok (Ekkamai, Mochit), Pattaya, Chonburi and beyond. Buses to Bangkok approx. 01:00 – 21:00, from about 151–200 THB. White songthaews shuttle between the New and Old terminals.</p><a class="ext" href="https://www.busonlineticket.co.th/booking/rayong-to-bangkok-bus-tickets" target="_blank" rel="noopener">BusOnlineTicket ↗</a></div>
+    </div>
+  
+    </div>
+  </div>
+
+  <div class="sub" id="a-eat">
+    <div class="toggle food-tabs" role="tablist" id="foodToggle"><button aria-selected="true" data-v="eat">Where to eat</button><button aria-selected="false" data-v="diet">Dietary needs</button><button aria-selected="false" data-v="souv">What to bring back</button></div>
+    <div class="food-panel" data-p="eat">
+    <div class="filters">
+      <div class="toggle" role="tablist" id="eatCat"></div>
+      <div class="toggle" role="tablist" id="eatDist"></div>
+      <input class="input" id="eatQ" placeholder="Search name or cuisine…" style="flex:1;min-width:180px">
+    </div>
+    <div class="dir" id="eatList"></div>
+    </div>
+    <div class="food-panel" data-p="diet" hidden>
+      <div class="grid g2 diet">
         <div class="card tight">
           <span class="label">Food &amp; dietary requirements</span>
           <p>Rayong is a great place to explore Thai food, from fresh seafood and local favourites to tropical fruits and street food. Thai food can be quite spicy! If you prefer milder flavours, just let the restaurant know when ordering.</p>
@@ -1419,8 +1482,34 @@ footer{border-top:1px solid var(--line);margin-top:40px}
         </div>
       </div>
     </div>
+    <div class="food-panel" data-p="souv" hidden>
+    <div class="card">
+      <span class="label">What to bring back · Souvenirs</span>
+      <p style="font-size:14px;margin:2px 0 12px">Buying from local producers and community enterprises supports the people who keep these traditions alive.</p>
+      <div class="grid g3" style="margin-top:6px">
+        <div><h4 style="margin-bottom:4px">Sauces &amp; pastes</h4><p style="font-size:13.5px">Shrimp paste (<i>kapi</i>) and fish sauce (<i>nam pla</i>) — Rayong is famous for both.</p></div>
+        <div><h4 style="margin-bottom:4px">Seasonal fruit</h4><p style="font-size:13.5px">Durian, mangosteen and rambutan — fresh in season, or as chips and fruit preserves.</p></div>
+        <div><h4 style="margin-bottom:4px">Dried seafood</h4><p style="font-size:13.5px">Dried squid and dried shrimp.</p></div>
+        <div><h4 style="margin-bottom:4px">Snacks &amp; sweets</h4><p style="font-size:13.5px">Crispy durian chips, durian paste, <i>kalamae</i> (Thai coconut caramel) and <i>khao lam</i> (coconut sticky rice grilled in bamboo).</p></div>
+        <div><h4 style="margin-bottom:4px">Textiles &amp; crafts</h4><p style="font-size:13.5px">Traditional <i>Ta Kamuk</i> textiles and handmade <i>krajood</i> sedge crafts. <a class="ext" href="#rayong/r-heritage">About these crafts →</a></p></div>
+        <div><h4 style="margin-bottom:4px">Where to buy</h4><p style="font-size:13.5px">Community enterprises, cooperatives, village groups and learning centres often sell directly.</p></div>
+      </div>
+    </div>
+    </div>
   </div>
 
+  <div class="sub" id="a-fac">
+    <div class="grid g3">
+      <div class="card fac"><span class="label">Community Meeting Point</span><div class="ipa">/hiː/hub</div><div class="sub2">Workshops · meetings · training</div><p>A shared meeting point for the biennale’s education and community-engagement activities, creating opportunities for artists, residents, educators and collaborators to connect. Also proposed as a longer-term cultural space for the Rayong community.</p></div>
+      <div class="card fac"><span class="label">Artist Residency Base</span><div class="ipa">/hiː/home</div><div class="sub2">Longer research &amp; residency</div><p>A home base for artists undertaking longer research and residency periods, supporting closer connection with local communities — time to develop relationships, exchange knowledge and respond to place.</p></div>
+      <div class="card fac"><span class="label">Exhibition Tours</span><div class="ipa">Long Pi</div><div class="sub2">Journeys across Rayong</div><p>The proposed exhibition-tour programme, connecting audiences with artworks and sites across Rayong, in relation to the province’s landscapes, communities and everyday life.</p></div>
+    </div>
+    <div class="card tight" style="margin-top:14px;border-style:dashed">
+      <span class="label">Coming soon · name TBC</span>
+      <h3 style="margin:0">Exhibition Sustainability &amp; Legacy Care</h3>
+      <p style="margin-top:6px">Managing the sustainable pre-, during- and post-exhibition lifecycle of artworks, installations and production materials to maximise long-term value and utility for the Rayong community.</p>
+    </div>
+  </div>
   <div class="sub" id="a-help">
     <span class="label">Emergency numbers · tap to call</span>
     <div class="em">
@@ -1459,85 +1548,6 @@ footer{border-top:1px solid var(--line);margin-top:40px}
         <div class="rows" id="pharm"></div>
         <a class="ext" style="margin-top:10px" href="https://www.google.com/maps/search/pharmacy+in+Rayong+Thailand/" target="_blank" rel="noopener">Pharmacies on the map ↗</a>
       </div>
-    </div>
-  </div>
-
-  <div class="sub" id="a-trans">
-    <div class="grid g2">
-      <div class="card">
-        <span class="label">Bus &amp; Minivan</span>
-        <div class="route"><span>Suvarnabhumi (BKK)</span><span class="line"></span><span>Rayong</span></div>
-        <dl class="kv">
-          <dt>Operator</dt><dd>BH Rayong</dd>
-          <dt>Departs</dt><dd>Suvarnabhumi Airport, 2nd Floor, Gate 5</dd>
-          <dt>Fare</dt><dd>Check the operator's website for current fares</dd>
-        </dl>
-        <a class="btn btn-ghost" style="margin-top:16px;font-size:13px;padding:7px 14px" href="https://www.bh-rayong.com/en-us" target="_blank" rel="noopener">Book with BH Rayong ↗</a>
-      </div>
-      <div class="card">
-        <span class="label">Bus &amp; Minivan · from Bangkok</span>
-        <div class="rows">
-          <div class="r"><div><div class="n">Ekkamai Bus Terminal</div><div class="s">Every 30–60 min</div></div><span class="t">05:00 – 20:30</span></div>
-          <div class="r"><div><div class="n">Mo Chit 2 (Chatuchak)</div><div class="s">Minibuses &amp; vans, about hourly</div></div><span class="t">05:00 – 20:30</span></div>
-          <div class="r"><div><div class="n">Sai Tai Mai (Southern Terminal)</div><div class="s">Minivans</div></div><span class="t">06:00 – 18:00</span></div>
-        </div>
-        <p style="font-size:13.5px;margin-top:12px">Recommended: <b style="color:var(--text)">Rayong Tour</b> — from all three terminals, approx. THB 154–220.</p>
-        <a class="ext" href="https://www.busx.com/en-us/provider/rayongtour" target="_blank" rel="noopener">Rayong Tour on BusX ↗</a>
-      </div>
-    </div>
-    <div class="card" style="margin-top:14px">
-      <span class="label">Train · Bangkok → Ban Phlu Ta Luang (Chonburi), then road to Rayong</span>
-      <div class="toggle train-tabs" role="tablist" id="trainToggle"><button aria-selected="true" data-v="wk">Mon – Fri</button><button aria-selected="false" data-v="we">Sat – Sun</button></div>
-      <div id="trainInfo"></div>
-      <a class="ext" style="margin-top:12px" href="https://www.dticket.railway.co.th" target="_blank" rel="noopener">State Railway of Thailand ↗</a>
-    </div>
-  </div>
-
-  <div class="sub" id="a-around">
-    <div class="grid g2">
-      <div class="card tight"><span class="label">Local</span><h3>Songthaews</h3><p>Shared pick-up trucks — Rayong's transit backbone, running frequent, colour-coded routes out of Rayong Bus Terminal 1 (Old Bus Terminal).</p></div>
-      <div class="card tight"><span class="label">Short trips</span><h3>Motorbike taxis</h3><p>Orange-vested riders fill short-distance gaps, found at almost every street corner and shopping mall in Mueang District.</p></div>
-      <div class="card tight"><span class="label">Downtown</span><h3>Rayong Bus Terminal 1 <span style="color:var(--muted);font-weight:500">(Old)</span></h3><p>In the heart of downtown, ideal for short-distance travel and local transit. Songthaews and vans to <b style="color:var(--text)">Ban Phe Pier</b> (ferry to Koh Samet), around 30 THB.</p></div>
-      <div class="card tight"><span class="label">Inter-province · <a href="tel:038034125" style="color:var(--accent);text-decoration:none">038-034125</a></span><h3>Rayong Bus Terminal 2 <span style="color:var(--muted);font-weight:500">(New)</span></h3><p>Main hub for buses and vans to Bangkok (Ekkamai, Mochit), Pattaya, Chonburi and beyond. Buses to Bangkok approx. 01:00 – 21:00, from about 151–200 THB. White songthaews shuttle between the New and Old terminals.</p><a class="ext" href="https://www.busonlineticket.co.th/booking/rayong-to-bangkok-bus-tickets" target="_blank" rel="noopener">BusOnlineTicket ↗</a></div>
-      <div class="card tight"><span class="label">Private &amp; on-demand</span><h3>Grab &amp; Bolt, scooters &amp; cars</h3><p>Ride-hailing is reliable at any hour across Mueang District. Scooter and car rentals offer flexibility along the coastline — shops like <a class="ext" href="https://www.facebook.com/CatRiderRayongMotorbikeRental/" target="_blank" rel="noopener">Cat Rider Motorbike Rental</a> are near Terminal 2.</p><div class="app-links"><span class="app-name">Grab</span><a class="btn btn-ghost" href="https://apps.apple.com/th/app/grab-food-delivery-taxi-ride/id647268330" target="_blank" rel="noopener">App Store ↗</a><a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.grabtaxi.passenger" target="_blank" rel="noopener">Google Play ↗</a></div><div class="app-links"><span class="app-name">Bolt</span><a class="btn btn-ghost" href="https://apps.apple.com/th/app/bolt-request-a-ride/id675033630" target="_blank" rel="noopener">App Store ↗</a><a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=ee.mtakso.client" target="_blank" rel="noopener">Google Play ↗</a></div></div>
-      <div class="card tight"><span class="label">Taxi</span><h3>Taxi tips</h3>
-        <ul class="ticks" style="font-size:14px"><li>Ask the local coordinator which taxi or ride-hailing services are reliable in your area.</li><li>Confirm the destination and fare before departing in an unmetered taxi.</li><li>Save your destination in Thai and share journey details with your host.</li></ul>
-        <div class="rows" style="margin-top:8px"><div class="r"><span class="n">Rayong Taxi Service</span><a href="tel:+66629292896">+66 62 929 2896</a></div><div class="r"><span class="n">Taxi Rayong</span><a href="tel:+66945542221">+66 94 554 2221</a></div></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="sub" id="a-eat">
-    <div class="filters">
-      <div class="toggle" role="tablist" id="eatCat"></div>
-      <div class="toggle" role="tablist" id="eatDist"></div>
-      <input class="input" id="eatQ" placeholder="Search name or cuisine…" style="flex:1;min-width:180px">
-    </div>
-    <div class="dir" id="eatList"></div>
-    <div class="card" style="margin-top:24px">
-      <span class="label">What to bring back · Souvenirs</span>
-      <p style="font-size:14px;margin:2px 0 12px">Buying from local producers and community enterprises supports the people who keep these traditions alive.</p>
-      <div class="grid g3" style="margin-top:6px">
-        <div><h4 style="margin-bottom:4px">Sauces &amp; pastes</h4><p style="font-size:13.5px">Shrimp paste (<i>kapi</i>) and fish sauce (<i>nam pla</i>) — Rayong is famous for both.</p></div>
-        <div><h4 style="margin-bottom:4px">Seasonal fruit</h4><p style="font-size:13.5px">Durian, mangosteen and rambutan — fresh in season, or as chips and fruit preserves.</p></div>
-        <div><h4 style="margin-bottom:4px">Dried seafood</h4><p style="font-size:13.5px">Dried squid and dried shrimp.</p></div>
-        <div><h4 style="margin-bottom:4px">Snacks &amp; sweets</h4><p style="font-size:13.5px">Crispy durian chips, durian paste, <i>kalamae</i> (Thai coconut caramel) and <i>khao lam</i> (coconut sticky rice grilled in bamboo).</p></div>
-        <div><h4 style="margin-bottom:4px">Textiles &amp; crafts</h4><p style="font-size:13.5px">Traditional <i>Ta Kamuk</i> textiles and handmade <i>krajood</i> sedge crafts. <a class="ext" href="#rayong/r-heritage">About these crafts →</a></p></div>
-        <div><h4 style="margin-bottom:4px">Where to buy</h4><p style="font-size:13.5px">Community enterprises, cooperatives, village groups and learning centres often sell directly.</p></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="sub" id="a-fac">
-    <div class="grid g3">
-      <div class="card fac"><span class="label">Community Meeting Point</span><div class="ipa">/hiː/hub</div><div class="sub2">Workshops · meetings · training</div><p>A shared meeting point for the biennale’s education and community-engagement activities, creating opportunities for artists, residents, educators and collaborators to connect. Also proposed as a longer-term cultural space for the Rayong community.</p></div>
-      <div class="card fac"><span class="label">Artist Residency Base</span><div class="ipa">/hiː/home</div><div class="sub2">Longer research &amp; residency</div><p>A home base for artists undertaking longer research and residency periods, supporting closer connection with local communities — time to develop relationships, exchange knowledge and respond to place.</p></div>
-      <div class="card fac"><span class="label">Exhibition Tours</span><div class="ipa">Long Pi</div><div class="sub2">Journeys across Rayong</div><p>The proposed exhibition-tour programme, connecting audiences with artworks and sites across Rayong, in relation to the province’s landscapes, communities and everyday life.</p></div>
-    </div>
-    <div class="card tight" style="margin-top:14px;border-style:dashed">
-      <span class="label">Coming soon · name TBC</span>
-      <h3 style="margin:0">Exhibition Sustainability &amp; Legacy Care</h3>
-      <p style="margin-top:6px">Managing the sustainable pre-, during- and post-exhibition lifecycle of artworks, installations and production materials to maximise long-term value and utility for the Rayong community.</p>
     </div>
   </div>
 </section>
@@ -1630,6 +1640,8 @@ function go(page,sub,push=true){
   if(!PAGES.includes(page)&&!tlOnly)page='home';
   $$('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+page));
   $$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.go===page));
+  if(sub==='a-around'){const b=$('#transToggle [data-v=around]');b&&b.click()}
+  sub=({'a-pack':'a-info','a-around':'a-trans'})[sub]||sub;
   const seg=$('#p-'+page+' .seg[data-group]');
   if(seg){const ids=$$('button',seg).map(b=>b.dataset.sub);openSub(seg,ids.includes(sub)?sub:ids[0])}
   if(page==='phrases'&&sub){phState.cat=sub;renderPh()}
@@ -1786,6 +1798,8 @@ $('#priH').innerHTML=[['Bangkok Hospital Rayong','','1719 or 038-921-999'],['Chu
 $('#pharm').innerHTML=[['Yongcharoen','ยงเจริญ','07.40–18.00'],['Baan Osot','บ้านโอสถ','07.00–21.00'],['Maysa Pharmacy','เมษา ฟาร์มาซี','08.00–18.00'],['Guong Pharmacy','กวงเภสัช','08.00–20.00'],['Phakdi Pharmacy','ร้านขายยา เภสัชกรภักดี','10.00–22.00'],['Ya Ek','ยาเอก','08.00–22.00'],['Kapook Osot','กระปุกโอสถ','10.00–21.00'],['Veena Pharmacy','ร้านยาวีน่าฟาร์มาซี','10.00–24.00'],['Nara Osot','นราโอสถ (ร้านหมอบัว) ยาจีน','08.30–19.00']].map(h=>`<div class="r"><div><div class="n">${h[0]}</div><div class="s">${h[1]}</div></div><span class="t">${h[2]}</span></div>`).join('');
 
 /* ---------- trains ---------- */
+bindToggle('transToggle',v=>$$('#a-trans .food-panel').forEach(p=>p.hidden=p.dataset.p!==v));
+bindToggle('foodToggle',v=>$$('#a-eat .food-panel').forEach(p=>p.hidden=p.dataset.p!==v));
 bindToggle('trainToggle',v=>{$('#trainInfo').innerHTML=v==='wk'
  ?`<h3>Ordinary Train</h3><dl class="kv"><dt>Outbound</dt><dd>No. 283 departs Bangkok 06:55</dd><dt>Return</dt><dd>No. 284 departs Ban Phlu Ta Luang area, early afternoon</dd><dt>Fare</dt><dd>approx. THB 32–37</dd><dt>Tickets</dt><dd>Buy at the station on the day of travel</dd></dl>`
  :`<h3>Special Air-Conditioned Train</h3><dl class="kv"><dt>Outbound</dt><dd>No. 997 departs Bangkok 06:45</dd><dt>Return</dt><dd>No. 998 departs Ban Phlu Ta Luang 15:50</dd><dt>Fare</dt><dd>approx. THB 170</dd><dt>Tickets</dt><dd>Advance booking via State Railway of Thailand</dd></dl>`});
@@ -1953,7 +1967,8 @@ const tilt=(()=>{
   box.addEventListener('pointercancel',drop);
 }
 /* ---------- pronunciation: the browser's own Thai voice (Web Speech API) ---------- */
-function sayable(th){return th.replace(/\[[^\]]*\]/g,' ').replace(/([\u0E00-\u0E7F]+)\/[\u0E00-\u0E7F]+/g,'$1').replace(/\s+/g,' ').trim()}
+/* "ครับ/ค่ะ" is spoken by the female voice, so read the second (female) form */
+function sayable(th){return th.replace(/\[[^\]]*\]/g,' ').replace(/ครับ\/ค่ะ/g,'ค่ะ').replace(/([\u0E00-\u0E7F]+)\/[\u0E00-\u0E7F]+/g,'$1').replace(/\s+/g,' ').trim()}
 let sayEl=null,sayU=null;const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 /* khrap mode: recorded male voice (Microsoft th-TH-NiwatNeural, generated once) - Apple devices have no Thai male voice */
 const MALE_AUDIO={"สวัสดีครับ":"01.mp3","ขอบคุณครับ":"02.mp3","ขอโทษครับ":"03.mp3","ไม่เป็นไร":"05.mp3","ใช่":"06.mp3","ไม่ใช่":"07.mp3","ไม่เข้าใจ":"08.mp3","พูดภาษาอังกฤษได้ไหม":"09.mp3","พูดช้า ๆ ได้ไหม":"10.mp3","ช่วยหน่อยได้ไหม":"11.mp3","อันนี้คืออะไร":"12.mp3","ไม่เผ็ด":"13.mp3","เผ็ดน้อย":"14.mp3","ไม่ใส่พริก":"15.mp3","ไม่ใส่น้ำตาล":"16.mp3","ไม่ใส่เนื้อสัตว์":"17.mp3","กินมังสวิรัติ":"18.mp3","ไม่กินหมู":"19.mp3","มีอาหารเจไหม":"20.mp3","ขอเมนูได้ไหม":"21.mp3","เช็กบิลด้วยครับ":"22.mp3","ไปที่นี่ได้ไหม":"23.mp3","ไป":"24.mp3","ไกลไหม":"25.mp3","จอดตรงนี้ได้ไหม":"26.mp3","เท่าไหร่":"27.mp3","รอสักครู่ได้ไหม":"28.mp3","ห้องน้ำอยู่ที่ไหน":"29.mp3","อันนี้ราคาเท่าไหร่":"30.mp3","มีขนาดอื่นไหม":"31.mp3","มีสีอื่นไหม":"32.mp3","ซื้อที่ไหนได้บ้าง":"33.mp3","มีอีกไหม":"34.mp3","ขอถ่ายรูปได้ไหม":"35.mp3","ขอเข้าไปได้ไหม":"36.mp3","ถ่ายวิดีโอได้ไหม":"37.mp3","ขอสัมภาษณ์ได้ไหม":"38.mp3","ขอถามได้ไหม":"39.mp3","ขอบคุณที่ให้เข้าชม":"43.mp3","ห้องน้ำ":"44.mp3","ทางเข้า":"45.mp3","ทางออก":"46.mp3","ระวัง":"47.mp3","ห้ามเข้า":"48.mp3","เปิด":"49.mp3","ปิด":"50.mp3","วันนี้":"51.mp3","พรุ่งนี้":"52.mp3","น้ำ":"53.mp3","อยู่ที่ไหน":"54.mp3","ผมชื่อ":"04.mp3","ผมเป็นศิลปิน":"40.mp3","ผมกำลังทำวิจัย":"41.mp3","ผมมาจาก":"42.mp3"};

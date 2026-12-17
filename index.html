@@ -131,11 +131,11 @@ h1,h2,h3,h4{font-family:var(--head);font-weight:600;letter-spacing:-.02em;margin
 @media (max-width:620px){.hero-bg{top:-64px;background-position:center,center,72% 55%}}
 .hero:has(.hero-bg)::before{display:none}
 .page>.sec-head.has-bg{position:relative;padding-top:300px;padding-bottom:40px}
-.page>.sec-head>.sec-bg{position:absolute;flex:none;top:0;bottom:-10px;left:calc(50% - 50vw);width:100vw;z-index:-2;pointer-events:none;--o:color-mix(in srgb,var(--bg) 42%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 20%,transparent) 0%,var(--o) 45%,color-mix(in srgb,var(--bg) 70%,transparent) 75%,var(--bg) 100%),url("images/practical-sidecar-prasae.jpg") center 58%/cover no-repeat}
+.page>.sec-head>.sec-bg{position:absolute;flex:none;top:0;bottom:-10px;left:calc(50% - 50vw);width:100vw;z-index:-2;pointer-events:none;--o:color-mix(in srgb,var(--bg) 42%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 20%,transparent) 0%,var(--o) 45%,color-mix(in srgb,var(--bg) 70%,transparent) 75%,var(--bg) 100%),var(--img) var(--pos,center 58%)/cover no-repeat}
 [data-mode="light"] .sec-bg{--o:color-mix(in srgb,var(--bg) 48%,transparent)}
 .sec-head.has-bg p{color:color-mix(in srgb,var(--text) 82%,transparent)}
 .sec-head.has-bg .kicker{color:color-mix(in srgb,var(--text) 70%,transparent)}
-@media (max-width:620px){.page>.sec-head.has-bg{padding-top:200px}.page>.sec-head>.sec-bg{background-position:center,62% 60%}}
+@media (max-width:620px){.page>.sec-head.has-bg{padding-top:200px}.page>.sec-head>.sec-bg{background-position:center,var(--mpos,62% 60%)}}
 html,body{overflow-x:clip}
 .cta-row{display:flex;gap:10px;justify-content:center;margin-top:30px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:10px 18px;font-size:14.5px;font-weight:500;border:1px solid transparent;text-decoration:none;transition:transform .12s,background .15s}
@@ -1374,7 +1374,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 <!-- ============ ARRIVING ============ -->
 <section class="page" id="p-arriving">
   <div class="sec-head has-bg">
-    <div class="sec-bg" aria-hidden="true"></div>
+    <div class="sec-bg" aria-hidden="true" style="--img:url('images/practical-sidecar-prasae.jpg')"></div>
     <div><div class="kicker">03 — Practical information</div><h2>A little preparation goes a long way</h2></div>
     <p>Welcome to Rayong! Support for artists throughout their time in the province — from site visits and research to residencies, production, installation and exhibition.</p>
   </div>
@@ -1561,7 +1561,8 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 
 <!-- ============ PHRASES ============ -->
 <section class="page" id="p-phrases">
-  <div class="sec-head">
+  <div class="sec-head has-bg">
+    <div class="sec-bg" aria-hidden="true" style="--img:url('images/phrases-mermaid-samet.jpg');--pos:center 52%;--mpos:72% 50%"></div>
     <div><div class="kicker">Useful Thai phrases</div><h2>Speak slowly, smile</h2></div>
     <p>Learning a few Thai words makes everyday interactions easier. Pronunciation is approximate. Browse as a grid or as flashcards. Tap the Thai to hear it, show a phrase full-screen to someone, or copy the Thai script.</p>
   </div>

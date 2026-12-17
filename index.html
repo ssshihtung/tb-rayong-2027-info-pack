@@ -1615,7 +1615,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const TODAY=new Date();
-function setHash(h){try{history.replaceState(null,'','#'+h)}catch(e){}}
+function setHash(h){if(location.hash==='#'+h)return;try{history.pushState(null,'','#'+h)}catch(e){}}
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1600)}
 
 /* ---------- light / dark ----------

@@ -214,7 +214,7 @@ body.tl-only .tl-hide{display:none!important}
 .upd-tag.fix{background:color-mix(in srgb,var(--danger) 24%,transparent);color:var(--text)}
 .upd-items li>span:last-child{flex:1;min-width:0}
 /* paragraphs: justified on wider screens; left-aligned on phones, where narrow columns would open wide gaps */
-@media (min-width:721px){main p:not(.lead),.upd-items li>span:last-child{text-align:justify;-webkit-hyphens:manual;hyphens:manual}main .card-link p{text-align:left}}
+@media (min-width:721px){main p:not(.lead){text-align:justify;-webkit-hyphens:manual;hyphens:manual}main .card-link p{text-align:left}}
 .upd-items a{color:var(--text);text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px;cursor:pointer}
 .upd-items a:hover{text-decoration-color:currentColor}
 /* people named in the log wear their Meet the Team colour: Baan Noorg yellow, Tyuki green */

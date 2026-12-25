@@ -797,6 +797,8 @@ html[lang=th] main p:not(.lead){text-align:start}
 html[lang=th] h1,html[lang=th] h2,html[lang=th] h3,html[lang=th] h4,html[lang=th] .quote{line-height:1.45}
 html[lang=th] .sec-head h2{line-height:1.35!important;font-size:clamp(28px,4.4vw,44px)!important}
 html[lang=th] p,html[lang=th] li{line-height:1.8}
+/* no Thai Phrases page in the Thai version */
+html[lang=th] [data-go=phrases],html[lang=th] .upd-items li:has([data-go=phrases]){display:none!important}
 .g-l{font-weight:inherit}html[lang=th] .g-l{font-size:.92em;white-space:nowrap}
 </style>
 </head>
@@ -1801,10 +1803,12 @@ function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clea
 const PAGES=['home','biennale','rayong','arriving','phrases'];
 /* while Guidelines is hidden, only its timeline can be opened (Home's "See full timeline"); its tabs and other sections stay hidden */
 const TL_ONLY=!PAGES.includes('guidelines');
+/* the Thai version has no Thai Phrases page: its tab and links are hidden in the CSS (html[lang=th] [data-go=phrases]) */
+const hiddenInThai=page=>page==='phrases'&&document.documentElement.lang==='th';
 function go(page,sub,push=true){
   const tlOnly=TL_ONLY&&page==='guidelines'&&sub==='g-time';
   document.body.classList.toggle('tl-only',tlOnly);
-  if(!PAGES.includes(page)&&!tlOnly)page='home';
+  if(!PAGES.includes(page)&&!tlOnly||hiddenInThai(page))page='home';
   $$('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+page));
   $$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.go===page));
   if(sub==='a-around'){const b=$('#transToggle [data-v=around]');b&&b.click()}
@@ -2362,7 +2366,7 @@ bindToggle('phView',setPhView);
 let INDEX=[];
 function buildIndex(){
  INDEX=[];
- $$('.page').forEach(pg=>{const page=pg.id.slice(2);if(page==='home'||!PAGES.includes(page))return;
+ $$('.page').forEach(pg=>{const page=pg.id.slice(2);if(page==='home'||!PAGES.includes(page)||hiddenInThai(page))return;
   const pname=$('.tab[data-go="'+page+'"]').textContent;
   const subs=$$('.sub',pg);
   (subs.length?subs:[pg]).forEach(s=>{
@@ -2417,7 +2421,7 @@ document.addEventListener('keydown',e=>{
 /* init */
 renderEat();renderPh();
 /* language: search results are rebuilt in the new language */
-document.addEventListener('langchange',()=>{INDEX=[];$$('#gantt .g-l').forEach(b=>b.textContent=I18N.lang==='th'?['ธ.ค.','ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.'][b.dataset.m%12]:'DJFMAMJJASON'[b.dataset.m%12]);renderEat();renderPh()});
+document.addEventListener('langchange',()=>{INDEX=[];if(hiddenInThai('phrases')&&$('#p-phrases').classList.contains('on'))go('home');$$('#gantt .g-l').forEach(b=>b.textContent=I18N.lang==='th'?['ธ.ค.','ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.'][b.dataset.m%12]:'DJFMAMJJASON'[b.dataset.m%12]);renderEat();renderPh()});
 const [p0,s0]=location.hash.slice(1).split('/');go(p0||'home',s0,false);
 window.addEventListener('hashchange',()=>{const[p,s]=location.hash.slice(1).split('/');go(p,s,false)});
 </script>

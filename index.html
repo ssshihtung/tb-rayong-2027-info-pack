@@ -784,6 +784,20 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 .dsw button{border:0;background:none;border-radius:999px;padding:6px 12px;color:var(--muted)}
 .dsw button[aria-pressed=true]{background:var(--pill-bg);color:var(--pill-fg)}
 /* ================= end DESIGN "CURRENTS" ================= */
+/* language switch, and type settings for Thai (no tracking or capitals, taller lines, no justification) */
+.lang-btn{flex:none;height:36px;display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--muted);font-size:12.5px;font-weight:500}
+.lang-btn:hover{border-color:var(--line-2)}
+.lang-btn span{padding:0 9px;height:28px;line-height:28px;border-radius:999px}
+.lang-btn [aria-pressed=true]{background:var(--pill-bg);color:var(--pill-fg)}
+/* phones: only the language it switches to, to leave room for the tabs */
+@media (max-width:620px){.lang-btn{min-width:36px;justify-content:center;padding:0 9px}.lang-btn span{padding:0}.lang-btn [aria-pressed=true]{display:none}}
+html[lang=th] body *{letter-spacing:0!important}
+html[lang=th] .label,html[lang=th] .kicker,html[lang=th] .upd-tag{text-transform:none}
+html[lang=th] main p:not(.lead){text-align:start}
+html[lang=th] h1,html[lang=th] h2,html[lang=th] h3,html[lang=th] h4,html[lang=th] .quote{line-height:1.45}
+html[lang=th] .sec-head h2{line-height:1.35!important;font-size:clamp(28px,4.4vw,44px)!important}
+html[lang=th] p,html[lang=th] li{line-height:1.8}
+.g-l{font-weight:inherit}html[lang=th] .g-l{font-size:.92em;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -804,6 +818,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
       <button class="tab" role="tab" data-go="arriving">Practical Info</button>
       <button class="tab" role="tab" data-go="phrases">Thai Phrases</button>
     </nav>
+    <button class="lang-btn" id="langBtn" type="button" data-no-i18n aria-label="Language: English / ภาษาไทย"><span data-l="th" lang="th">ไทย</span><span data-l="en">EN</span></button>
     <button class="theme-btn" id="themeBtn" aria-label="Switch to light mode" title="Light / dark"><svg class="i-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
     <button class="search-btn" id="openPal" aria-label="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="st">Search</span><kbd>⌘K</kbd></button>
   </div>
@@ -1919,10 +1934,10 @@ $('#models').addEventListener('click',e=>{const b=e.target.closest('.model');b&&
    ['Construction & installation',idx(2027,8),idx(2027,10),'d'],
    ['Exhibition period',idx(2027,11),idx(2028,3),'c']
   ];
-  const months=[];for(let i=0;i<M;i++){const d=new Date(2026,11+i,1);months.push(d.toLocaleString('en',{month:'short'})[0]+(d.getMonth()===0||i===0?`<br>${String(d.getFullYear()).slice(2)}`:''))}
+  const months=[];for(let i=0;i<M;i++){const d=new Date(2026,11+i,1);months.push(`<b class="g-l" data-no-i18n data-m="${i}">${d.toLocaleString('en',{month:'short'})[0]}</b>`+(d.getMonth()===0||i===0?`<br>${String(d.getFullYear()).slice(2)}`:''))}
   const t=(TODAY.getFullYear()-2026)*12+TODAY.getMonth()-11+TODAY.getDate()/31;
   const today=t>=0&&t<=M?`<span class="g-today" style="left:${t/M*100}%" title="Today"></span>`:'';
-  $('#gantt').innerHTML=`<div class="g-head"><span></span><div class="g-months">${months.map(m=>`<span>${m}</span>`).join('')}</div></div>`+
+  $('#gantt').innerHTML=`<div class="g-head"><span></span><div class="g-months">${months.map(m=>`<span class="g-m">${m}</span>`).join('')}</div></div>`+
    rows.map(r=>`<div class="g-row"><div class="g-name">${r[0]}</div><div class="g-track">${'<i></i>'.repeat(M)}<span class="g-bar ${r[3]}" style="left:${r[1]/M*100}%;width:calc(${(r[2]-r[1]+1)/M*100}% - 3px)"></span>${today}</div></div>`).join('');
   // "now" card on home
   const cur=rows.filter(r=>t>=r[1]&&t<r[2]+1);
@@ -1970,7 +1985,7 @@ const eat={cat:'all',dist:'all',q:''};
 $('#eatCat').innerHTML=Object.entries(CATN).map(([k,v])=>`<button data-v="${k}" aria-selected="${k==='all'}">${v}<span class="cnt">${k==='all'?EAT.length:EAT.filter(e=>e[0].split(' ').includes(k)).length}</span></button>`).join('');
 $('#eatDist').innerHTML=['all','Mueang','Ban Chang','Klaeng'].map(k=>`<button data-v="${k}" aria-selected="${k==='all'}">${k==='all'?'All areas':k}</button>`).join('');
 function renderEat(){const q=eat.q.toLowerCase();
- const L=EAT.filter(e=>(eat.cat==='all'||e[0].split(' ').includes(eat.cat))&&(eat.dist==='all'||e[2]===eat.dist)&&(!q||(e[1]+' '+e[3]).toLowerCase().includes(q)));
+ const L=EAT.filter(e=>(eat.cat==='all'||e[0].split(' ').includes(eat.cat))&&(eat.dist==='all'||e[2]===eat.dist)&&(!q||(e[1]+' '+(window.I18N?I18N.both(e[3]):e[3])).toLowerCase().includes(q)));
  $('#eatList').innerHTML=L.length?L.map(e=>`<div class="place"><div class="n">${e[1]}</div><div class="d">${e[3]}</div><div class="foot"><span class="chip${e[0]==='halal'?' acc':''}">${CATN[e[0].split(' ')[0]]}${e[2]?' · '+e[2]:''}</span><a href="https://www.google.com/maps/search/${encodeURIComponent(e[4]||e[1].split(' · ')[0]+' Rayong')}" target="_blank" rel="noopener">Map ↗</a></div></div>`).join(''):'<div class="empty">Nothing matches — try another filter.</div>'}
 bindToggle('eatCat',v=>{eat.cat=v;renderEat()});bindToggle('eatDist',v=>{eat.dist=v;renderEat()});
 $('#eatQ').addEventListener('input',e=>{eat.q=e.target.value;renderEat()});
@@ -2122,21 +2137,23 @@ const tilt=(()=>{
   box.addEventListener('pointerout',e=>{const to=e.relatedTarget;if(cur&&(!to||!cur.contains(to)))drop()});
   box.addEventListener('pointercancel',drop);
 }
-/* ---------- pronunciation: the browser's own Thai voice (Web Speech API) ---------- */
+/* ---------- pronunciation: recorded MP3s; the browser's own Thai voice (Web Speech API) only for phrases without a recording ---------- */
 /* "ครับ/ค่ะ" is spoken by the female voice, so read the second (female) form */
 function sayable(th){return th.replace(/\[[^\]]*\]/g,' ').replace(/ครับ\/ค่ะ/g,'ค่ะ').replace(/([\u0E00-\u0E7F]+)\/[\u0E00-\u0E7F]+/g,'$1').replace(/\s+/g,' ').trim()}
 let sayEl=null,sayU=null;const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 /* khrap mode: recorded male voice (Microsoft th-TH-NiwatNeural, generated once) - Apple devices have no Thai male voice */
 const MALE_AUDIO={"สวัสดีครับ":"01.mp3","ขอบคุณครับ":"02.mp3","ขอโทษครับ":"03.mp3","ไม่เป็นไร":"05.mp3","ใช่":"06.mp3","ไม่ใช่":"07.mp3","ไม่เข้าใจ":"08.mp3","พูดภาษาอังกฤษได้ไหม":"09.mp3","พูดช้า ๆ ได้ไหม":"10.mp3","ช่วยหน่อยได้ไหม":"11.mp3","อันนี้คืออะไร":"12.mp3","ไม่เผ็ด":"13.mp3","เผ็ดน้อย":"14.mp3","ไม่ใส่พริก":"15.mp3","ไม่ใส่น้ำตาล":"16.mp3","ไม่ใส่เนื้อสัตว์":"17.mp3","กินมังสวิรัติ":"18.mp3","ไม่กินหมู":"19.mp3","มีอาหารเจไหม":"20.mp3","ขอเมนูได้ไหม":"21.mp3","เช็กบิลด้วยครับ":"22.mp3","ไปที่นี่ได้ไหม":"23.mp3","ไป":"24.mp3","ไกลไหม":"25.mp3","จอดตรงนี้ได้ไหม":"26.mp3","เท่าไหร่":"27.mp3","รอสักครู่ได้ไหม":"28.mp3","ห้องน้ำอยู่ที่ไหน":"29.mp3","อันนี้ราคาเท่าไหร่":"30.mp3","มีขนาดอื่นไหม":"31.mp3","มีสีอื่นไหม":"32.mp3","ซื้อที่ไหนได้บ้าง":"33.mp3","มีอีกไหม":"34.mp3","ขอถ่ายรูปได้ไหม":"35.mp3","ขอเข้าไปได้ไหม":"36.mp3","ถ่ายวิดีโอได้ไหม":"37.mp3","ขอสัมภาษณ์ได้ไหม":"38.mp3","ขอถามได้ไหม":"39.mp3","ขอบคุณที่ให้เข้าชม":"43.mp3","ห้องน้ำ":"44.mp3","ทางเข้า":"45.mp3","ทางออก":"46.mp3","ระวัง":"47.mp3","ห้ามเข้า":"48.mp3","เปิด":"49.mp3","ปิด":"50.mp3","วันนี้":"51.mp3","พรุ่งนี้":"52.mp3","น้ำ":"53.mp3","อยู่ที่ไหน":"54.mp3","ผมชื่อ":"04.mp3","ผมเป็นศิลปิน":"40.mp3","ผมกำลังทำวิจัย":"41.mp3","ผมมาจาก":"42.mp3"};
+/* kha and khrap/kha modes: recorded female voice (Microsoft th-TH-PremwadeeNeural, rate -15%, same file numbers as the male set) - many devices have no Thai voice */
+const FEMALE_AUDIO={"สวัสดีค่ะ":"01.mp3","ขอบคุณค่ะ":"02.mp3","ขอโทษค่ะ":"03.mp3","ฉันชื่อ":"04.mp3","ไม่เป็นไร":"05.mp3","ใช่":"06.mp3","ไม่ใช่":"07.mp3","ไม่เข้าใจ":"08.mp3","พูดภาษาอังกฤษได้ไหม":"09.mp3","ช่วยหน่อยได้ไหม":"11.mp3","อันนี้คืออะไร":"12.mp3","ไม่เผ็ด":"13.mp3","เผ็ดน้อย":"14.mp3","ไม่ใส่น้ำตาล":"16.mp3","ไม่กินหมู":"19.mp3","มีอาหารเจไหม":"20.mp3","ไป":"24.mp3","อยู่ที่ไหน":"54.mp3","ไกลไหม":"25.mp3","เท่าไหร่":"27.mp3","ห้องน้ำอยู่ที่ไหน":"29.mp3","มีสีอื่นไหม":"32.mp3","ขอเข้าไปได้ไหม":"36.mp3","ถ่ายวิดีโอได้ไหม":"37.mp3","ฉันกำลังทำวิจัย":"41.mp3","ห้องน้ำ":"44.mp3","ทางเข้า":"45.mp3","ทางออก":"46.mp3","ระวัง":"47.mp3","เปิด":"49.mp3","ปิด":"50.mp3","วันนี้":"51.mp3","พรุ่งนี้":"52.mp3","น้ำ":"53.mp3"};
 let sayAudio=null;
 function sayThai(th,el){
  const ss=window.speechSynthesis;
  if(sayAudio){sayAudio.pause();sayAudio=null}
- const mf=phState.pol==='khrap'&&MALE_AUDIO[sayable(th)];
- if(mf){
+ const isMale=phState.pol==='khrap',rec=(isMale?MALE_AUDIO:FEMALE_AUDIO)[sayable(th)];
+ if(rec){
   if(ss&&(ss.speaking||ss.pending))ss.cancel();
   sayEl&&sayEl.classList.remove('speaking');
-  const a=new Audio('audio/male/'+mf+'?v=2');sayAudio=a;
+  const a=new Audio(isMale?'audio/male/'+rec+'?v=2':'audio/female/'+rec+'?v=1');sayAudio=a;
   sayEl=el||null;sayEl&&sayEl.classList.add('speaking');
   const done=()=>{if(sayAudio===a)sayAudio=null;el&&el.classList.remove('speaking')};
   a.onended=done;a.onerror=()=>{done();toast('Couldn’t play audio')};
@@ -2399,8 +2416,12 @@ document.addEventListener('keydown',e=>{
 })();
 /* init */
 renderEat();renderPh();
+/* language: search results are rebuilt in the new language */
+document.addEventListener('langchange',()=>{INDEX=[];$$('#gantt .g-l').forEach(b=>b.textContent=I18N.lang==='th'?['ธ.ค.','ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.'][b.dataset.m%12]:'DJFMAMJJASON'[b.dataset.m%12]);renderEat();renderPh()});
 const [p0,s0]=location.hash.slice(1).split('/');go(p0||'home',s0,false);
 window.addEventListener('hashchange',()=>{const[p,s]=location.hash.slice(1).split('/');go(p,s,false)});
 </script>
+<script src="i18n-th.js"></script>
+<script src="i18n.js"></script>
 </body>
 </html>

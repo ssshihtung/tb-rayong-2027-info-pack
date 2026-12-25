@@ -26,7 +26,7 @@ if(x==='currents'&&!document.getElementById('font-currents')){var l=document.cre
 :root{
   --bg:#0a0a0a; --surface:#141414; --surface-2:#1c1c1c; --surface-3:#242424;
   --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.14);
-  --text:#fff; --muted:rgba(255,255,255,.6); --faint:rgba(255,255,255,.38);
+  --text:#fff; --muted:rgba(255,255,255,.6); --faint:rgba(255,255,255,.5);
   --accent:#7fd1c7; --accent-2:#e9c46a; --danger:#ff7a6b;
   --pill-bg:#fff; --pill-fg:#0a0a0a; --pill-hover:#e6e6e6;
   --line-3:rgba(255,255,255,.4); --ink-2:rgba(255,255,255,.76);
@@ -39,7 +39,7 @@ if(x==='currents'&&!document.getElementById('font-currents')){var l=document.cre
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
   --bg:#f7f7f5; --surface:#fff; --surface-2:#f0f0ee; --surface-3:#e6e6e3;
   --line:rgba(0,0,0,.08); --line-2:rgba(0,0,0,.14); --line-3:rgba(0,0,0,.4);
-  --text:#121212; --ink-2:rgba(0,0,0,.74); --muted:rgba(0,0,0,.58); --faint:rgba(0,0,0,.42);
+  --text:#121212; --ink-2:rgba(0,0,0,.74); --muted:rgba(0,0,0,.58); --faint:rgba(0,0,0,.56);
   --accent:#1f8a7e; --accent-2:#a8771a; --danger:#d4432c;
   --pill-bg:#121212; --pill-fg:#fff; --pill-hover:#333;
   --banner-bg:#eeeeeb; --nav-bg:rgba(247,247,245,.8); --dot:rgba(0,0,0,.1); --coast:#d2e8e4;
@@ -48,7 +48,7 @@ if(x==='currents'&&!document.getElementById('font-currents')){var l=document.cre
 :root[data-theme="light"]{
   --bg:#f7f7f5; --surface:#fff; --surface-2:#f0f0ee; --surface-3:#e6e6e3;
   --line:rgba(0,0,0,.08); --line-2:rgba(0,0,0,.14); --line-3:rgba(0,0,0,.4);
-  --text:#121212; --ink-2:rgba(0,0,0,.74); --muted:rgba(0,0,0,.58); --faint:rgba(0,0,0,.42);
+  --text:#121212; --ink-2:rgba(0,0,0,.74); --muted:rgba(0,0,0,.58); --faint:rgba(0,0,0,.56);
   --accent:#1f8a7e; --accent-2:#a8771a; --danger:#d4432c;
   --pill-bg:#121212; --pill-fg:#fff; --pill-hover:#333;
   --banner-bg:#eeeeeb; --nav-bg:rgba(247,247,245,.8); --dot:rgba(0,0,0,.1); --coast:#d2e8e4;
@@ -700,8 +700,8 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 [data-design="currents"] .page .card>.label,[data-design="currents"] .page .card .label{color:color-mix(in srgb,var(--sec) 78%,var(--muted))}
 /* PALETTE "INDIGO" (data-palette="indigo") - Thai indigo dye, turmeric, hibiscus, mint; ink on paper in light mode.
    Night-indigo surfaces instead of black; section cards on the home page become solid colour blocks. */
-:root[data-design="currents"][data-palette="indigo"]:not([data-mode="light"]){--bg:#0d1020;--surface:#151a30;--surface-2:#1c2240;--surface-3:#28305a;--line:rgba(180,190,255,.1);--line-2:rgba(180,190,255,.18);--line-3:rgba(180,190,255,.4);--text:#f4f1e8;--ink-2:rgba(244,241,232,.78);--muted:rgba(244,241,232,.66);--faint:rgba(244,241,232,.42);--accent:#f2c14e;--accent-2:#ff9bb3;--danger:#ff6b6b;--pill-bg:#f4f1e8;--pill-fg:#0d1020;--pill-hover:#ddd8cb;--banner-bg:#0a0c19;--nav-bg:rgba(13,16,32,.82);--dot:rgba(180,190,255,.1);--on-sec:#121530}
-:root[data-design="currents"][data-palette="indigo"][data-mode="light"]{--bg:#f6f1e7;--surface:#fffdf8;--surface-2:#efe7d8;--surface-3:#e2d7c2;--line:rgba(27,31,59,.1);--line-2:rgba(27,31,59,.18);--line-3:rgba(27,31,59,.4);--text:#1b1f3b;--ink-2:rgba(27,31,59,.78);--muted:rgba(27,31,59,.66);--faint:rgba(27,31,59,.46);--accent:#a8700a;--accent-2:#c2185b;--danger:#c62828;--pill-bg:#1b1f3b;--pill-fg:#fff;--pill-hover:#33395f;--banner-bg:#ece3d2;--nav-bg:rgba(246,241,231,.86);--dot:rgba(27,31,59,.1);--on-sec:#fff}
+:root[data-design="currents"][data-palette="indigo"]:not([data-mode="light"]){--bg:#0d1020;--surface:#151a30;--surface-2:#1c2240;--surface-3:#28305a;--line:rgba(180,190,255,.1);--line-2:rgba(180,190,255,.18);--line-3:rgba(180,190,255,.4);--text:#f4f1e8;--ink-2:rgba(244,241,232,.78);--muted:rgba(244,241,232,.66);--faint:rgba(244,241,232,.56);--accent:#f2c14e;--accent-2:#ff9bb3;--danger:#ff6b6b;--pill-bg:#f4f1e8;--pill-fg:#0d1020;--pill-hover:#ddd8cb;--banner-bg:#0a0c19;--nav-bg:rgba(13,16,32,.82);--dot:rgba(180,190,255,.1);--on-sec:#121530}
+:root[data-design="currents"][data-palette="indigo"][data-mode="light"]{--bg:#f6f1e7;--surface:#fffdf8;--surface-2:#efe7d8;--surface-3:#e2d7c2;--line:rgba(27,31,59,.1);--line-2:rgba(27,31,59,.18);--line-3:rgba(27,31,59,.4);--text:#1b1f3b;--ink-2:rgba(27,31,59,.78);--muted:rgba(27,31,59,.66);--faint:rgba(27,31,59,.65);--accent:#a8700a;--accent-2:#c2185b;--danger:#c62828;--pill-bg:#1b1f3b;--pill-fg:#fff;--pill-hover:#33395f;--banner-bg:#ece3d2;--nav-bg:rgba(246,241,231,.86);--dot:rgba(27,31,59,.1);--on-sec:#fff}
 [data-design="currents"][data-palette="indigo"] #p-biennale,[data-design="currents"][data-palette="indigo"] .card-link[data-go="biennale"]{--sec:#7ee0c3}
 [data-design="currents"][data-palette="indigo"] #p-rayong,[data-design="currents"][data-palette="indigo"] .card-link[data-go="rayong"]{--sec:#f2c14e}
 [data-design="currents"][data-palette="indigo"] #p-arriving,[data-design="currents"][data-palette="indigo"] .card-link[data-go="arriving"]{--sec:#9db7ff}
@@ -1784,7 +1784,16 @@ html[lang=th] [data-go=phrases],html[lang=th] .upd-items li:has([data-go=phrases
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const TODAY=new Date();
-function setHash(h){if(location.hash==='#'+h)return;try{history.pushState(null,'','#'+h)}catch(e){}}
+/* reading positions: every history entry has a key, and the place left on each one is kept for the tab,
+   so Back / Forward and reload return there while a new visit still starts at the top */
+const newKey=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+let posKey=history.state?.k, posAll={};
+try{history.scrollRestoration='manual';posAll=JSON.parse(sessionStorage.getItem('tbr-pos'))||{}}catch(e){}
+function keyEntry(){posKey=newKey();try{history.replaceState({k:posKey},'')}catch(e){}}
+function savePos(){posAll[posKey]=Math.round(scrollY);try{sessionStorage.setItem('tbr-pos',JSON.stringify(posAll))}catch(e){}}
+if(!posKey)keyEntry();
+/* call savePos() before changing the page: a shorter page would already have moved the scroll */
+function setHash(h){if(location.hash==='#'+h)return;const k=newKey();try{history.pushState({k},'','#'+h);posKey=k}catch(e){}}
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1600)}
 
 /* ---------- light / dark ----------
@@ -1805,12 +1814,17 @@ const PAGES=['home','biennale','rayong','arriving','phrases'];
 const TL_ONLY=!PAGES.includes('guidelines');
 /* the Thai version has no Thai Phrases page: its tab and links are hidden in the CSS (html[lang=th] [data-go=phrases]) */
 const hiddenInThai=page=>page==='phrases'&&document.documentElement.lang==='th';
+/* bring the current section's tab into view: on phones the row is wider than the screen */
+function showTab(smooth){const row=$('.tabs'),t=$('.tab[aria-selected=true]',row);if(!t)return;
+  row.scrollTo({left:t.offsetLeft-row.offsetLeft-(row.clientWidth-t.offsetWidth)/2,behavior:smooth&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'instant'})}
 function go(page,sub,push=true){
+  if(push)savePos();
   const tlOnly=TL_ONLY&&page==='guidelines'&&sub==='g-time';
   document.body.classList.toggle('tl-only',tlOnly);
   if(!PAGES.includes(page)&&!tlOnly||hiddenInThai(page))page='home';
   $$('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+page));
   $$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.go===page));
+  showTab(push);
   if(sub==='a-around'){const b=$('#transToggle [data-v=around]');b&&b.click()}
   sub=({'a-pack':'a-info','a-around':'a-trans'})[sub]||sub;
   const seg=$('#p-'+page+' .seg[data-group]');
@@ -1829,7 +1843,7 @@ document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');
   if(g){e.preventDefault();go(g.dataset.go,g.dataset.sub);return}
   const s=e.target.closest('.seg[data-group] button');
-  if(s){const seg=s.parentElement;openSub(seg,s.dataset.sub);setHash(seg.closest('.page').id.slice(2)+'/'+s.dataset.sub);
+  if(s){const seg=s.parentElement;savePos();openSub(seg,s.dataset.sub);setHash(seg.closest('.page').id.slice(2)+'/'+s.dataset.sub);
     const wrap=seg.closest('.seg-wrap');const y=wrap.getBoundingClientRect().top+scrollY-64;if(scrollY>y)window.scrollTo({top:y,behavior:'smooth'})}
 });
 
@@ -2421,9 +2435,18 @@ document.addEventListener('keydown',e=>{
 /* init */
 renderEat();renderPh();
 /* language: search results are rebuilt in the new language */
-document.addEventListener('langchange',()=>{INDEX=[];if(hiddenInThai('phrases')&&$('#p-phrases').classList.contains('on'))go('home');$$('#gantt .g-l').forEach(b=>b.textContent=I18N.lang==='th'?['ธ.ค.','ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.'][b.dataset.m%12]:'DJFMAMJJASON'[b.dataset.m%12]);renderEat();renderPh()});
+document.addEventListener('langchange',()=>{INDEX=[];if(hiddenInThai('phrases')&&$('#p-phrases').classList.contains('on'))go('home');$$('#gantt .g-l').forEach(b=>b.textContent=I18N.lang==='th'?['ธ.ค.','ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.'][b.dataset.m%12]:'DJFMAMJJASON'[b.dataset.m%12]);renderEat();renderPh();showTab()});
 const [p0,s0]=location.hash.slice(1).split('/');go(p0||'home',s0,false);
-window.addEventListener('hashchange',()=>{const[p,s]=location.hash.slice(1).split('/');go(p,s,false)});
+/* reload: return to the place left, and once more when images and fonts have set the final height, unless the reader has moved */
+{const y=posAll[posKey]||0;let at=0;const put=()=>{window.scrollTo({top:y,behavior:'instant'});at=scrollY};
+ if(y){put();window.addEventListener('load',()=>{if(Math.abs(scrollY-at)<2)put()})}}
+document.fonts?.ready.then(()=>showTab());
+window.addEventListener('pagehide',savePos);
+/* Back / Forward, or an address edited by hand (an entry with no key yet, so it opens at the top) */
+window.addEventListener('popstate',e=>{savePos();
+  if(e.state?.k)posKey=e.state.k;else keyEntry();
+  const[p,s]=location.hash.slice(1).split('/');go(p||'home',s,false);
+  window.scrollTo({top:posAll[posKey]||0,behavior:'instant'})});
 </script>
 <script src="i18n-th.js"></script>
 <script src="i18n.js"></script>

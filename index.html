@@ -761,23 +761,23 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 [data-design="currents"] .page .check.done .box::after{border-color:var(--on-sec)}
 [data-design="currents"] .page .check:hover .box{border-color:var(--sec)}
 [data-design="currents"] .page .progress i{background:var(--sec)}
-/* Thai phrase cards: full colour per category (tint = category colour, tint-2 = its deep shade) */
-[data-design="currents"] .ph,[data-design="currents"] .csw-card{--ph-bg:color-mix(in srgb,var(--tint) 78%,#fff);--ph-ink:#14171a;--ph-ink-2:rgba(20,23,26,.8);--ph-glow:var(--tint-2);--ph-ring:rgba(0,0,0,.06);--ph-btn:rgba(0,0,0,.08);--ph-btn-h:rgba(0,0,0,.15);--ph-btn-ink:rgba(0,0,0,.62)}
-[data-design="currents"][data-mode="light"] .ph,[data-design="currents"][data-mode="light"] .csw-card{--ph-bg:color-mix(in srgb,var(--tint) 58%,#fff)}
-/* card material (new design): a lacquered print. At rest: a soft top light, a hairline highlight on the top edge and a fine paper grain.
-   Under the pointer: a specular hotspot that follows it, and a broad glare band that slides across as the card tilts. */
+/* Thai phrase cards: a wash per category that holds across the top, then melts into the card's paper, where the Thai
+   and its reading sit. Dark page: a deep wash into near-black, light text. Light page: a pastel into warm white, dark text. */
+[data-design="currents"] .ph,[data-design="currents"] .csw-card{--paper:color-mix(in oklab,var(--deep) 24%,#141616);--top:color-mix(in oklab,var(--deep) 88%,#141616);--ph-ink:#fff;--ph-ink-2:rgba(255,255,255,.8);--ph-glow:var(--wash);--ph-ring:rgba(255,255,255,.1);--ph-btn:rgba(255,255,255,.12);--ph-btn-h:rgba(255,255,255,.22);--ph-btn-ink:rgba(255,255,255,.85);--ph-say:rgba(255,255,255,.1);}
+[data-design="currents"][data-mode="light"] .ph,[data-design="currents"][data-mode="light"] .csw-card{--paper:#faf9f6;--top:var(--wash);--ph-ink:#1d1b1a;--ph-ink-2:rgba(29,27,26,.8);--ph-glow:color-mix(in srgb,var(--tint-2) 74%,#1d1b1a);--ph-ring:rgba(29,27,26,.1);--ph-btn:rgba(255,255,255,.6);--ph-btn-h:#fff;--ph-btn-ink:rgba(29,27,26,.72);--ph-say:rgba(29,27,26,.07)}
+[data-design="currents"] .ph .face,[data-design="currents"] .csw-card .csw-photo{--ph-face:linear-gradient(180deg,var(--top) 0%,color-mix(in oklab,var(--top) 86%,var(--paper)) 22%,color-mix(in oklab,var(--top) 55%,var(--paper)) 45%,color-mix(in oklab,var(--top) 22%,var(--paper)) 68%,color-mix(in oklab,var(--top) 5%,var(--paper)) 86%,var(--paper) 100%)}
+[data-design="currents"][data-mode="light"] .ph .face,[data-design="currents"][data-mode="light"] .csw-card .csw-photo{--ph-face:linear-gradient(180deg,var(--top) 0%,var(--top) 26%,color-mix(in srgb,var(--top) 52%,var(--paper)) 50%,color-mix(in srgb,var(--top) 14%,var(--paper)) 70%,var(--paper) 88%)}
+/* cards in a row share one height, so the fades line up */
+[data-design="currents"] .ph,[data-design="currents"] .ph .tc{display:grid}
+[data-design="currents"] .ph .cp{border-radius:50%}
+[data-design="currents"] .ph .th[data-say]:hover{background:var(--ph-say)}
+/* matte at rest. Under the pointer the dark card's own wash brightens evenly, with no spot; on the light page a soft white light follows the pointer */
 [data-design="currents"] .ph .tlt-sheen,[data-design="currents"] .csw-card .tlt-sheen{
- --l:0;--px:50%;--py:0%;--sx:0;--sy:0;
- background-image:
-  radial-gradient(55% 45% at var(--px) var(--py),rgba(255,255,255,calc(.5*var(--l))) 0%,rgba(255,255,255,calc(.18*var(--l))) 35%,rgba(255,255,255,0) 70%),
-  linear-gradient(115deg,rgba(255,255,255,0) 38%,rgba(255,255,255,calc(.07 + .2*var(--l))) 50%,rgba(255,255,255,0) 62%),
-  linear-gradient(180deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 38%),
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
- background-size:100% 100%,300% 300%,100% 100%,140px 140px;
- background-position:0 0,calc(50% - var(--sx)*35%) calc(50% - var(--sy)*35%),0 0,0 0;
- box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.06);
- opacity:.9}
-[data-design="currents"] .ph .tc{box-shadow:0 14px 30px -12px color-mix(in srgb,var(--tint-2) 55%,transparent)}
+ --l:0;--px:50%;--py:0%;
+ background:linear-gradient(180deg,var(--tint),transparent 90%);opacity:calc(.1*var(--l))}
+[data-design="currents"][data-mode="light"] .ph .tlt-sheen,[data-design="currents"][data-mode="light"] .csw-card .tlt-sheen{
+ background:radial-gradient(75% 65% at var(--px) var(--py),rgba(255,255,255,.45) 0%,rgba(255,255,255,.16) 40%,rgba(255,255,255,0) 75%);opacity:var(--l)}
+[data-design="currents"] .ph .tc{box-shadow:0 8px 20px -14px rgba(29,27,26,.3)}
 /* design picker: shown only after opening the site with ?design=... */
 .dsw{position:fixed;left:14px;bottom:14px;z-index:60;gap:2px;padding:4px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line-2);box-shadow:0 6px 24px rgba(0,0,0,.25);font-size:12.5px}
 .dsw.show{display:flex}
@@ -2013,10 +2013,9 @@ const PH={
  research:['Research & visits',[['ขอเข้าไปได้ไหม','kho khao pai dai mai','May I come in?'],['ขอถ่ายรูปได้ไหม','kho thai-roop dai mai','May I take a photo?'],['ถ่ายวิดีโอได้ไหม','thai video dai mai','May I record a video?'],['ขอสัมภาษณ์ได้ไหม','kho sam-phat dai mai','May I conduct an interview?'],['ขอถามได้ไหม','kho tham dai mai','May I ask a question?'],['ฉันเป็นศิลปิน','chan pen sinlapin','I am an artist'],['ฉันกำลังทำวิจัย','chan kam-lang tham wijai','I am doing research'],['ฉันมาจาก [ชื่อสถานที่]','chan ma jak [place name]','I am from [place name]'],['ขอบคุณที่ให้เข้าชม','khop-khun thee hai khao-chom','Thank you for welcoming me / allowing me to visit']]],
  words:['Signs & words',[['ห้องน้ำ','hong-nam','Toilet'],['ทางเข้า','thang-khao','Entrance'],['ทางออก','thang-ok','Exit'],['ระวัง','ra-wang','Be careful'],['ห้ามเข้า','ham khao','Do not enter'],['เปิด','poet','Open'],['ปิด','pit','Closed'],['วันนี้','wan-nee','Today'],['พรุ่งนี้','phrung-nee','Tomorrow'],['น้ำ','nam','Water']]]
 };
-/* category faces: a bright top fading into a saturated, deeper bottom
-   where the white text sits (each end colour holds ≥4.5:1 against white) */
-const PHTINT={greet:['#ffb199','#bf3426'],food:['#ffe066','#a65c00'],go:['#8ccfff','#1d5fc0'],shop:['#ffa8d8','#a32f7c'],research:['#7ee8e0','#0b6f78'],words:['#8fe8b4','#0b7a55']};
-const tintCss=k=>`--tint:${PHTINT[k][0]};--tint-2:${PHTINT[k][1]}`;
+/* per category: tint, deep shade for small text, then the card washes for the light page and the dark page */
+const PHTINT={greet:['#ffb199','#bf3426','#f6cdc6','#8c3b38'],food:['#ffe066','#a65c00','#f8e8b4','#7a5510'],go:['#8ccfff','#1d5fc0','#bfd0f8','#2c4c96'],shop:['#ffa8d8','#a32f7c','#e3c6ec','#713c82'],research:['#7ee8e0','#0b6f78','#b4ebe3','#12605f'],words:['#8fe8b4','#0b7a55','#cfe6c4','#356238']};
+const tintCss=k=>`--tint:${PHTINT[k][0]};--tint-2:${PHTINT[k][1]};--wash:${PHTINT[k][2]};--deep:${PHTINT[k][3]}`;
 let deck=null; /* the flashcard deck, built further down */
 const phState={cat:'all',q:'',pol:store.get('tbr-pol')||'both',view:store.get('tbr-phview')==='cards'?'cards':'grid'};
 /* khrap mode also switches the pronoun: men say ผม (phom) where women say ฉัน (chan) */
@@ -2087,7 +2086,7 @@ const tilt=(()=>{
     /* the shadow TIGHTENS: a thing pressed into a surface has less air
        under it. Growing it on hover is what a card that LIFTS would do. */
     const cur=document.documentElement.dataset.design==='currents';
-    if(o.shadow)t.card.style.boxShadow=cur?`0 ${mix(16,8,l)}px ${mix(34,20,l)}px -12px color-mix(in srgb,var(--tint-2) ${mix(50,40,l).toFixed(0)}%,transparent)`:`0 ${mix(20,9,l)}px ${mix(44,24,l)}px -8px rgba(15,23,42,${mix(.22,.15,l)})`;
+    if(o.shadow)t.card.style.boxShadow=cur?(l<.001?'':`0 ${mix(8,4,l)}px ${mix(20,12,l)}px -14px rgba(29,27,26,.3)`):`0 ${mix(20,9,l)}px ${mix(44,24,l)}px -8px rgba(15,23,42,${mix(.22,.15,l)})`;
     /* the pointer as a PERCENTAGE, so the gradient lands in the same
        place whatever size the card is drawn at */
     const px=(x+1)/2*100, py=(y+1)/2*100, dark=SHADE/100*.55*l*(document.documentElement.dataset.mode==='light'?.4:1), rim=SHADE/100*.34*l;
